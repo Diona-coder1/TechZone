@@ -125,6 +125,14 @@ function product_image(string $slug): void
         http_response_code(404);
         exit;
     }
+    // Real product photo when one exists (public/assets/img/products/<slug>.webp); SVG otherwise.
+    $photo = dirname(__DIR__) . '/public/assets/img/products/' . $slug . '.webp';
+    if (is_file($photo)) {
+        header('Content-Type: image/webp');
+        header('Cache-Control: public, max-age=86400');
+        readfile($photo);
+        exit;
+    }
     $palette = [
         'laptops' => '#1e90ff', 'smartphones' => '#00d4ff', 'gaming-accessories' => '#7c4dff',
         'mechanical-keyboards' => '#00e5a0', 'headphones' => '#ff6b9d', 'monitors' => '#ffb020',
