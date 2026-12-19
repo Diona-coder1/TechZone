@@ -29,7 +29,7 @@
 - **T10 dhe T11:** kërkesat u dërguan me `curl` dhe jo me shfletues; XSS nuk u testua në shfletues të vërtetë. Për T10 rezultati i vërejtur është HTML i reflektuar; ekzekutimi i JavaScript-it nuk u verifikua, prandaj klasifikohet si XSS i mundshëm.
 - **T12 (S-10):** u krye. `/orders/abc` nuk prodhon gabim (rruga kërkon numër dhe kthen 404), prandaj gabimi u shkaktua duke ndaluar kontejnerin e `db` përkohësisht. Me `APP_DEBUG=1` u shfaq gjurma e plotë; me `APP_DEBUG=0` mesazhi u kthye i përgjithshëm. Dëshmitë: `docs/evidence/T12-raw-http-debug-trace.txt` dhe `T12-after-raw-http-generic-error.txt`. Screenshot-i i Burp për T12 nuk u kap.
 - **Llogaritë demo:** T3 ndryshoi rolin e `lind` në `admin` dhe u rikthye në `customer` me SQL. Llogaritë `tz-mass-*` u krijuan nga testet automatike dhe kanë `role=customer`.
-- **Dëshmitë:** screenshot-et e Burp për T1–T11 dhe T13–T14 janë te `docs/screenshots/burp/` (T12 nuk ka screenshot). Dëshmitë e papërpunuara te `docs/screenshots/raw/` janë të gitignoruara. Trafiku i plotë i Burp nuk është eksportuar.
+- **Dëshmitë:** screenshot-et e Burp për T1–T11 dhe T13–T14 janë te `docs/screenshots/burp/` (T12 nuk ka screenshot). Për T1, përgjigjja "para" (200) ekziston vetëm si screenshot (`T1-before-repeater-200.jpg`); te `docs/evidence/raw-http-masked.txt` ruhet vetëm përgjigjja pas rregullimit (404). Në raport, Shtojca A e T1 përmban ekstraktin e dukshëm nga ai screenshot. Dëshmitë e papërpunuara te `docs/screenshots/raw/` janë të gitignoruara. Trafiku i plotë i Burp nuk është eksportuar.
 
 ## Testet automatike (pas rregullimit)
 

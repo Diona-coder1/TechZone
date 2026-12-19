@@ -1,4 +1,4 @@
-PARA RREGULLIMIT (commit 436f7e1)
+PARA RREGULLIMIT (commit 1290898, gjendja para commit-it 56b5ce6)
 ============================================================
 === Hyrja e klientit – GET /login
 --- Kërkesa:

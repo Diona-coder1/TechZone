@@ -1,4 +1,4 @@
-PARA RREGULLIMIT (commit 436f7e1, versioni me dobësi)
+PARA RREGULLIMIT (commit 1290898, gjendja para commit-it 56b5ce6; versioni me dobësi)
 ============================================================
 === T4 Session fixation – GET /login (cookie para login-it)
 --- Kërkesa:

@@ -17,7 +17,7 @@ Data e rishikimit: 2026-12-19. Statuset më poshtë janë përditësuar sipas d�
 
 | Burimi | Përmbajtja |
 |---|---|
-| `Project_Requirements.docx` | Kërkesat e detyrës: zgjedhja e objektit të testimit, zinxhirët e moduleve Burp, testet specifike, tabela e testeve, rregullat për objektivat C/D. Vërejtje: skedari është `.docx`, jo `.pdf` siç përmendet në kërkesën e grupit. |
+| `Project_Requirements.docx` | Kërkesat e detyrës: zgjedhja e objektit të testimit, zinxhirët e moduleve Burp, testet specifike, tabela e testeve, rregullat për objektivat C/D. Vërejtje: ekzistojnë edhe `Project_Requirements.pdf` dhe `.docx`; kontrolli i përputhjes me raportin është ende i hapur. |
 | `Shablloni_Seminar_Paper_2026_UP.docx` | Shablloni zyrtar i raportit teknik (FIEK, Siguria në Internet). Strukturë: Abstrakti (200–250 fjalë), Hyrje, Qëllimi, Pjesa kryesore, Konkluzione, Referencat (IEEE), plus figura/tabela me titra. |
 | `docs/prompts/01-initial-prompt.md` | Kërkesa origjinale e grupit (ruajtur fjalë për fjalë). |
 
@@ -150,4 +150,4 @@ Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI
 
 1. **Mangësi të qëllimshme kundrejt "secure coding".** Prompt-i kërkon si secure coding, ashtu edhe 10 cënueshmëri të qëllimshme. Vendimi: aplikacioni ndërtohet me praktika të sigurta si bazë, por përmban 13 mangësi të qëllimshme të **dokumentuara** në `SECURITY.md`. Pas testimit në Burp, mangësitë u rregulluan dhe testet u rikthyen (retest).
 2. **Lista para testimit.** Lista e mangësive u commit-ua (`adfbf1e`) para commit-it të rregullimit (`56b5ce6`). Git vetëm e provon këtë rend; nuk provon vetë që çdo test u krye pas listës.
-3. **Skedari "PDF".** Kërkesa thotë `Project_Requirements.pdf`; skedari i dhënë është `.docx`. Përdoret ai.
+3. **Skedari "PDF".** Kërkesa thotë `Project_Requirements.pdf`; ky skedar tani ekziston në Downloads. Kontrolli i përputhjes me raportin është ende i hapur.

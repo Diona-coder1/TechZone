@@ -2,10 +2,10 @@
 
 Data e përditësimit: 2026-12-19
 
-Legjenda: ✅ = e kryer dhe e dëshmuar në repository · ⏳ = pjesërisht · ⬜ = e hapur.
+Legjenda: ✅ = e kryer dhe e dëshmuar (në repository ose në raportin final) · ⏳ = pjesërisht · ⬜ = e hapur.
 
 ## Faza 0 – Analiza e kërkesave ✅
-- ✅ Leximi i `Project_Requirements.docx` dhe i shablloni `Shablloni_Seminar_Paper_2026_UP.docx`.
+- ✅ Leximi i `Project_Requirements.pdf` (dhe `Project_Requirements.docx` si version tjetër) dhe i shablloni `Shablloni_Seminar_Paper_2026_UP.docx`.
 - ✅ Krijimi i `REQUIREMENTS.md` (lista e kërkesave, statuset, automatizuar kundrejt manual).
 - ✅ Ruajtja e prompt-it origjinal: `docs/prompts/01-initial-prompt.md`.
 - ✅ Krijimi i strukturës së dosjeve sipas propozimit të grupit.
@@ -14,8 +14,9 @@ Legjenda: ✅ = e kryer dhe e dëshmuar në repository · ⏳ = pjesërisht · �
 ## Faza 1 – Mjedisi dhe skeleti i repository ✅
 - ✅ Dosjet: `app/`, `public/`, `database/`, `docker/`, `tests/`, `bin/`, `docs/`.
 - ✅ Docker Desktop 4.103.0 dhe Git janë në përdorim (dokumentuar te `TESTING.md` §3).
-- ✅ `git init` dhe commit-et e para; repository është sinkronizuar me `origin/main` në GitHub.
+- ✅ `git init` dhe commit-et e para; `origin/main` përmban commit-in më të fundit (`9505b40`), i shtyrë me miratim.
 - ✅ `README.md`, `.env.example`, `.gitignore`, `.dockerignore`, `.gitattributes`, `docker-compose.yml`, `docker/php/Dockerfile`.
+- ✅ Repository është publike: `https://github.com/Diona-coder1/TechZone` u hap pa autentikim (HTTP 200, verifikuar më 2026-12-19).
 
 ## Faza 2 – Aplikacioni ⏳
 - ✅ Skema e databazës (`database/schema.sql`): users, categories, products, coupons, orders, order_items; constraint-et CHECK, FK, UNIQUE.
@@ -34,46 +35,49 @@ Legjenda: ✅ = e kryer dhe e dëshmuar në repository · ⏳ = pjesërisht · �
 - ✅ Testet automatike HTTP në `tests/security_tests.php`: 10 defensive (T-D01…T-D10) dhe 12 gap (G-S01…G-S13 pa S-10). Ekzekutimi në Docker: 10/10 PASS; gap-et ishin CONFIRMED para rregullimit dhe NOT-REPRODUCED pas tij (`TESTING.md` §3, `docs/burp-results.md`).
 - ✅ `TESTING.md` – tabela e 14 testeve me hipotezat dhe rezultatet e pritura (plani), dhe lidhja te rezultatet.
 - ✅ `SECURITY.md` – 13 mangësi, 13 kontrolle defensive, 14 hipoteza.
-- ✅ `docs/burp-modules.md` – Target/Site map, Proxy, Repeater, Comparer; tabela e moduleve; strukturë e HTTP; checklist screenshot-esh.
+- ✅ `docs/burp-modules.md` – Target/Site map, Proxy, HTTP history, Repeater, Comparer; zinxhirët e moduleve; checklist screenshot-esh.
 - ✅ `docs/finding-template.md` – template për gjetjet (CVSS, vektori, ndikimi, rregullimi, verifikimi).
+- ✅ Vlerat CVSS v3.1 (vektorët dhe pikët bazë) për T1, T2, T7, T8, T9, T10 dhe T14 u rillogaritën dhe përputhen (`docs/report/work/` dhe raporti, Tabela 6).
 - ⬜ Verifikimi i kodeve WSTG (CONF-07, CLNT-07, ERRH, etj.) në faqen zyrtare të OWASP.
-- ⬜ Vlerat CVSS (pikët dhe vektorët) për çdo gjetje.
 
 ## Faza 4 – Testimi në Burp Suite ⏳
 - ✅ Demonstrimet T1–T14 u kryen nga asistenti AI (Claude) me lejen e instruktores, me trafik `curl` përmes Burp proxy (`127.0.0.1:8081`). Rezultatet: `docs/burp-results.md`.
-- ✅ Screenshot-et e Burp për 13 nga 14 testet dhe për scope/site map/history (`docs/screenshots/burp/`). Mungon T12.
+- ✅ Screenshot-et e Burp për 13 nga 14 testet dhe për scope/site map/history (`docs/screenshots/burp/`). Mungon T12: nuk ekziston screenshot i Burp; dëshmia është HTTP raw (`docs/evidence/T12-*.txt`).
+- ✅ Moduli i tabelës së Burp (Target, Site map, Proxy, HTTP history, Repeater, Comparer) është në raport, 3.4.
 - ⬜ Testimi manual nga studentët në Burp, me hipotezën e shkruar para testimit.
 - ⬜ Zinxhirët e moduleve (R-09) dhe krahasimi i dy llogarive në Comparer për të gjitha testet (R-19).
 - ⬜ Ruajtja e historisë HTTP me datë dhe orë (R-20); eksporti i plotë nuk është kryer.
 
 ## Faza 5 – Rregullimi dhe retest ✅ (me kufizime)
-- ✅ Rregullimi i mangësive: commit `56b5ce6` ("Fix documented security gaps and record Burp retest results").
-- ✅ Retest i T1–T14 është regjistruar te `docs/burp-results.md`: 13 teste "Rregulluar", T11 "Mbrojtur pa ndryshim".
+- ✅ Rregullimi i mangësive: commit `56b5ce6` ("Fix documented security gaps and record Burp retest results"); gjendja para tij është `1290898`.
+- ✅ Retest i T1–T14 është regjistruar te `docs/burp-results.md`: 13 teste "Rregulluar" (T1–T10, T12, T13, T14), T11 "Mbrojtur pa ndryshim".
 - ⏳ T4: retest-i në Burp nuk ishte i plotë (kërkesa e dytë kishte CSRF të pavlefshëm). Testi automatik `G-S04` e konfirmoi rregullimin.
 - ⬜ Retest-i manual nga studentët.
 - ⬜ `docs/retesting/` është bosh; rezultatet e retest-it janë te `docs/burp-results.md`.
 
-## Faza 6 – Raporti teknik (.docx) ⏳
-- ✅ Raporti final u krijua mbi shabllonin zyrtar: `TechZone final version.docx` dhe `TechZone final version.pdf` (në Desktop, jo në repository).
-- ✅ Versioni i korrigjuar u ruajt si `TechZone final corrected.docx` dhe `TechZone final corrected.pdf` në Desktop (52 faqe; Shtojca A 17 faqe; 12 faqe për student). Origjinali dhe backup-i nuk u prekën. Nuk u shtyp asgjë në GitHub.
+## Faza 6 – Raporti teknik (.docx) ✅ (me kufizime)
+- ✅ Raporti final në Desktop: `TechZone final.docx` dhe `TechZone final.pdf` (52 faqe; Shtojca A 17 faqe; 12 faqe për student). Jo në repository.
 - ✅ Abstrakti: 235 fjalë (kërkohen 200–250), në faqen 4.
-- ✅ Vlerësimi CVSS: të gjitha pikët e Tabelës 6 u rillogaritën nga vektorët sipas CVSS v3.1 dhe përputhen.
-- ⬜ Verifikimi i numrave të faqeve, TOC dhe listave në Word.
-- ⬜ Referencat IEEE: verifikimi manual i burimeve.
-- ⬜ Versioni i repository-t të raportit (`docs/report/TechZone-Raporti-AL.docx` dhe versionet e tjera) është i vjetër; vendimi për përditësimin është në pritje.
+- ✅ Ndarja e punës (Tabela 7, 3.9): Diart 4–11 & 36–39; Diona 12–19 & 40–43; Diellor 20–27 & 44–47; Dielsa 28–34 & 48–52.
+- ✅ Ndryshimi i T10: "reflektim HTML pa kodim, XSS i mundshëm, i pakonfirmuar" në të gjithë raportin.
+- ✅ Demonstrimet në 3.4 përshkruhen si të kryera nga AI me lejen e instruktores; pjesëmarrja e studentëve nuk është verifikuar.
+- ✅ Shtojca A: T1 ka ekstraktin "para" nga screenshot-i Burp dhe "pas" nga HTTP raw; header-at Keep-Alive/Connection janë hequr.
+- ⬜ Verifikimi i referencave IEEE me burimet origjinale.
+- ⬜ Versioni i repository-t të raportit (`docs/report/TechZone-Raporti-AL.docx`) është i vjetër dhe nuk pasqyron `TechZone final.docx`.
+- ⬜ Pamja e screenshot-it T1 "para" (`T1-before-repeater-200.jpg`) përmban cookie-n e sesionit të pamaskuar; nuk u ndryshua, sepse screenshot-et nuk prekën.
 
 ## Faza 7 – Përfundimi ⏳
 - ✅ `README.md` i rishikuar: instalimi, llogaritë demo, struktura e projektit, dokumentacioni.
 - ✅ Rishikimi i konsistencës së dokumentacionit (2026-12-19): statuset, testet, mangësitë dhe kufizimet.
-- ⬜ Hiqen emailet e studentëve nga skriptet e raportit (O-08 në `REQUIREMENTS.md`).
-- ⬜ Vendimi për publikimin e repository-t (vetëm me miratim të qartë).
+- ✅ Emailet e studentëve u hoqën nga skriptet e raportit dhe lexohen nga `students.local.json` (i ignoruar nga git); shih O-08 në `REQUIREMENTS.md`. Emailet mbeten në historikun e commit-eve të vjetër.
+- ✅ Publikimi i repository-t: publike (verifikuar); push-i i commit-eve `b789a86` dhe `9505b40` u bë me miratim.
 
 ---
 
 ## Detyrat e hapura (manuale)
-- Testimi manual në Burp Suite nga studentët dhe kapja e screenshot-eve (T12 mungon).
+- Testimi manual në Burp Suite nga studentët dhe kapja e screenshot-it për T12.
 - Verifikimi i shfletuesit për A-12 dhe verifikimi në macOS (A-02).
-- Verifikimi i referencave (lexim i burimeve).
-- Zgjerimi i abstraktit në 200–250 fjalë.
+- Verifikimi i referencave IEEE (lexim i burimeve).
 - Konfirmimi i afatit dhe formës së dorëzimit me instruktoren Arbena Musa.
 - Konfirmimi nga studentët i kontributit individual (`docs/prompts/README.md`).
+- Vendimi nëse historiku i Git me emailet e vjetra duhet rishkruar (kërkon miratim të veçantë).
