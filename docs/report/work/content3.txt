@@ -1,5 +1,5 @@
 H1|Abstrakti
-P|Ky punim përshkruan ndërtimin e aplikacionit TechZone, një dyqan elektronik me PHP 8.3, MariaDB 11 dhe Docker Compose, dhe testimin e sigurisë së tij me Burp Suite Community. Aplikacioni ka dy role (klient dhe administrator), 26 produkte me çmime në euro dhe 13 dobësi të qëllimshme, të dokumentuara në SECURITY.md. Për dobësitë T1–T10 u regjistruan kërkesat dhe përgjigjet para rregullimit, u rregullua kodi dhe u bë retest me të njëjtat kërkesa. Të dhënat e vërejtura para rregullimit u konfirmuan në të 10 rastet, dhe pas rregullimit nuk riprodhohet asnjë prej tyre. T11 (SQL injection) nuk u konfirmua, ndërsa T12 (gabimet me detaje) nuk u krye. Demonstrimet u kryen nga një asistent AI me lejen e instruktores, siç është përmendur në raport.
+P|Ky punim përshkruan ndërtimin e aplikacionit TechZone, një dyqan elektronik me PHP 8.3, MariaDB 11 dhe Docker Compose, dhe testimin e sigurisë së tij me Burp Suite Community. Aplikacioni ka dy role (klient dhe administrator), 26 produkte me çmime në euro dhe 13 dobësi të qëllimshme, të dokumentuara në SECURITY.md. Për dobësitë T1–T10 u regjistruan kërkesat dhe përgjigjet para rregullimit, u rregullua kodi dhe u bë retest me të njëjtat kërkesa. Të dhënat e vërejtura para rregullimit u konfirmuan në të 10 rastet, dhe pas rregullimit nuk riprodhohet asnjë prej tyre. T11 (SQL injection) nuk u konfirmua, ndërsa T12 (gabimet me detaje, S-10) u konfirmua me APP_DEBUG=1 dhe u verifikua pas rregullimit. Demonstrimet u kryen nga një asistent AI me lejen e instruktores, siç është përmendur në raport.
 H1|1 Hyrje
 P|Siguria e aplikacioneve web është një nga fushat me kërkesën më të madhe në industri, sepse shumica e incidenteve ndodhin nga gabime në aplikacion, jo nga infrastruktura. Dyqanet elektronike janë veçanërisht të ndjeshme, sepse trajtojnë llogari përdoruesish, porosi, pagesa të simuluara dhe çmime, dhe çdo gabim në logjikën e biznesit mund të kthehet në humbje financiare.
 P|Motivimi i këtij projekti është të kombinohen dy aspekte që zakonisht studiohen veçmas: zhvillimi i një aplikacioni dhe testimi i tij sistematik. Projekti është pjesë e lëndës Siguria në Internet dhe kërkon që studentët të ndërtojnë një aplikacion, të identifikojnë dobësitë e tij me Burp Suite dhe të dokumentojnë çdo rezultat me dëshmi reale.
@@ -54,11 +54,11 @@ R|T8 Sasi negative|-2 pranohet, totali -1.898,00 €|Vulnerable|-2 refuzohet, to
 R|T9 Kupon dy herë|WELCOME10 dy herë, totali 759,20 €|Vulnerable|Një herë, totali 854,10 €|Rregulluar
 R|T10 XSS|<b>test123</b> shfaqet i papërpunuar|Vulnerable|Koduar: &lt;b&gt;test123&lt;/b&gt;|Rregulluar
 R|T11 SQLi|Pa gabim SQL, parametra të lidhur|Mbrojtur|E njëjta sjellje|Mbrojtur
-R|T12 Gabime me detaje|Nuk u krye|Pa testuar|Pa testuar|Pa testuar
+R|T12 Gabime me detaje|Gjurmë e plotë me APP_DEBUG=1 (PDOException)|Vulnerable|Mesazh i përgjithshëm, pa gjurmë|Rregulluar
 R|T13 Header-at|Asnjë header|Vulnerable|CSP, X-Frame-Options, nosniff prezentë|Rregulluar
 R|T14 CORS|Origin reflektohet me credentials|Vulnerable|Nuk kthehet header CORS|Rregulluar
 P|Dy rezultate meritojnë shpjegim të veçantë. T11 nuk konfirmoi SQL injection, sepse të gjitha pyetjet përdorin prepared statements me PDO. T4 u verifikua edhe me testin automatik G-S04, i cili bën login të vlefshëm dhe krahason ID-në e sesionit, dhe ky është rezultati më i plotë.
-P|T12 (S-10) nuk u krye. Për ta kryer duhen APP_DEBUG=1 dhe një kërkesë që shkakton gabim. Mbetet detyrë e hapur.
+P|T12 (S-10) u krye me APP_DEBUG=1. Kur baza e të dhënave nuk ishte e disponueshme, /shop ktheu 500 dhe faqja shfaqi gjurmën e plotë të PDOException-it, me skedarët dhe rreshtat e kodit. Me APP_DEBUG=0 e njëjta kërkesë kthen vetëm mesazhin e përgjithshëm, pa gjurmë. Përgjigjet e plota janë në docs/evidence/T12-raw-http-debug-trace.txt dhe T12-after-raw-http-generic-error.txt.
 H2|3.5 Dëshmitë e Burp Suite
 P|Figurat e mëposhtme tregojnë konfigurimin e Burp dhe çdo test në formën para–pas. Çdo figurë ka shpjegimin e vet nën të. Screenshot-et origjinale janë në docs/screenshots/burp/.
 PAIR|B01-target-scope.jpg|Konfigurimi i Target → Scope|Prefiksi http://localhost:8080/ është shtuar në scope, që vetëm trafiku i aplikacionit të regjistrohet.|B03-proxy-http-history.jpg|HTTP history i Burp|Kërkesat e kapura përmes proxy-t 127.0.0.1:8081, me kërkesën GET /orders/5 të zgjedhur.
@@ -90,7 +90,7 @@ R|T10 XSS (S-09)|AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|Kërkon klikim të përdoru
 R|T14 CORS (S-13)|AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N|Kërkon faqe të keqe dhe viktimë të kyçur
 H2|3.7 Rregullimet dhe retest
 P|Dobësitë u rregulluan në kod: kontrolli i pronarit të porosisë, roli i administratorit te admin_action, lista e lejuar e fushave të API-t, session_regenerate_id në login [7], heqja e cookie-t remember, çmimet nga databaza, validimi i sasisë, kuponi i njëtë vetëm një herë, escape-i i HTML, header-at e sigurisë, origin i lejuar dhe cookie-t me HttpOnly dhe SameSite.
-P|Retest-i në Burp dhe testet automatike konfirmuan rregullimin. Testet automatike pas rregullimit: 10 nga 10 teste mbrojtëse kaluan (PASS), dhe të 12 testet e dobësive treguan NOT-REPRODUCED. S-10 u adresua vetëm në konfigurim (APP_DEBUG=0 si parazgjedhje) dhe nuk u verifikua me Burp, sepse T12 nuk u krye.
+P|Retest-i në Burp dhe testet automatike konfirmuan rregullimin. Testet automatike pas rregullimit: 10 nga 10 teste mbrojtëse kaluan (PASS), dhe të 12 testet e dobësive treguan NOT-REPRODUCED. S-10 u adresua në konfigurim (APP_DEBUG=0) dhe u verifikua me Burp në T12: pas rregullimit, gabimi i bazës së të dhënave nuk shfaq gjurmë.
 H2|3.8 Pamja e dyqanit TechZone
 P|Dyqani u përmirësua vizualisht: çdo produkt ka foto në vend të ilustrimit gjeneric. Fotot ruhen te public/assets/img/products/ dhe shërbehen nga /product-image/<slug>. Nëse nuk ekziston foto, shfaqet ilustrimi SVG i gjeneruar nga kodi. Dy skedarë u riemëruan që të përputhen me slug-et e produkteve në bazën e të dhënave.
 P|Faqja kryesore ka galeri me tre produkte nga lista e produkteve të reja, dhe faqja e shportës shfaq miniaturë për çdo produkt. Këto ndryshime nuk prekin logjikën e sigurisë.
@@ -109,10 +109,10 @@ R|Diart Selmani|25%|Testet Burp T1–T3 dhe figurat përkatëse
 R|Diellor Sinani|25%|Testet Burp T4–T7 dhe figurat përkatëse
 R|Dielsa Maloku|25%|Testet Burp T8–T10, testet automatike dhe Shtojca A
 H1|4 Konkluzione
-P|Projekti arriti qëllimin kryesor: u ndërtua një aplikacion funksional me 26 produkte dhe dy role, u identifikuan dhe u dokumentuan 13 dobësi, u kryen demonstrimet në Burp Suite dhe u bë retest pas rregullimit. T1–T10 u konfirmuan para rregullimit dhe nuk riprodhohen pas tij. T11 nuk u konfirmua dhe T12 nuk u krye.
+P|Projekti arriti qëllimin kryesor: u ndërtua një aplikacion funksional me 26 produkte dhe dy role, u identifikuan dhe u dokumentuan 13 dobësi, u kryen demonstrimet në Burp Suite dhe u bë retest pas rregullimit. T1–T10 u konfirmuan para rregullimit dhe nuk riprodhohen pas tij. T11 nuk u konfirmua, ndërsa T12 u konfirmua dhe u verifikua pas rregullimit.
 P|Dobësitë më kritike ishin IDOR (T1) dhe veprimet e administratorit pa kontroll rolesh (T2). Manipulimi i çmimit (T7) tregoi se logjika e biznesit nuk mund të besohet nga klienti, dhe session fixation (T4) tregoi se identifikimi duhet të rigjenerojë sesionin.
 P|Teknikat kryesore ishin Proxy për kapjen e kërkesave, Repeater për ndryshimin dhe ridërgimin, dhe Comparer për të verifikuar ndryshimin e sjelljes. Kufizimet janë se demonstrimet u kryen nga AI dhe jo nga studentët, se CVSS dhe kodet WSTG duhet verifikuar përpara dorëzimit, dhe se shfletuesi i integruar i Burp nuk u testua me klikime.
-P|Puna e mbetur përfshin kryerjen e T12 (S-10) me APP_DEBUG=1 dhe publikimin e repo-s në GitHub pas miratimit. Një zgjerim i mundshëm është testimi me Burp Scanner në versionin Professional.
+P|Puna e mbetur përfshin vetëm publikimin e repo-s në GitHub, vetëm pas miratimit tuaj. Një zgjerim i mundshëm është testimi me Burp Scanner në versionin Professional.
 H1|5 Referencat
 REF|1|OWASP Foundation, “OWASP Top 10:2021,” OWASP, 2021. [Online]. Available: https://owasp.org/Top10/ (accessed Dec. 19, 2026).
 REF|2|OWASP Foundation, “OWASP Web Security Testing Guide (WSTG) v4.2,” OWASP, 2020. [Online]. Available: https://owasp.org/www-project-web-security-testing-guide/ (accessed Dec. 19, 2026).

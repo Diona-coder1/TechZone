@@ -1,0 +1,16 @@
+﻿HTTP/1.1 500 Internal Server Error
+Date: Sat, 19 Dec 2026 13:03:42 GMT
+Server: Apache/2.4.72 (Debian)
+Set-Cookie: TZSESSID=65dbdcc2474ffc4f5ee9a1e89a579cf2; path=/; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Length: 60
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+Ndodhi një gabim i brendshëm. Provoni përsëri më vonë.

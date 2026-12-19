@@ -19,7 +19,7 @@
 | T9 | Kuponi `WELCOME10` i aplikuar dy herë | U aplikua 2 herë (zbritje 60%) | **Vulnerable** | U aplikua 1 herë (zbritje 10%) | **Rregulluar** |
 | T10 | Reflected XSS: `q=<b>test123</b>` në `/shop` | Shfaqet e papërpunuar: `<b>test123</b>` | **Vulnerable** | Shfaqet e koduar, nuk ka HTML aktiv | **Rregulluar** |
 | T11 | SQL injection: `q=' OR '1'='1` | `200`, pa gabim SQL, por kërkesa është me parametra (prepared statements) | **Nuk u konfirmua** (mbrojtur) | `200`, e njëjta sjellje | Mbrojtur (pa ndryshim) |
-| T12 | Gabimet me detaje (`APP_DEBUG=1`) | **NUK U KRYE** në këtë sesion | **Pa testuar** | **Pa testuar** | – |
+| T12 | Gabimet me detaje (`APP_DEBUG=1`), kërkesa `GET /shop` me bazën e të dhënave të ndalur | Gjurmë e plotë e PDOException-it (`500`) | **Vulnerable** | Mesazh i përgjithshëm, pa gjurmë (`500`) | **Rregulluar** |
 | T13 | Header-at e sigurisë (CSP, X-Frame-Options, nosniff) | Asnjë header | **Vulnerable** | 3 header-at janë prezentë | **Rregulluar** |
 | T14 | CORS me `Origin: https://attacker.example.test` | Reflektohet me `Allow-Credentials: true` | **Vulnerable** | Nuk kthehet header CORS | **Rregulluar** |
 
@@ -27,7 +27,7 @@
 
 - **T4:** retest-i në Burp u bë me kërkesën e dytë me CSRF të pavlefshëm, prandaj nuk ishte test i plotë. Rezultati i plotë (login i vlefshëm, ID-ja e sesionit krahasohet) është në testin automatik `G-S04`, i cili kaloi si **NOT-REPRODUCED**.
 - **T10 dhe T11:** kërkesat u dërguan me `curl` dhe jo me shfletues; XSS nuk u testua në shfletues të vërtetë.
-- **T12 (S-10):** nuk u krye. Për ta kryer, duhet `APP_DEBUG=1` dhe një kërkesë që shkakton gabim (p.sh. `/orders/abc`). Mbetet detyrë e hapur.
+- **T12 (S-10):** u krye. `/orders/abc` nuk prodhon gabim (rruga kërkon numër dhe kthen 404), prandaj gabimi u shkaktua duke ndaluar kontejnerin e `db` përkohësisht. Me `APP_DEBUG=1` u shfaq gjurma e plotë; me `APP_DEBUG=0` mesazhi u kthye i përgjithshëm. Dëshmitë: `docs/evidence/T12-raw-http-debug-trace.txt` dhe `T12-after-raw-http-generic-error.txt`. Screenshot-i i Burp për T12 nuk u kap.
 - **Llogaritë demo:** T3 ndryshoi rolin e `lind` në `admin` dhe u rikthye në `customer` me SQL. Llogaritë `tz-mass-*` u krijuan nga testet automatike dhe kanë `role=customer`.
 - **Dëshmitë:** screenshot-i i vetëm i T1 është te `docs/screenshots/raw/` (i gitignoruar, sepse përmban sesionin). Trafiku i plotë i Burp nuk është eksportuar.
 

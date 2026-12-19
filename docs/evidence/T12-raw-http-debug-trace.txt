@@ -1,0 +1,30 @@
+﻿HTTP/1.1 500 Internal Server Error
+Date: Sat, 19 Dec 2026 13:03:18 GMT
+Server: Apache/2.4.72 (Debian)
+Set-Cookie: TZSESSID=e8a9cb1d5e242304f5fb57c3e5734eef; path=/; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Length: 1002
+Connection: close
+Content-Type: text/html; charset=UTF-8
+
+<pre style="white-space:pre-wrap">PDOException: PDO::__construct(): php_network_getaddresses: getaddrinfo for db failed: Name or service not known in /var/www/app/app/bootstrap.php:35
+Stack trace:
+#0 /var/www/app/app/bootstrap.php(35): PDO-&gt;__construct(&#039;mysql:host=db;d...&#039;, &#039;techzone&#039;, Object(SensitiveParameterValue), Array)
+#1 /var/www/app/app/controllers.php(84): db()
+#2 /var/www/app/public/index.php(34): page_shop()
+#3 /var/www/app/public/index.php(67): {closure}(Array)
+#4 {main}
+
+Next PDOException: SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for db failed: Name or service not known in /var/www/app/app/bootstrap.php:35
+Stack trace:
+#0 /var/www/app/app/bootstrap.php(35): PDO-&gt;__construct(&#039;mysql:host=db;d...&#039;, &#039;techzone&#039;, Object(SensitiveParameterValue), Array)
+#1 /var/www/app/app/controllers.php(84): db()
+#2 /var/www/app/public/index.php(34): page_shop()
+#3 /var/www/app/public/index.php(67): {closure}(Array)
+#4 {main}</pre>
