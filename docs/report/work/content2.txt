@@ -1,0 +1,122 @@
+H1|Abstrakti
+P|Ky punim përshkruan ndërtimin e aplikacionit TechZone, një dyqan elektronik me PHP 8.3, MariaDB 11 dhe Docker Compose, dhe testimin e sigurisë së tij me Burp Suite Community. Aplikacioni ka dy role (klient dhe administrator), 26 produkte me çmime në euro dhe 13 dobësi të qëllimshme, të dokumentuara në SECURITY.md. Për dobësitë T1–T10 u regjistruan kërkesat dhe përgjigjet para rregullimit, u rregullua kodi dhe u bë retest me të njëjtat kërkesa. Të dhënat e vërejtura para rregullimit u konfirmuan në të 10 rastet, dhe pas rregullimit nuk riprodhohet asnjë prej tyre. T11 (SQL injection) nuk u konfirmua, ndërsa T12 (gabimet me detaje) nuk u krye. Demonstrimet u kryen nga një asistent AI me lejen e instruktores, siç është përmendur në raport.
+H1|Hyrje
+P|Siguria e aplikacioneve web është një nga fushat me kërkesën më të madhe në industri, sepse shumica e incidenteve ndodhin nga gabime në aplikacion, jo nga infrastruktura. Dyqanet elektronike janë veçanërisht të ndjeshme, sepse trajtojnë llogari përdoruesish, porosi, pagesa të simuluara dhe çmime, dhe çdo gabim në logjikën e biznesit mund të kthehet në humbje financiare.
+P|Motivimi i këtij projekti është të kombinohen dy aspekte që zakonisht studiohen veçmas: zhvillimi i një aplikacioni dhe testimi i tij sistematik. Projekti është pjesë e lëndës Siguria në Internet dhe kërkon që studentët të ndërtojnë një aplikacion, të identifikojnë dobësitë e tij me Burp Suite dhe të dokumentojnë çdo rezultat me dëshmi reale.
+P|Sfida kryesore është se aplikacioni nuk duhet të jetë një imitim i pastër, por duhet të ketë dobësi të vërteta që mund të përdoren dhe të verifikohen. Në të njëjtën kohë, ai duhet të mbetet i kufizuar vetëm në mjedisin lokal (localhost), pa të dhëna reale dhe pa pagesa reale. Kontributi i këtij punimi është një aplikacion i dokumentuar me 13 dobësi të qëllimshme, 22 teste automatike, dhe një set demonstrimesh në Burp Suite me kërkesa, përgjigje dhe retest për secilën dobësi.
+P|Problemi i zgjidhur është si të identifikohen dhe verifikohen dobësitë e një aplikacioni e-commerce në mënyrë të riprodhueshme, dhe si të dokumentohet çdo rezultat pa e tejkaluar atë që u vërtetua realisht.
+H1|Qëllimi i punimit
+P|Qëllimi i punimit është ndërtimi i aplikacionit TechZone dhe testimi i sigurisë së tij me Burp Suite Community, sipas metodologjisë së OWASP WSTG [2]. Çdo dobësi ka hipotezë të shkruar para testit, rezultat të vërejtur, konkluzion, vlerësim të rrezikut, rekomandim dhe retest.
+H2|Arsyet e zgjedhjes së Burp Suite
+P|Burp Suite është standardi industrial për testimin manual të aplikacioneve web [3]. Versioni Community ofron Proxy, Target, HTTP history, Repeater, Comparer dhe Intruder me kufizime. Për projektin u përdorën Proxy, Repeater dhe Comparer, sepse mjaftojnë për demonstrimet e planifikuara: IDOR, manipulim kërkesash dhe krahasim i përgjigjeve.
+H2|Përparësitë dhe mangësitë krahasuar me mjete të tjera
+P|OWASP ZAP është një alternativë me kod të hapur dhe pa kufizime të versionit Community, por ka UI më të ndërlikuar për Repeater dhe Comparer. Për testim manual me kërkesa të ndërlikuara, Burp Suite është më i shpejtë dhe më i qartë. Mangësia kryesore e Burp Community është mungesa e Scanner-it aktiv, prandaj çdo test u krye manualisht.
+H2|Metoda e mbledhjes së informacionit
+P|Informacioni u mblodh nga tri burime: kërkesat e lëndës, dokumentacioni zyrtar i Burp Suite dhe i PortSwigger Web Security Academy [3], [4], dhe rezultatet e vërejtura gjatë testimit. Për çdo test u ruajtën kërkesat dhe përgjigjet nga Burp HTTP history, u bënë screenshot-e dhe u regjistruan rezultatet në TESTING.md.
+H1|Pjesa kryesore
+H2|Arkitektura e aplikacionit
+P|TechZone funksionon në dy kontejnerë Docker: db (MariaDB 11) dhe web (PHP 8.3 me Apache). Llogaritë demo krijohen automatikisht kur niset kontejneri web. Aplikacioni ka një front controller (public/index.php) dhe të gjitha kërkesat kalojnë përmes tij. Sesioni menaxhohet nga PHP, fjalëkalimet ruhen me password_hash, dhe çdo formë ka token CSRF. Portet lidhen vetëm me 127.0.0.1: 8080 për aplikacionin dhe 8081 për Burp proxy.
+P|Aplikacioni ka 26 produkte fiktive në 7 kategori, me çmime në euro, dhe tre kupona: WELCOME10, SUMMER20 dhe FLAT50. Roli i klientit mund të shohë dyqanin, shportën, checkout-in dhe porositë e veta. Roli i administratorit ka panel për produkte, kategori, porosi, përdorues dhe kupona.
+H2|Dobësitë e qëllimshme
+P|Të 13 dobësitë janë të dokumentuara në SECURITY.md me ID-në S-01 deri S-13. Tabela 1 përmbledh ato dhe lidh çdo dobësi me kategorinë e OWASP Top 10 2021 [1] dhe me kodin e WSTG [2].
+CAP|Dobësitë e qëllimshme të TechZone, me kategoritë OWASP 2021 dhe kodet WSTG
+T|ID|Dobësia|OWASP 2021|Vendndodhja|WSTG
+R|S-01|IDOR – porosia e klientit tjetër hapet|A01 Kontrolli i aksesit|app/controllers.php, page_order()|ATHZ-04
+R|S-02|Veprimet e administratorit pa kontroll të rolit|A01|admin_action()|ATHZ-02
+R|S-03|Mass assignment i rolit në API|A01 / API3:2023|api_profile()|ATHZ-03
+R|S-04|Session fixation pas login-it|A07 Identifikim|login_submit()|SESS-03
+R|S-05|Cookie “më mbaj mend” i falsifikueshëm|A07|current_user(), login_submit()|SESS-01
+R|S-06|Cookie i sesionit pa HttpOnly|A05 Konfigurim|bootstrap.php|SESS-02
+R|S-07|Çmimi i besuar nga klienti në checkout|A04 Dizajn i pasigurt|checkout_place()|BUSL-01
+R|S-08|Sasi negative në shportë|A04|cart_update()|BUSL-05
+R|S-09|XSS i reflektuar në kërkimin e dyqanit|A03 Injection|views/shop.php|INPV-01
+R|S-10|Detaje gabimesh të shfaqura (APP_DEBUG=1)|A05|public/index.php|ERRH
+R|S-11|Mungojnë header-at e sigurisë|A05|public/index.php|CONF-07
+R|S-12|Kuponi mund të aplikohet disa herë|A04|cart_coupon()|BUSL-05
+R|S-13|CORS me origin të pabesuar dhe credentials|A05|api_profile()|CLNT-07
+P|Dobësitë S-01 deri S-13 u shtuan qëllimisht për qëllime edukative. Kodi i rregulluar nuk i përmban më ato. Kodet WSTG duhet të verifikohen me versionin zyrtar të WSTG para dorëzimit.
+H2|Metodologjia e testimit
+P|Testimi u krye në dy nivele. Niveli i parë ishte automatik: skripti tests/security_tests.php dërgon kërkesa HTTP me curl dhe kontrollon 10 teste mbrojtëse (që duhet të kalojnë) dhe 12 teste të dobësive (që duhet të konfirmojnë ose jo dobësinë). Niveli i dytë ishte manual: demonstrimet në Burp Suite, ku kërkesat u dërguan përmes proxy-t 127.0.0.1:8081 dhe u kontrolluan në HTTP history dhe në Repeater.
+P|Për secilin test u regjistruan tre gjendje kur ishte e mundur: para (versioni i pa rregulluar), gjatë (kërkesa e modifikuar me parametrin e theksuar) dhe pas (retest-i në versionin e rregulluar). Screenshot-et “para” të T1–T3 u bënë para rregullimit me kontejnerin e vjetër. Për T4–T10 versioni para rregullimit (commit 436f7e1) u ngrit përkohësisht në një worktree të veçantë, dhe pas demonstrimeve u rikthye versioni i rregulluar.
+P|T11, T13 dhe T14 u verifikuan me kërkesa të dërguara përmes proxy-t, dhe rezultatet u kontrolluan në HTTP history. Këto nuk kanë screenshot në raport. Kërkesat dhe përgjigjet e disa testeve (T1, T2, T3, T7 dhe T14) janë në Shtojcën A.
+H2|Rezultatet e demonstrimeve në Burp Suite
+CAP|Rezultatet e demonstrimeve në Burp Suite, para dhe pas rregullimit
+P|Tabela 2 përmbledh rezultatet e vërejtura para dhe pas rregullimit. Të gjitha demonstrimet u kryen nga asistenti AI me lejen e instruktores.
+T|Test|Para rregullimit (vërejtur)|Statusi|Pas rregullimit (retest)|Statusi
+R|T1 IDOR|Klienti “arta” hap porosinë #5 të “lind”: 200|Vulnerable|404 “Nuk u gjet”|Rregulluar
+R|T2 Admin action|Klienti thërret veprimin e adminit: 302|Vulnerable|403 “Qasja e ndaluar”|Rregulluar
+R|T3 Mass assignment|Përgjigja: role = admin|Vulnerable|role = customer|Rregulluar
+R|T4 Session fixation|ID-ja e sesionit nuk ndryshon|Vulnerable|ID e re pas login-it|Rregulluar
+R|T5 Cookie i falsifikuar|Hyrje me uid:1: 200|Vulnerable|302 në login|Rregulluar
+R|T6 HttpOnly|Mungon HttpOnly dhe SameSite|Vulnerable|HttpOnly; SameSite=Lax|Rregulluar
+R|T7 Çmimi|Porosia me 0,01 €|Vulnerable|Totali 949,00 €|Rregulluar
+R|T8 Sasi negative|-2 pranohet, totali -1.898,00 €|Vulnerable|-2 refuzohet, totali 949,00 €|Rregulluar
+R|T9 Kupon dy herë|WELCOME10 dy herë, totali 759,20 €|Vulnerable|Një herë, totali 854,10 €|Rregulluar
+R|T10 XSS|<b>test123</b> shfaqet i papërpunuar|Vulnerable|Koduar: &lt;b&gt;test123&lt;/b&gt;|Rregulluar
+R|T11 SQLi|Pa gabim SQL, parametra të lidhur|Mbrojtur|E njëjta sjellje|Mbrojtur
+R|T12 Gabime me detaje|Nuk u krye|Pa testuar|Pa testuar|Pa testuar
+R|T13 Header-at|Asnjë header|Vulnerable|CSP, X-Frame-Options, nosniff prezentë|Rregulluar
+R|T14 CORS|Origin reflektohet me credentials|Vulnerable|Nuk kthehet header CORS|Rregulluar
+P|Dy rezultate meritojnë shpjegim të veçantë. T11 nuk konfirmoi SQL injection, sepse të gjitha pyetjet përdorin prepared statements me PDO. T4 u verifikua edhe me testin automatik G-S04, i cili bën login të vlefshëm dhe krahason ID-në e sesionit, dhe ky është rezultati më i plotë.
+P|T12 (S-10) nuk u krye. Për ta kryer duhen APP_DEBUG=1 dhe një kërkesë që shkakton gabim. Mbetet detyrë e hapur.
+H2|Dëshmitë e Burp Suite
+P|Figurat e mëposhtme tregojnë konfigurimin e Burp dhe çdo test në formën para–pas. Çdo figurë ka shpjegimin e vet nën të. Screenshot-et origjinale janë në docs/screenshots/burp/.
+PAIR|B01-target-scope.jpg|Konfigurimi i Target → Scope|Prefiksi http://localhost:8080/ është shtuar në scope, që vetëm trafiku i aplikacionit të regjistrohet.|B03-proxy-http-history.jpg|HTTP history i Burp|Kërkesat e kapura përmes proxy-t 127.0.0.1:8081, me kërkesën GET /orders/5 të zgjedhur.
+PAIR|T1-before-repeater-200.jpg|T1 para: porosia e Lind-it hapet nga klienti Arta|Repeater tregon GET /orders/5 me sesionin e Arta-s dhe përgjigjen 200 OK, “Porosia #5 – TechZone”. Kjo tregon IDOR.|T1-after-repeater-404.jpg|T1 pas: retest-i me të njëjtin sesion|Përgjigjia është 404 “Nuk u gjet”. Serveri nuk e shfaq porosinë e një klienti tjetër.
+PAIR|T1-owner-lind-200.jpg|T1 kontroll: pronari e sheh porosinë e vet|Lind-i merr 200 OK për porosinë #5, pra kontrolli i pronarit funksionon për pronarin e vërtetë.|T1-comparer-200-vs-404.jpg|T1 Comparer: krahasimi i dy përgjigjeve|Comparer tregon 22 ndryshime midis përgjigjes 200 (para) dhe 404 (pas), përfshirë titullin dhe përmbajtjen.
+PAIR|T2-before-history-302.jpg|T2 para: veprimi i adminit nga klienti|Kërkesa POST /admin/action nga admini kthehet me 302 te /admin?section=products. Kjo është kërkesa e referencës.|T2-during-repeater-highlighted.jpg|T2 gjatë: klienti thërret veprimin e adminit|Parametrat action=product_toggle&id=1 janë theksuar në Repeater, me sesionin e klientit.
+PAIR|T2-after-repeater-403.jpg|T2 pas: retest-i me sesionin e klientit|Përgjigjia është 403 “Qasja e ndaluar”. Kontrolli i rolit në admin_action() funksionon.|T2-history-view.jpg|T2 history: kërkesat e kapura|Historia tregon kërkesat e adminit (302) dhe të klientit (403) pranë njëra-tjetrës.
+PAIR|T3-before-history-role-admin-200.jpg|T3 para: mass assignment në /api/profile|Kërkesa POST me {"role":"admin"} kthen 200 OK me role = admin.|T3-during-repeater-role-admin.jpg|T3 gjatë: fusha role e injektuar|Repeater tregon trupin {"role":"admin"} para dërgimit.
+PAIR|T3-after-repeater-role-customer-200.jpg|T3 pas: retest-i me role = admin|Kërkesa kthen 200 OK por role mbetet customer. Fusha e injektuar injorohet.|T4-before-login-no-new-session-id.jpg|T4 para: login pa ndryshim të ID-së së sesionit|Login-i u krye me cookie-n e parë (a3fd…) dhe nuk ka Set-Cookie të re. Session fixation është i mundur.
+PAIR|T4-after-login-new-session-id.jpg|T4 pas: ID e re pas login-it|Kërkesa e login-it me cookie-n para (2712…) kthen Set-Cookie me ID të re (133e…), pra sesioni rigjenerohet.|T5-forged-remember-cookie-200.jpg|T5 para: cookie tz_remember i falsifikuar|Cookie tz_remember=dWlkOjE= (uid:1 në base64) hap /profile me 200 OK, pa login.
+PAIR|T5-after-forged-cookie-302-login.jpg|T5 pas: refuzohet cookie-i i falsifikuar|Të njëjtin cookie e kthen 302 në /login. Cookie-i nuk pranohet më.|T6-before-set-cookie-no-httponly.jpg|T6 para: cookie i sesionit pa HttpOnly|Set-Cookie e sesionit ka vetëm path=/, pa HttpOnly dhe pa SameSite.
+PAIR|T6-after-set-cookie-httponly.jpg|T6 pas: cookie me HttpOnly dhe SameSite|Set-Cookie ka HttpOnly; SameSite=Lax, pra JavaScript nuk e lexon cookie-n.|T7-before-checkout-price-0.01-302.jpg|T7 para: çmimi 0,01 € në checkout|Kërkesa POST /checkout me price[3]=0.01 kthehet me 302 te porosia. Çmimi i posted u pranua.
+PAIR|T7-after-checkout-price-ignored-302.jpg|T7 pas: çmimi i posted injorohet|Kërkesa e njëjtë kthehet me 302, por totali i porosisë është 949,00 €, çmimi real nga databaza.
+PAIR|T8-before-cart-update-quantity-minus2-302.jpg|T8 para: sasi negative në shportë|Kërkesa POST /cart/update me quantities[3]=-2 pranohet me 302 dhe shporta shfaq vlerën negative.|T8-before-cart-response.jpg|T8 para: përgjigja e shportës|Përgjigjia e shportës tregon sasinë negative. Totali -1.898,00 € u verifikua me curl.|
+PAIR|T8-after-cart-update-minus2-302.jpg|T8 pas: sasia -2 refuzohet|Pas kërkesës me -2 totali mbetet 949,00 €, pra sasia e pavlefshme nuk ruhet.|T9-before-coupon-listed-twice.jpg|T9 para: kuponi WELCOME10 dy herë|Lista e kuponëve shfaq WELCOME10 dy herë, me dy butona “Hiq”. Zbritja zbatohet dy herë.
+PAIR|T9-before-coupon-request-302.jpg|T9 para: kërkesa e kuponit|Kërkesa POST /cart/coupon me code=WELCOME10 kthehet me 302 te /cart, dhe kërkesa e dytë bën të njëjtën gjë.|T9-after-coupon-302-sent-twice.jpg|T9 pas: kuponi aplikohet një herë|Pas dy kërkesave me të njëjtin kupon, lista shfaq vetëm një hyrje dhe totali është 854,10 €.
+PAIR|T10-before-shop-request-xss-payload.jpg|T10 para: payload-i XSS në kërkim|Kërkesa GET /shop?q=<b>test123</b> kthen 200 OK. Faqja shfaq tekstin e papërpunuar “Rezultatet për: <b>test123</b>”.|T10-after-search-value-escaped.jpg|T10 pas: vlera e koduar|Fusha e kërkimit shfaq &lt;b&gt;test123&lt;/b&gt;, pra HTML-ja nuk ekzekutohet.
+P|Screenshot-et e Burp nuk tregojnë gjithçka: totalet e T8 dhe T9 dhe reflektimin e T10 u verifikuan edhe me curl, dhe rezultatet janë në tabelën 2.
+H2|Dëshmia e T1 (IDOR)
+P|T1 është dokumentuar në figurat me emrat T1 para, T1 pas, T1 kontroll dhe T1 Comparer. Përgjigjja 200 për klientin Arta tregon IDOR, ndërsa 404 pas rregullimit tregon se kontrolli i pronarit funksionon. Pronari Lind merr ende 200 për porosinë e vet.
+H2|Vlerësimi i rrezikut dhe CVSS
+P|Për çdo gjetje u përdor vektori CVSS v3.1 i FIRST [6]. Tabela 3 jep vektorët. Pikët bazë duhet të llogariten me kalkulatorin zyrtar para dorëzimit dhe nuk janë shkruar këtu për të shmangur gabime.
+CAP|Vektorët CVSS v3.1 për gjetjet kryesore
+T|Gjetja|Vektori CVSS v3.1|Arsyetimi
+R|T1 IDOR (S-01)|AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N|Klienti lexon të dhëna private të tjerëve
+R|T2 Veprime admin (S-02)|AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H|Klienti ndryshon produkte, role dhe porosi
+R|T7 Çmimi (S-07)|AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N|Porosia paguhet me çmim të ulët
+R|T8 Sasi negative (S-08)|AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N|Totali negativ, ndikim i kufizuar
+R|T9 Kupon (S-12)|AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N|Zbritje e përsëritur
+R|T10 XSS (S-09)|AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|Kërkon klikim të përdoruesit
+R|T14 CORS (S-13)|AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N|Kërkon faqe të keqe dhe viktimë të kyçur
+H2|Rregullimet dhe retest
+P|Dobësitë u rregulluan në kod: kontrolli i pronarit të porosisë, roli i administratorit te admin_action, lista e lejuar e fushave të API-t, session_regenerate_id në login [7], heqja e cookie-t remember, çmimet nga databaza, validimi i sasisë, kuponi i njëtë vetëm një herë, escape-i i HTML, header-at e sigurisë, origin i lejuar dhe cookie-t me HttpOnly dhe SameSite.
+P|Retest-i në Burp dhe testet automatike konfirmuan rregullimin. Testet automatike pas rregullimit: 10 nga 10 teste mbrojtëse kaluan (PASS), dhe të 12 testet e dobësive treguan NOT-REPRODUCED. S-10 u adresua vetëm në konfigurim (APP_DEBUG=0 si parazgjedhje) dhe nuk u verifikua me Burp, sepse T12 nuk u krye.
+H2|Përmirësimet vizuale të dyqanit
+P|Dyqani u përmirësua vizualisht: çdo produkt ka foto në vend të ilustrimit gjeneric. Fotot ruhen te public/assets/img/products/ dhe shërbehen nga /product-image/<slug>. Nëse nuk ekziston foto, shfaqet ilustrimi SVG i gjeneruar nga kodi. Dy skedarë u riemëruan që të përputhen me slug-et e produkteve në bazën e të dhënave.
+P|Faqja kryesore ka galeri me tre produkte nga lista e produkteve të reja, dhe faqja e shportës shfaq miniaturë për çdo produkt. Këto ndryshime nuk prekin logjikën e sigurisë.
+P|[Burimi dhe licenca e fotove duhet shënuar para dorëzimit: foto të krijuara me AI ose foto me licencë të qartë.]
+H2|Figurat e webfaqes
+P|Figurat e mëposhtme tregojnë faqet kryesore të TechZone, të kapura nga shfletuesi Edge në gjendjen aktuale të aplikacionit.
+PAIR|W01-homepage.png|Faqja kryesore|Kryefaqja shfaq hero-n me galerinë e produkteve, kategoritë dhe menunë e navigimit.|W02-login.png|Faqja e hyrjes|Forma e hyrjes me email dhe fjalëkalim. Nga kjo faqe hyjnë klientët dhe administratori.
+PAIR|W03-register.png|Faqja e regjistrimit|Krijimi i llogarisë së re. Fjalëkalimi duhet të ketë të paktën 8 karaktere.|W04-shop.png|Dyqani|Lista e produkteve me kërkim, filtra dhe renditje. Çdo produkt shfaq foto, markën dhe çmimin në euro.
+PAIR|W05-product.png|Faqja e produktit|Detajet e produktit, stoku në dispozicion dhe produktet e ngjashme.|W06-cart-empty.png|Shporta bosh|Shporta fillon bosh. Pas shtimit të produkteve shfaqen miniaturat, sasia dhe totali.
+H2|Ndarja e punës në grup
+P|[Ndarja e punës për secilin student duhet plotësuar nga grupi para dorëzimit.]
+H1|Konkluzione
+P|Projekti arriti qëllimin kryesor: u ndërtua një aplikacion funksional me 26 produkte dhe dy role, u identifikuan dhe u dokumentuan 13 dobësi, u kryen demonstrimet në Burp Suite dhe u bë retest pas rregullimit. T1–T10 u konfirmuan para rregullimit dhe nuk riprodhohen pas tij. T11 nuk u konfirmua dhe T12 nuk u krye.
+P|Dobësitë më kritike ishin IDOR (T1) dhe veprimet e administratorit pa kontroll rolesh (T2). Manipulimi i çmimit (T7) tregoi se logjika e biznesit nuk mund të besohet nga klienti, dhe session fixation (T4) tregoi se identifikimi duhet të rigjenerojë sesionin.
+P|Teknikat kryesore ishin Proxy për kapjen e kërkesave, Repeater për ndryshimin dhe ridërgimin, dhe Comparer për të verifikuar ndryshimin e sjelljes. Kufizimet janë se demonstrimet u kryen nga AI dhe jo nga studentët, se CVSS dhe kodet WSTG duhet verifikuar përpara dorëzimit, dhe se shfletuesi i integruar i Burp nuk u testua me klikime.
+P|Puna e mbetur përfshin kryerjen e T12 (S-10) me APP_DEBUG=1 dhe publikimin e repo-s në GitHub pas miratimit. Një zgjerim i mundshëm është testimi me Burp Scanner në versionin Professional.
+H1|Referencat
+REF|1|OWASP Foundation, “OWASP Top 10:2021,” OWASP, 2021. [Online]. Available: https://owasp.org/Top10/ (accessed Dec. 19, 2026).
+REF|2|OWASP Foundation, “OWASP Web Security Testing Guide (WSTG) v4.2,” OWASP, 2020. [Online]. Available: https://owasp.org/www-project-web-security-testing-guide/ (accessed Dec. 19, 2026).
+REF|3|PortSwigger Ltd., “Burp Suite Documentation,” PortSwigger, 2026. [Online]. Available: https://portswigger.net/burp/documentation (accessed Dec. 19, 2026).
+REF|4|PortSwigger Ltd., “Web Security Academy,” PortSwigger, 2026. [Online]. Available: https://portswigger.net/web-security (accessed Dec. 19, 2026).
+REF|5|MITRE, “CWE-639: Authorization Bypass Through User-Controlled Key,” CWE, 2024. [Online]. Available: https://cwe.mitre.org/data/definitions/639.html (accessed Dec. 19, 2026).
+REF|6|FIRST, “Common Vulnerability Scoring System v3.1: Specification Document,” FIRST, 2019. [Online]. Available: https://www.first.org/cvss/v3.1/specification-document (accessed Dec. 19, 2026).
+REF|7|The PHP Group, “session_regenerate_id,” PHP Manual. [Online]. Available: https://www.php.net/manual/en/function.session-regenerate-id.php (accessed Dec. 19, 2026).
+H1|Shtojca A: Kërkesat dhe përgjigjet HTTP
+P|Kërkesat dhe përgjigjet e mëposhtme janë marrë nga aplikacioni gjatë testimit. Tokenët, cookie-t dhe fjalëkalimet janë zëvendësuar me <masked>. Përgjigjet tregojnë gjendjen aktuale, pas rregullimit.
+RAW|../../evidence/raw-http-masked.txt
