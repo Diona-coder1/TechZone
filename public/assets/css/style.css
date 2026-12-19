@@ -145,6 +145,21 @@ label.checkbox { flex-direction: row; align-items: center; gap: 0.5rem; }
 .hero p { max-width: 60ch; color: var(--muted); font-size: 1.05rem; }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.15em; color: var(--blue) !important; font-size: 0.8rem; font-weight: 700; }
 .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.hero-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; }
+.hero-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.hero-gallery img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px;
+    border: 1px solid rgba(0, 180, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.hero-gallery img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+
+/* Cart thumbnails */
+.cart-cell { display: flex; align-items: center; gap: 0.8rem; }
+.cart-thumb {
+    width: 64px; height: 48px; object-fit: cover; border-radius: 8px;
+    border: 1px solid rgba(0, 180, 255, 0.2); background: #0b1a3a; flex-shrink: 0;
+}
 
 /* Sections and page titles */
 .section { margin: 2.5rem 0; }
@@ -255,6 +270,7 @@ label.checkbox { flex-direction: row; align-items: center; gap: 0.5rem; }
 @media (max-width: 900px) {
     .cart-layout, .product-detail { grid-template-columns: 1fr; }
     .hero { padding: 2.5rem 1.5rem; }
+    .hero-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
     .nav-toggle { display: inline-block; }

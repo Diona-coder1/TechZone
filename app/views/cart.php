@@ -15,7 +15,10 @@
                         <tbody>
                         <?php foreach ($lines as $line): ?>
                             <tr>
-                                <td><a href="/product/<?= e($line['slug']) ?>"><?= e($line['name']) ?></a></td>
+                                <td class="cart-cell">
+                                    <img class="cart-thumb" src="/product-image/<?= e($line['slug']) ?>" alt="" loading="lazy">
+                                    <a href="/product/<?= e($line['slug']) ?>"><?= e($line['name']) ?></a>
+                                </td>
                                 <td><?= money($line['price']) ?></td>
                                 <td>
                                     <input class="qty-input" type="number" name="quantities[<?= (int) $line['id'] ?>]"
