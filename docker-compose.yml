@@ -1,0 +1,48 @@
+name: techzone
+
+# TechZone local stack. Everything binds to 127.0.0.1 only.
+# Start with:  docker compose up -d --build
+# Open:        http://localhost:8080
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_local_only}
+      MARIADB_DATABASE: ${DB_NAME:-techzone}
+      MARIADB_USER: ${DB_USER:-techzone}
+      MARIADB_PASSWORD: ${DB_PASS:-techzone_local_only}
+    volumes:
+      - db_data:/var/lib/mysql
+      # schema.sql runs before seed.sql (alphabetical order of the init scripts).
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-techzone}
+      DB_USER: ${DB_USER:-techzone}
+      DB_PASS: ${DB_PASS:-techzone_local_only}
+      APP_DEBUG: ${APP_DEBUG:-1}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DEMO_PASSWORD_CUSTOMER: ${DEMO_PASSWORD_CUSTOMER:-Customer123!}
+      DEMO_PASSWORD_ADMIN: ${DEMO_PASSWORD_ADMIN:-Admin123!}
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

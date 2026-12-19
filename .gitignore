@@ -1,0 +1,20 @@
+# Local secrets and environment
+.env
+
+# Dependencies
+vendor/
+node_modules/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+tmp/
+
+# Burp Suite project files and raw exports (may contain session tokens)
+*.burp
+docs/evidence/raw/
