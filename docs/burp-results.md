@@ -1,0 +1,39 @@
+# Rezultatet e demonstrimeve në Burp Suite (T1–T14)
+
+> **Kujdes për transparencën:** këto demonstrime u kryen nga **asistenti AI** (Claude), me lejen e instruktores që AI të bëjë demonstrimet në Burp. Trafiku u gjenerua me `curl` përmes Burp proxy (`127.0.0.1:8081`) dhe u kontrollua në Burp HTTP history dhe Repeater. Vetëm rezultatet e vërejtura realisht janë shkruar. Asnjë screenshot nuk është krijuar artificialisht.
+
+**Mjedisi:** Burp Suite Community v2026.3.3 (Temporary Project), listener `127.0.0.1:8081`, aplikacioni `http://localhost:8080` (Docker), llogaritë demo: `lind.krasniqi@example.test`, `arta.hoxha@example.test`, `admin@techzone.test`.
+
+**Versioni i testuar:** para rregullimit (commit `436f7e1`) dhe pas rregullimit (commit i ri, pas `9fb5a6a`).
+
+| ID | Testi | Para rregullimit (rezultati i vërejtur) | Statusi | Pas rregullimit (retest) | Statusi |
+|---|---|---|---|---|---|
+| T1 | IDOR – klienti B hap porosinë e klientit A | `200`, "Porosia #5", porosia e `lind` u shfaq te `arta` | **Vulnerable** | `404` | **Rregulluar** |
+| T2 | Klienti thërret `POST /admin/action` | `302` (veprimi u pranua) | **Vulnerable** | `403` | **Rregulluar** |
+| T3 | Mass assignment – `{"role":"admin"}` te `/api/profile` | Përgjigja: `"role":"admin"` | **Vulnerable** | `"role":"customer"` | **Rregulluar** |
+| T4 | Session fixation – ID-ja e sesionit pas login | ID-ja e sesionit nuk ndryshoi | **Vulnerable** (`G-S04`) | Ndryshon (`session_regenerate_id`) | **Rregulluar** |
+| T5 | Cookie `tz_remember` i falsifikuar (`uid:1`, base64) | `200` (u hyr si përdorues) | **Vulnerable** | `302` në login | **Rregulluar** |
+| T6 | Cookie-t e sesionit: `HttpOnly` | Mungon `HttpOnly` | **Vulnerable** | `HttpOnly; SameSite=Lax` | **Rregulluar** |
+| T7 | Çmimi i manipuluar në checkout (`price[3]=0.01`) | Porosia shfaq `0,01 €` | **Vulnerable** | Porosia shfaq çmimin real (949,00 €), `0,01 €` nuk shfaqet | **Rregulluar** |
+| T8 | Sasi negative në shportë (`-2`) | Vlera `-2` u ruajt, nëntotali `-1.099,00 €` | **Vulnerable** | `-2` refuzohet, sasia mbetet pozitive | **Rregulluar** |
+| T9 | Kuponi `WELCOME10` i aplikuar dy herë | U aplikua 2 herë (zbritje 60%) | **Vulnerable** | U aplikua 1 herë (zbritje 10%) | **Rregulluar** |
+| T10 | Reflected XSS: `q=<b>test123</b>` në `/shop` | Shfaqet e papërpunuar: `<b>test123</b>` | **Vulnerable** | Shfaqet e koduar, nuk ka HTML aktiv | **Rregulluar** |
+| T11 | SQL injection: `q=' OR '1'='1` | `200`, pa gabim SQL, por kërkesa është me parametra (prepared statements) | **Nuk u konfirmua** (mbrojtur) | `200`, e njëjta sjellje | Mbrojtur (pa ndryshim) |
+| T12 | Gabimet me detaje (`APP_DEBUG=1`) | **NUK U KRYE** në këtë sesion | **Pa testuar** | **Pa testuar** | – |
+| T13 | Header-at e sigurisë (CSP, X-Frame-Options, nosniff) | Asnjë header | **Vulnerable** | 3 header-at janë prezentë | **Rregulluar** |
+| T14 | CORS me `Origin: https://attacker.example.test` | Reflektohet me `Allow-Credentials: true` | **Vulnerable** | Nuk kthehet header CORS | **Rregulluar** |
+
+## Shënime të rëndësishme
+
+- **T4:** retest-i në Burp u bë me kërkesën e dytë me CSRF të pavlefshëm, prandaj nuk ishte test i plotë. Rezultati i plotë (login i vlefshëm, ID-ja e sesionit krahasohet) është në testin automatik `G-S04`, i cili kaloi si **NOT-REPRODUCED**.
+- **T10 dhe T11:** kërkesat u dërguan me `curl` dhe jo me shfletues; XSS nuk u testua në shfletues të vërtetë.
+- **T12 (S-10):** nuk u krye. Për ta kryer, duhet `APP_DEBUG=1` dhe një kërkesë që shkakton gabim (p.sh. `/orders/abc`). Mbetet detyrë e hapur.
+- **Llogaritë demo:** T3 ndryshoi rolin e `lind` në `admin` dhe u rikthye në `customer` me SQL. Llogaritë `tz-mass-*` u krijuan nga testet automatike dhe kanë `role=customer`.
+- **Dëshmitë:** screenshot-i i vetëm i T1 është te `docs/screenshots/raw/` (i gitignoruar, sepse përmban sesionin). Trafiku i plotë i Burp nuk është eksportuar.
+
+## Testet automatike (pas rregullimit)
+
+`docker compose exec -e TZ_BASE_URL=http://localhost web php tests/security_tests.php`
+
+- 10/10 teste mbrojtëse: **PASS** (`Defence failures: 0`)
+- 12/12 mangësi (G-S01…G-S13 pa S-10): **NOT-REPRODUCED**

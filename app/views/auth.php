@@ -9,9 +9,6 @@
             <label>Fjalëkalimi
                 <input type="password" name="password" required autocomplete="current-password">
             </label>
-            <label class="checkbox">
-                <input type="checkbox" name="remember" value="1"> Më mbaj mend në këtë pajisje
-            </label>
             <button type="submit" class="btn btn-primary btn-block">Hyr</button>
         </form>
         <p class="muted">Nuk keni llogari? <a href="/register">Regjistrohuni</a></p>

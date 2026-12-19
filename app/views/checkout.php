@@ -13,12 +13,6 @@
                 <input type="text" name="shipping_address" required maxlength="255" value="<?= e($account['address'] ?? '') ?>">
             </label>
 
-            <?php foreach ($lines as $line): ?>
-                <!-- SECURITY-GAP S-07: the unit price is submitted by the browser and trusted by the server.
-                     Secure version: remove these hidden fields and use the database price only. -->
-                <input type="hidden" name="price[<?= (int) $line['id'] ?>]" value="<?= e($line['price']) ?>">
-            <?php endforeach; ?>
-
             <button type="submit" class="btn btn-primary btn-block">Konfirmo porosinë (simuluar)</button>
         </form>
 

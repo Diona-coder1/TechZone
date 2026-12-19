@@ -14,14 +14,14 @@ function env(string $key, string $default = ''): string
     return ($value === false || $value === '') ? $default : $value;
 }
 
-// SECURITY-GAP S-10: debug output is controlled only by APP_DEBUG (default 1 in .env.example).
+// Error details are shown only when APP_DEBUG=1 (default 0 in .env.example).
 $appDebug = env('APP_DEBUG', '0') === '1';
 ini_set('display_errors', $appDebug ? '1' : '0');
 error_reporting(E_ALL);
 
-// SECURITY-GAP S-06: the session cookie is readable by JavaScript (HttpOnly off) and has no SameSite attribute.
-// Secure value would be: session.cookie_httponly = 1 and session.cookie_samesite = Lax.
-ini_set('session.cookie_httponly', '0');
+// Session cookie: not readable by JavaScript and not sent on cross-site requests.
+ini_set('session.cookie_httponly', '1');
+ini_set('session.cookie_samesite', 'Lax');
 ini_set('session.use_strict_mode', '1');
 session_name('TZSESSID');
 session_start();
@@ -107,17 +107,6 @@ function current_user(): ?array
     $resolved = true;
 
     $userId = $_SESSION['user_id'] ?? null;
-
-    if ($userId === null && isset($_COOKIE['tz_remember'])) {
-        // SECURITY-GAP S-05: the "remember me" cookie is an unsigned, reversible base64 value
-        // containing the user id ("uid:<id>"). It is never checked against the database
-        // and it is not cleared on logout, so it can be forged and survives logout.
-        $decoded = base64_decode((string) $_COOKIE['tz_remember'], true);
-        if ($decoded !== false && preg_match('/^uid:(\d+)$/', $decoded, $m) === 1) {
-            $userId = (int) $m[1];
-            $_SESSION['user_id'] = $userId;
-        }
-    }
 
     if ($userId === null) {
         return null;

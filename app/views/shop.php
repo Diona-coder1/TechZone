@@ -23,9 +23,7 @@
     </form>
 
     <?php if ($q !== ''): ?>
-        <!-- SECURITY-GAP S-09: the search term is echoed without HTML escaping (reflected XSS).
-             Secure version: <?= e($q) ?> -->
-        <p class="results-note">Rezultatet për: <?= $q ?></p>
+        <p class="results-note">Rezultatet për: <?= e($q) ?></p>
     <?php endif; ?>
 
     <p class="muted"><?= count($products) ?> produkte</p>

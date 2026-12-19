@@ -3,16 +3,21 @@ declare(strict_types=1);
 
 /**
  * Front controller: every request is routed here (see .htaccess).
- * SECURITY-GAP S-11: no security headers (CSP, X-Frame-Options, X-Content-Type-Options,
- * Referrer-Policy) are sent. Secure version: send them in this file before dispatching.
  */
 
 require __DIR__ . '/../app/bootstrap.php';
 require __DIR__ . '/../app/controllers.php';
 
+// Security headers for every response.
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header_remove('X-Powered-By');
+
 set_exception_handler(static function (Throwable $exception): void {
     http_response_code(500);
-    // SECURITY-GAP S-10: with APP_DEBUG=1 the full exception (file, line, trace) is shown to the visitor.
+    // Full error details are shown only when APP_DEBUG=1 (off by default).
     if (env('APP_DEBUG', '0') === '1') {
         echo '<pre style="white-space:pre-wrap">' . e((string) $exception) . '</pre>';
     } else {

@@ -82,3 +82,7 @@ Interpretimi: `CONFIRMED-GAP` do të thotë se mangësia ekziston (e pritshme pa
 | ID | Rregullimi i aplikuar | Retest (Repeater, para/pas) | Rezultati | Dëshmia |
 |---|---|---|---|---|
 | — | PENDING (pas testimit manual) | PENDING | PENDING | PENDING |
+
+## 7. Rezultatet përfundimtare
+
+Rezultatet e plota të T1–T14 (para dhe pas rregullimit) janë te [docs/burp-results.md](docs/burp-results.md). Tabelat më lart mbeten si u shkruan në fillim; rezultatet e vërteta janë në atë dokument.

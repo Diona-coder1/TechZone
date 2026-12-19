@@ -247,12 +247,9 @@ function cart_update(): void
     if (is_array($quantities)) {
         foreach ($quantities as $productId => $quantity) {
             $productId = (int) $productId;
-            // SECURITY-GAP S-08: the quantity is only cast to an integer. Zero and negative values
-            // are accepted. Secure version: require an integer from 1 to 99 (0 = remove via the remove action).
-            $quantity = (int) $quantity;
-            if ($quantity === 0) {
-                unset($_SESSION['cart'][$productId]);
-            } else {
+            // Only integers from 1 to 99 are accepted; anything else is ignored.
+            $quantity = is_numeric($quantity) ? (int) $quantity : 0;
+            if ($quantity >= 1 && $quantity <= 99 && isset($_SESSION['cart'][$productId])) {
                 $_SESSION['cart'][$productId] = $quantity;
             }
         }
@@ -278,9 +275,11 @@ function cart_coupon(): void
         flash('error', 'Kuponi nuk është i vlefshëm ose ka skaduar.');
         redirect('/cart');
     }
-    // SECURITY-GAP S-12: the same coupon can be added any number of times (no duplicate check),
-    // and every stored code is applied again at checkout.
-    // Secure version: reject a code that is already in $_SESSION['coupons'].
+    // A coupon can be added only once per cart.
+    if (in_array($coupon['code'], $_SESSION['coupons'] ?? [], true)) {
+        flash('error', 'Ky kupon është aplikuar tashmë.');
+        redirect('/cart');
+    }
     $_SESSION['coupons'][] = $coupon['code'];
     flash('success', 'Kuponi u aplikua.');
     redirect('/cart');
@@ -334,19 +333,7 @@ function checkout_place(): void
         redirect('/cart');
     }
 
-    // SECURITY-GAP S-07: unit prices posted by the browser replace the database prices.
-    // Secure version: always use $product['price'] from the database.
-    $postedPrices = $_POST['price'] ?? [];
-    if (is_array($postedPrices)) {
-        foreach ($lines as &$line) {
-            $key = (string) $line['id'];
-            if (isset($postedPrices[$key]) && is_numeric($postedPrices[$key])) {
-                $line['price'] = (float) $postedPrices[$key];
-            }
-        }
-        unset($line);
-    }
-
+    // Prices always come from the database; browser-posted prices are ignored.
     foreach ($lines as $line) {
         if ((int) $line['quantity'] > (int) $line['stock']) {
             flash('error', 'Sasia e kërkuar e "' . $line['name'] . '" tejkalon stokun.');
@@ -405,11 +392,15 @@ function page_orders(): void
 function page_order(int $orderId): void
 {
     require_login();
-    // SECURITY-GAP S-01: the order is loaded by its id only. The owner is never compared with the
-    // logged-in user, so any customer can open any order (IDOR).
-    // Secure version: SELECT ... WHERE id = ? AND user_id = ?  (administrators may use a separate query).
-    $stmt = db()->prepare('SELECT * FROM orders WHERE id = ?');
-    $stmt->execute([$orderId]);
+    // Owner check: a customer may only open their own orders; administrators may open any order.
+    $user = current_user();
+    if ($user['role'] === 'admin') {
+        $stmt = db()->prepare('SELECT * FROM orders WHERE id = ?');
+        $stmt->execute([$orderId]);
+    } else {
+        $stmt = db()->prepare('SELECT * FROM orders WHERE id = ? AND user_id = ?');
+        $stmt->execute([$orderId, $user['id']]);
+    }
     $order = $stmt->fetch();
     if (!$order) {
         http_response_code(404);
@@ -469,19 +460,9 @@ function login_submit(): void
         redirect('/login');
     }
 
-    // SECURITY-GAP S-04: the session id is not regenerated after login (session fixation possible).
-    // Secure version: session_regenerate_id(true) before storing the user id.
+    // The session id is regenerated after login to prevent session fixation.
+    session_regenerate_id(true);
     $_SESSION['user_id'] = (int) $row['id'];
-
-    if (post_str('remember') === '1') {
-        // Demonstration of a weak remember-me cookie (see S-05 in current_user()).
-        setcookie('tz_remember', base64_encode('uid:' . $row['id']), [
-            'expires' => time() + 2592000,
-            'path' => '/',
-            'httponly' => false,
-            'samesite' => 'Lax',
-        ]);
-    }
     flash('success', 'Mirë se erdhët!');
     redirect('/profile');
 }
@@ -512,6 +493,7 @@ function register_submit(): void
 
     $stmt = db()->prepare('INSERT INTO users (full_name, email, password_hash, role) VALUES (?, ?, ?, "customer")');
     $stmt->execute([$fullName, $email, password_hash($password, PASSWORD_DEFAULT)]);
+    session_regenerate_id(true);
     $_SESSION['user_id'] = (int) db()->lastInsertId();
     flash('success', 'Llogaria u krijua me sukses.');
     redirect('/profile');
@@ -520,8 +502,9 @@ function register_submit(): void
 function logout_submit(): void
 {
     require_csrf();
-    // SECURITY-GAP S-05 (continued): the remember-me cookie is not cleared, so it keeps working after logout.
-    unset($_SESSION['user_id']);
+    // Ends the login and destroys the session data (no remember-me cookie exists).
+    $_SESSION = [];
+    session_regenerate_id(true);
     flash('success', 'Keni dalë nga llogaria.');
     redirect('/');
 }
@@ -539,12 +522,13 @@ function api_products(): void
 
 function api_profile(): void
 {
-    // SECURITY-GAP S-13: any Origin is reflected in Access-Control-Allow-Origin together with
-    // Access-Control-Allow-Credentials: true. Secure version: an allow-list of trusted origins only.
+    // CORS: only the application's own origin (APP_URL) is allowed to read this API with credentials.
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-    if ($origin !== '') {
+    $trustedOrigin = rtrim(env('APP_URL', 'http://localhost:8080'), '/');
+    if ($origin !== '' && $origin === $trustedOrigin) {
         header('Access-Control-Allow-Origin: ' . $origin);
         header('Access-Control-Allow-Credentials: true');
+        header('Vary: Origin');
     }
 
     $user = current_user();
@@ -560,9 +544,8 @@ function api_profile(): void
             return;
         }
 
-        // SECURITY-GAP S-03: mass assignment. The whitelist below includes "role", so a customer can
-        // promote their own account. Secure version: update only full_name, phone and address.
-        $allowed = ['full_name', 'phone', 'address', 'role'];
+        // Only profile fields can be changed through the API; the role is never taken from the client.
+        $allowed = ['full_name', 'phone', 'address'];
         $sets = [];
         $params = [];
         foreach ($body as $field => $value) {
@@ -653,14 +636,11 @@ function page_admin(): void
 }
 
 /**
- * Single endpoint for all admin write operations.
- * SECURITY-GAP S-02: only a login is required, not the administrator role. A customer who knows the
- * action names can change products, orders, roles and coupons.
- * Secure version: require_admin() here, as on the admin page.
+ * Single endpoint for all admin write operations. Requires the administrator role.
  */
 function admin_action(): void
 {
-    require_login();
+    require_admin();
     require_csrf();
 
     $action = post_str('action', 40);

@@ -34,7 +34,7 @@ services:
       DB_NAME: ${DB_NAME:-techzone}
       DB_USER: ${DB_USER:-techzone}
       DB_PASS: ${DB_PASS:-techzone_local_only}
-      APP_DEBUG: ${APP_DEBUG:-1}
+      APP_DEBUG: ${APP_DEBUG:-0}
       APP_URL: ${APP_URL:-http://localhost:8080}
       DEMO_PASSWORD_CUSTOMER: ${DEMO_PASSWORD_CUSTOMER:-Customer123!}
       DEMO_PASSWORD_ADMIN: ${DEMO_PASSWORD_ADMIN:-Admin123!}
