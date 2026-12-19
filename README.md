@@ -21,7 +21,7 @@ Siguria në Internet | 2026
 
 TechZone është një aplikacion ueb për tregti elektronike, i zhvilluar në kuadër të lëndës **Siguria në Internet**, me qëllim të demonstrimit praktik të testimit të sigurisë së aplikacioneve ueb përmes Burp Suite Community Edition.
 
-Projekti është realizuar sipas Opsionit A (Application Built with AI Agents), duke përdorur Claude Code gjatë procesit të zhvillimit dhe dokumentimit. Testimi manual i sigurisë me Burp Suite Community u realizua nga Diona Gërxhaliu; ekzekutimet e kërkesave `curl` u kryen me asistencë AI dhe janë të ndara nga testimi manual.
+Projekti është realizuar sipas Opsionit A (Application Built with AI Agents), duke përdorur Claude Code për zhvillimin e aplikacionit, skriptet e testeve automatike dhe dokumentimin. Testimi manual i sigurisë me Burp Suite Community u realizua nga Diona Gërxhaliu; ekzekutimet e kërkesave `curl` u kryen me asistencë AI dhe janë të ndara nga testimi manual.
 
 Aplikacioni simulon funksionimin e një dyqani elektronik me produkte teknologjike, menaxhim të përdoruesve, shportë, porosi, kuponë dhe panel administrativ.
 
@@ -237,7 +237,6 @@ TechZone/
 │   ├── report/
 │   ├── screenshots/
 │   ├── evidence/
-│   ├── retesting/
 │   ├── burp-modules.md
 │   ├── burp-results.md
 │   └── finding-template.md
@@ -271,7 +270,6 @@ TechZone/
 | [Burp results](docs/burp-results.md) | Rezultatet e T1–T14, para dhe pas rregullimit |
 | [Burp modules](docs/burp-modules.md) | Modulet e Burp Suite dhe zinxhirët e testimit |
 | [Finding template](docs/finding-template.md) | Shablloni për dokumentimin e një gjetjeje |
-| [Retesting](docs/retesting/) | Dosja për ritestimin (e zbrazët; retest-i është te `burp-results.md`) |
 
 ## 12. Siguria dhe kufizimet
 
