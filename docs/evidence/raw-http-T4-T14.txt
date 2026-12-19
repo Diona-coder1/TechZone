@@ -1,0 +1,814 @@
+PARA RREGULLIMIT (commit 436f7e1, versioni me dobësi)
+============================================================
+=== T4 Session fixation – GET /login (cookie para login-it)
+--- Kërkesa:
+GET /login HTTP/1.1
+Host: localhost:8080
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Set-Cookie: TZSESSID=<masked>; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Content-Length: 2002
+Keep-Alive: timeout=5, max=100
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T4 Session fixation – POST /login me cookie-n para login-it
+--- Kërkesa:
+POST /login HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&email=lind.krasniqi%40example.test&password=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: /profile
+Content-Length: 0
+Keep-Alive: timeout=5, max=99
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T5 Cookie i falsifikuar – GET /profile me tz_remember=dWlkOjE=
+--- Kërkesa:
+GET /profile HTTP/1.1
+Host: localhost:8080
+Cookie: tz_remember=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Set-Cookie: TZSESSID=<masked>; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Content-Length: 2395
+Keep-Alive: timeout=5, max=98
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T6 Cookie i sesionit – atributet në Set-Cookie: shih përgjigjen e POST /login më sipër (HttpOnly; SameSite=Lax)
+=== Hyrja e klientit – GET /login
+--- Kërkesa:
+GET /login HTTP/1.1
+Host: localhost:8080
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Set-Cookie: TZSESSID=<masked>; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Content-Length: 2002
+Keep-Alive: timeout=5, max=97
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== Hyrja e klientit – POST /login
+--- Kërkesa:
+POST /login HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&email=lind.krasniqi%40example.test&password=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: /profile
+Content-Length: 0
+Keep-Alive: timeout=5, max=96
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== Dyqani – GET /shop (për token CSRF)
+--- Kërkesa:
+GET /shop HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Keep-Alive: timeout=5, max=95
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+Content-Length: 30004
+
+
+=== Shporta – POST /cart/add product_id=3
+--- Kërkesa:
+POST /cart/add HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&product_id=3&quantity=1
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: /cart
+Content-Length: 0
+Keep-Alive: timeout=5, max=94
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== Shporta – GET /cart (para ndryshimit)
+--- Kërkesa:
+GET /cart HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Content-Length: 4285
+Keep-Alive: timeout=5, max=93
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T8 Sasi negative – POST /cart/update quantities[3]=-2
+--- Kërkesa:
+POST /cart/update HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&quantities%5B3%5D=-2
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: /cart
+Content-Length: 0
+Keep-Alive: timeout=5, max=92
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T8 Sasi negative – GET /cart pas kërkesës
+--- Kërkesa:
+GET /cart HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Content-Length: 4289
+Keep-Alive: timeout=5, max=91
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T9 Kupon – POST /cart/coupon WELCOME10 (herën e parë)
+--- Kërkesa:
+POST /cart/coupon HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&code=WELCOME10
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: /cart
+Content-Length: 0
+Keep-Alive: timeout=5, max=90
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T9 Kupon – POST /cart/coupon WELCOME10 (herën e dytë)
+--- Kërkesa:
+POST /cart/coupon HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&code=WELCOME10
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: /cart
+Content-Length: 0
+Keep-Alive: timeout=5, max=89
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T9 Kupon – GET /cart pas dy kërkesave
+--- Kërkesa:
+GET /cart HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Content-Length: 4352
+Keep-Alive: timeout=5, max=88
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T10 XSS – GET /shop?q=<b>test123</b>
+--- Kërkesa:
+GET /shop?q=%3Cb%3Etest123%3C%2Fb%3E HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:50 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Content-Length: 3677
+Keep-Alive: timeout=5, max=87
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T11 SQLi – GET /shop?q=' OR '1'='1
+--- Kërkesa:
+GET /shop?q=%27%20OR%20%271%27%3D%271 HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:51 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Content-Length: 3615
+Keep-Alive: timeout=5, max=86
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T13 Header-at e sigurisë – GET /
+--- Kërkesa:
+GET / HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:51 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Vary: Accept-Encoding
+Keep-Alive: timeout=5, max=85
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+Content-Length: 12073
+
+
+=== T14 CORS – GET /api/profile me Origin të pabesuar (klient i kyçur)
+--- Kërkesa:
+GET /api/profile HTTP/1.1
+Host: localhost:8080
+Origin: https://attacker.example.test
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:51 GMT
+Server: Apache/2.4.72 (Debian)
+X-Powered-By: PHP/8.3.38
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Access-Control-Allow-Origin: https://attacker.example.test
+Access-Control-Allow-Credentials: true
+Content-Length: 119
+Keep-Alive: timeout=5, max=84
+Connection: Keep-Alive
+Content-Type: application/json; charset=utf-8
+
+
+
+PAS RREGULLIMIT (versioni aktual)
+============================================================
+=== T4 Session fixation – GET /login (cookie para login-it)
+--- Kërkesa:
+GET /login HTTP/1.1
+Host: localhost:8080
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:22 GMT
+Server: Apache/2.4.72 (Debian)
+Set-Cookie: TZSESSID=<masked>; path=/; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Content-Length: 1845
+Keep-Alive: timeout=5, max=100
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T4 Session fixation – POST /login me cookie-n para login-it
+--- Kërkesa:
+POST /login HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&email=lind.krasniqi%40example.test&password=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Set-Cookie: TZSESSID=<masked>; path=/; HttpOnly; SameSite=Lax
+Location: /profile
+Content-Length: 0
+Keep-Alive: timeout=5, max=99
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T5 Cookie i falsifikuar – GET /profile me tz_remember=dWlkOjE=
+--- Kërkesa:
+GET /profile HTTP/1.1
+Host: localhost:8080
+Cookie: tz_remember=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Set-Cookie: TZSESSID=<masked>; path=/; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Location: /login
+Content-Length: 0
+Keep-Alive: timeout=5, max=98
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T6 Cookie i sesionit – atributet në Set-Cookie: shih përgjigjen e POST /login më sipër (HttpOnly; SameSite=Lax)
+=== Hyrja e klientit – GET /login
+--- Kërkesa:
+GET /login HTTP/1.1
+Host: localhost:8080
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Set-Cookie: TZSESSID=<masked>; path=/; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Content-Length: 1845
+Keep-Alive: timeout=5, max=97
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== Hyrja e klientit – POST /login
+--- Kërkesa:
+POST /login HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&email=lind.krasniqi%40example.test&password=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Set-Cookie: TZSESSID=<masked>; path=/; HttpOnly; SameSite=Lax
+Location: /profile
+Content-Length: 0
+Keep-Alive: timeout=5, max=96
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== Dyqani – GET /shop (për token CSRF)
+--- Kërkesa:
+GET /shop HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Keep-Alive: timeout=5, max=95
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+Content-Length: 30004
+
+
+=== Shporta – POST /cart/add product_id=3
+--- Kërkesa:
+POST /cart/add HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&product_id=3&quantity=1
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Location: /cart
+Content-Length: 0
+Keep-Alive: timeout=5, max=94
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== Shporta – GET /cart (para ndryshimit)
+--- Kërkesa:
+GET /cart HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Content-Length: 4490
+Keep-Alive: timeout=5, max=93
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T8 Sasi negative – POST /cart/update quantities[3]=-2
+--- Kërkesa:
+POST /cart/update HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&quantities%5B3%5D=-2
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Location: /cart
+Content-Length: 0
+Keep-Alive: timeout=5, max=92
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T8 Sasi negative – GET /cart pas kërkesës
+--- Kërkesa:
+GET /cart HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Content-Length: 4483
+Keep-Alive: timeout=5, max=91
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T9 Kupon – POST /cart/coupon WELCOME10 (herën e parë)
+--- Kërkesa:
+POST /cart/coupon HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&code=WELCOME10
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Location: /cart
+Content-Length: 0
+Keep-Alive: timeout=5, max=90
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T9 Kupon – POST /cart/coupon WELCOME10 (herën e dytë)
+--- Kërkesa:
+POST /cart/coupon HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&code=WELCOME10
+
+--- Përgjigjia:
+HTTP/1.1 302 Found
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Location: /cart
+Content-Length: 0
+Keep-Alive: timeout=5, max=89
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T9 Kupon – GET /cart pas dy kërkesave
+--- Kërkesa:
+GET /cart HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Content-Length: 5285
+Keep-Alive: timeout=5, max=88
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T10 XSS – GET /shop?q=<b>test123</b>
+--- Kërkesa:
+GET /shop?q=%3Cb%3Etest123%3C%2Fb%3E HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Content-Length: 3532
+Keep-Alive: timeout=5, max=87
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T11 SQLi – GET /shop?q=' OR '1'='1
+--- Kërkesa:
+GET /shop?q=%27%20OR%20%271%27%3D%271 HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Content-Length: 3473
+Keep-Alive: timeout=5, max=86
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+
+
+=== T13 Header-at e sigurisë – GET /
+--- Kërkesa:
+GET / HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Accept-Encoding
+Keep-Alive: timeout=5, max=85
+Connection: Keep-Alive
+Content-Type: text/html; charset=UTF-8
+Content-Length: 12578
+
+
+=== T14 CORS – GET /api/profile me Origin të pabesuar (klient i kyçur)
+--- Kërkesa:
+GET /api/profile HTTP/1.1
+Host: localhost:8080
+Origin: https://attacker.example.test
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjia:
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 13:41:23 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Length: 119
+Keep-Alive: timeout=5, max=84
+Connection: Keep-Alive
+Content-Type: application/json; charset=utf-8
+
+
