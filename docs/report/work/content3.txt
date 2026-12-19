@@ -103,11 +103,11 @@ PAIR|W05-product.png|Faqja e produktit|Detajet e produktit, stoku në dispozicio
 H2|3.9 Ndarja e punës në grup
 P|Puna u ndanë në mënyrë të barabartë midis katër studentëve, me 25% për secilin. Ndarja është e propozuar dhe duhet konfirmuar nga grupi para dorëzimit; Diona mund të marrë pak më shumë përgjegjësi koordinimi nëse grupi pajtohet.
 CAP|Ndarja e punës në grup
-T|Studenti|Pjesa e punës|Detyrat kryesore
-R|Diona Gërxhaliu|25%|Aplikacioni dhe kodi, koordinimi i raportit, përgjigjja e rregullimeve
-R|Diart Selmani|25%|Testet Burp T1–T3 dhe figurat përkatëse
-R|Diellor Sinani|25%|Testet Burp T4–T7 dhe figurat përkatëse
-R|Dielsa Maloku|25%|Testet Burp T8–T10, testet automatike dhe Shtojca A
+T|Studenti|Pjesa e punës (kapitulli/nënkapitulli)|Përmbajtja
+R|Diona Gërxhaliu|1 Hyrje; 2 Qëllimi i punimit; 3.1 Arkitektura e aplikacionit|Hyrja, qëllimi dhe përshkrimi i arkitekturës së TechZone
+R|Diart Selmani|3.2 Dobësitë e qëllimshme; 3.3 Metodologjia e testimit; 3.4 Rezultatet e demonstrimeve|Tabela 1, metodologjia dhe rezultatet T1–T4 me figurat
+R|Diellor Sinani|3.5 Dëshmitë e Burp Suite; 3.6 Vlerësimi i rrezikut dhe CVSS|Figurat dhe dëshmitë T5–T10, Tabela 3
+R|Dielsa Maloku|3.7 Rregullimet dhe retest; 3.8 Pamja e dyqanit; 4 Konkluzione|Rregullimet, retest-i, pamja e dyqanit dhe përfundimi
 H1|4 Konkluzione
 P|Projekti arriti qëllimin kryesor: u ndërtua një aplikacion funksional me 26 produkte dhe dy role, u identifikuan dhe u dokumentuan 13 dobësi, u kryen demonstrimet në Burp Suite dhe u bë retest pas rregullimit. T1–T10 u konfirmuan para rregullimit dhe nuk riprodhohen pas tij. T11 nuk u konfirmua, ndërsa T12 u konfirmua dhe u verifikua pas rregullimit.
 P|Dobësitë më kritike ishin IDOR (T1) dhe veprimet e administratorit pa kontroll rolesh (T2). Manipulimi i çmimit (T7) tregoi se logjika e biznesit nuk mund të besohet nga klienti, dhe session fixation (T4) tregoi se identifikimi duhet të rigjenerojë sesionin.
