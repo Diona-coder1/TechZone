@@ -31,7 +31,7 @@ Legjenda e statusit:
 - **PENDING-VERIFIKIM** = kodi ekziston, por nuk është verifikuar në mënyrë të dokumentuar.
 - **NOTE** = rregull ose kufizim, jo kërkesë për t'u plotësuar.
 
-Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI (Claude), me lejen e instruktores (shih `docs/burp-results.md`). Kontributi manual i studentëve në Burp nuk është dokumentuar dhe statuset që varen prej tij mbeten PARTIAL ose PENDING-MANUAL.
+Shënim për testimin Burp: testimi manual në Burp Suite Community u realizua nga Diona Gërxhaliu në një mjedis lokal dhe të kontrolluar (sipas deklaratës së Dionës Gërxhaliu). Ekzekutimet e kërkesave `curl` përmes proxy-t u kryen me asistencë AI dhe janë të ndara nga testimi manual (shih `docs/burp-results.md`). Kontributi i anëtarëve të tjerë të grupit në Burp nuk është konfirmuar.
 
 ---
 
@@ -43,21 +43,21 @@ Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI
 | R-02 | Aplikacioni ka login, dy role, databazë dhe një flluks biznesi | [A] | DONE | Login, role `customer`/`admin`, MariaDB dhe flluksi i blerjes (shporta → checkout → porosia). Testohen me `tests/security_tests.php` dhe me T7–T9. |
 | R-03 | Para testimit: listë me të paktën 10 cënueshmëri të lëna qëllimisht ose të dyshuara | [A] | PARTIAL | Lista te `SECURITY.md` u commit-ua për herë të parë në `adfbf1e`, para commit-it të rregullimit `56b5ce6`. Git nuk provon vetëm rendin e testimit: dëshmitë "para" u commit-uan më vonë me mesazhin "pre-fix". |
 | R-04 | Kodi dhe prompt-et ruhen në repository | [A] | DONE | Git është i instaluar; kodi, dokumentet dhe `docs/prompts/` janë në repository. |
-| R-05 | Vendosja e scope-it në Burp (Target > Scope) dhe harta e aplikacionit në Site map | [M] | PARTIAL | Screenshot-et `docs/screenshots/burp/B01-target-scope.jpg` dhe `B02-target-sitemap.jpg` ekzistojnë (demonstrim i AI). Konfigurimi nga studentët nuk është dokumentuar. |
+| R-05 | Vendosja e scope-it në Burp (Target > Scope) dhe harta e aplikacionit në Site map | [M] | PARTIAL | Screenshot-et `docs/screenshots/burp/B01-target-scope.jpg` dhe `B02-target-sitemap.jpg` ekzistojnë. Konfigurimi nga anëtarët e grupit nuk është dokumentuar. |
 | R-06 | Zgjidhet një flluk biznesi dhe përshkruhet sjellja normale | [A+M] | PARTIAL | Flluksi i blerjes përshkruhet te `TESTING.md` (T7–T9) dhe `docs/burp-modules.md` (zinxhiri C). Verifikimi praktik nga studentët mungon. |
 | R-07 | Kapja e kërkesave në Proxy; shpjegimi i metodës, URL-së, headers, cookies/token-ave, parametrave | [M] | PARTIAL | Shpjegimi i strukturës së HTTP është te `docs/burp-modules.md` §2. Kërkesat u kapën me `curl` përmes proxy-t (`docs/evidence/`), jo me shfletues. |
-| R-08 | Ekzekutohen testet nga seksioni "Specific requirements", secila me hipotezë të shkruar **paraprakisht** | [A+M] | PARTIAL | Hipotezat H-01…H-14 janë te `SECURITY.md` §3 dhe `TESTING.md`. Ekzekutimi u krye nga AI (T1–T14, `docs/burp-results.md`). Hipoteza e shkruar para ekzekutimit nuk verifikohet nga git. |
+| R-08 | Ekzekutohen testet nga seksioni "Specific requirements", secila me hipotezë të shkruar **paraprakisht** | [A+M] | PARTIAL | Hipotezat H-01…H-14 janë te `SECURITY.md` §3 dhe `TESTING.md`. Ekzekutimi manual u krye nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu); ekzekutimet `curl` me asistencë AI janë T1–T14 (`docs/burp-results.md`). Hipoteza e shkruar para ekzekutimit nuk verifikohet nga git. |
 | R-09 | Integrohen të paktën 3–4 module Burp në zinxhirë (dalja e njërit = hyrja e tjetrit) | [M] | PENDING-MANUAL | Zinxhirët e sugjeruar janë te `docs/burp-modules.md` §3. Nuk ka dëshmi që një zinxhir i tillë u ekzekutua. |
 | R-10 | Tabela e moduleve me kolonat: Module, Purpose, Input from, Output to | [A] | DONE | Tabela është te `docs/burp-modules.md` §1. |
 | R-11 | Klasifikimi sipas OWASP Top 10 dhe severity-ja (CVSS, ose low/medium/high me arsyetim) | [A+M] | PARTIAL | Klasifikimi OWASP dhe niveli i rrezikut (i lartë/i mesëm) janë te `TESTING.md`. Pikët dhe vektorët CVSS nuk janë llogaritur. |
 | R-12 | Propozim rregullimi; për Opsionin A: implementim dhe kërkesa e njëjtë në Repeater para/pas | [A+M] | PARTIAL | Rregullimet janë bërë (`56b5ce6`) dhe retest-i është regjistruar në `docs/burp-results.md`. Screenshot-et "para/pas" ekzistojnë për disa teste, jo për të gjitha. |
-| R-13 | Testi i autorizimit me dy llogari me role të ndryshme | [M] | PARTIAL | T1 u krye me dy llogari customer (`lind`, `arta`) me `curl` dhe Repeater (AI). Testi manual nga studentët nuk është kryer. |
-| R-14 | Për A: të simulohen ≥10 cënueshmëri nga ≥3 kategori; çdo një e demonstrueshme në Burp dhe me rresht në tabelë | [A+M] | PARTIAL | Kodi dhe dokumentimi: 13 mangësi (S-01…S-13) nga 6 kategori. Demonstrimi në Burp: T1–T14 nga AI. Testet manuale nga studentët mungojnë. |
+| R-13 | Testi i autorizimit me dy llogari me role të ndryshme | [M] | PARTIAL | T1 u krye me dy llogari customer (`lind`, `arta`) me `curl` (me asistencë AI) dhe Repeater. Testi manual me dy llogari nuk është i dokumentuar veçmas nga ekzekutimi i asistuar AI. |
+| R-14 | Për A: të simulohen ≥10 cënueshmëri nga ≥3 kategori; çdo një e demonstrueshme në Burp dhe me rresht në tabelë | [A+M] | PARTIAL | Kodi dhe dokumentimi: 13 mangësi (S-01…S-13) nga 6 kategori. Demonstrimi në Burp: T1–T14 (ekzekutime `curl` me asistencë AI); testimi manual në Burp nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu). Testimi manual i anëtarëve të tjerë nuk është dokumentuar. |
 | R-15 | Çdo test negativ shpjegohet me një fjali (cili mekanizëm e ndaloi) | [A+M] | PARTIAL | Testi negativ T11 shpjegohet (prepared statements). Për testet e tjera negative shpjegimi nuk është shkruar gjithmonë. |
 | R-16 | Gjetja kryesore: vektori i plotë CVSS (v3.1 ose v4.0), jo vetëm pikët; skenar sulmi me 2 fjali | [M] | PENDING-MANUAL | Template ekziston te `docs/finding-template.md`, por nuk ka vektor CVSS të plotësuar. |
 | R-17 | Screenshot për çdo test (moduli, kërkesa dhe përgjigja, parametri i theksuar) | [M] | DONE | Ka screenshot për të 14 testet (`docs/screenshots/burp/`). T12 u shtua më 2026-12-19 (figurat 43–44 në Shtojcën A, të maskuara). |
 | R-18 | Raw HTTP i kërkesave/përgjigjeve në shtojcë, me token-et dhe të dhënat personale të maskuara | [A+M] | PARTIAL | Dëshmitë e maskuara janë te `docs/evidence/` (T4–T14, T7, T12). Sesionet e plota në T12 u maskuan në rishikimin e 2026-12-19. |
-| R-19 | Krahasimi i përgjigjeve të dy llogarive në Comparer | [M] | PARTIAL | Ekziston screenshot `T1-comparer-200-vs-404.jpg` (demonstrim i AI). Krahasimi për testet e tjera nuk është kryer. |
+| R-19 | Krahasimi i përgjigjeve të dy llogarive në Comparer | [M] | PARTIAL | Ekziston screenshot `T1-comparer-200-vs-404.jpg`. Krahasimi për testet e tjera nuk është kryer. |
 | R-20 | Ruajtja e dëshmive të historisë HTTP me datë dhe orë (Proxy > HTTP history > Save items) | [M] | PENDING-MANUAL | Eksporti i plotë i historisë së Burp nuk është kryer (shih `docs/burp-results.md`). |
 | R-21 | Raporti teknik në strukturën: përmbledhje, hapa me screenshot, rrezik, rekomandim, retest, kufizime, burime | [A+M] | PARTIAL | Raporti final (`.docx` dhe `.pdf`) u krijua mbi shabllonin. Numërimi i faqeve dhe pamja përfundimtare nuk janë verifikuar të plota në Word. |
 | R-22 | Referencat sipas IEEE, nga burime të verifikueshme (PortSwigger, OWASP, FIRST) | [A+M] | PARTIAL | Referencat janë listuar. Leximi dhe verifikimi manual i burimeve nuk është dokumentuar. |
@@ -122,12 +122,12 @@ Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI
 - Dizajni, faqet, admin dashboard-i.
 - Kontrollet defensive dhe testet automatike (skript PHP).
 - Dokumentet Markdown (README, SECURITY, TESTING, burp-modules, finding-template).
-- Demonstrimet në Burp Suite për T1–T14, me lejen e instruktores (shih `docs/burp-results.md`).
+- Ekzekutimet `curl` për T1–T14 përmes Burp proxy, me asistencë AI, të ndara nga testimi manual (shih `docs/burp-results.md`).
 - Draftet e raportit në `.docx` dhe rregullimet e tij.
 
 **Manuale (studentët duhet të kryejnë dhe dëshmojnë):**
 - Instalimi i Burp Suite dhe konfigurimi i proxy-t të shfletuesit nga studentët.
-- Ekzekutimi i testeve në Burp nga studentët, me hipotezën e shkruar **para** testimit.
+- Testimi manual në Burp Suite, u realizua nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu), me hipotezën e shkruar **para** testimit (verifikimi nga Git nuk është i mundur).
 - Kapja e screenshot-eve dhe ruajtja e historisë HTTP me datë/orë.
 - Krahasimi i dy llogarive në Comparer.
 - Plotësimi i rezultateve (CVSS, konkluzionet, retest) nga studentët.
@@ -138,7 +138,7 @@ Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI
 | Nr. | Çështja | Ndikimi | Veprim i propozuar |
 |---|---|---|---|
 | O-01 | Docker, Git dhe PHP nuk ishin të disponueshme në fillim. | Aplikacioni nuk mund të testohej në atë kohë. | **Zgjidhur pjesërisht:** Docker Desktop 4.103.0 dhe Git janë në përdorim; testet automatike u ekzekutuan në Docker. Verifikimi në macOS nuk është bërë. |
-| O-02 | Testimi manual në Burp nga studentët | Testet në Burp janë kryer nga AI; kontributi manual i studentëve nuk është dokumentuar. | Studentët kryejnë testet manuale sipas `docs/burp-modules.md`. |
+| O-02 | Testimi manual në Burp | Testimi manual u realizua nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu); ekzekutimet `curl` u kryen me asistencë AI. Kontributi i anëtarëve të tjerë nuk është konfirmuar. | Dëshmitë manuale (datat, screenshot-et, eksporti i historisë) të plotësohen sipas `docs/burp-modules.md`. |
 | O-03 | Emrat e studentëve 2–4 | — | **Zgjidhur:** emrat janë plotësuar. |
 | O-04 | Logoja dhe struktura e shabllonit duhet të ruhen | Ndryshimi i shabllonit prish formatimin | Raporti krijohet duke e kopjuar shabllonin dhe duke zëvendësuar vetëm tekstin. Verifikimi vizual është i hapur. |
 | O-05 | Referencat IEEE duhet verifikuar | Rrezik i referencave të gabuara | Vetëm burime nga PortSwigger, OWASP, FIRST, dhe të verifikuara manualisht. |

@@ -19,7 +19,7 @@ Asistenti AI (Claude, modeli Claude Haiku 5.5, Claude Code) bëri këto:
 - Krijoi strukturën e projektit, skemën e databazës, seed-in me produkte fiktive, Docker Compose, aplikacionin PHP, stilet CSS dhe JavaScript.
 - Krijoi mangësitë e qëllimshme (S-01 … S-13), i dokumentoi në `SECURITY.md`, dhe më pas i rregulloi pas testimit (`56b5ce6`).
 - Krijoi testet automatike HTTP në `tests/security_tests.php`.
-- Kreu demonstrimet në Burp Suite për T1–T14, me trafik `curl` përmes Burp proxy, me lejen e instruktores (shih `docs/burp-results.md`).
+- Ekzekutoi kërkesat `curl` për T1–T14 përmes Burp proxy, me asistencë AI (shih `docs/burp-results.md`). Testimi manual në Burp Suite nuk u krye nga AI: u realizua nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu).
 - Draftoi dhe rishikoi dokumentet Markdown (`README.md`, `TESTING.md`, `SECURITY.md`, `PROGRESS.md`, `REQUIREMENTS.md`).
 - Ndërtoi dhe redaktoi raportin `.docx` mbi shabllonin zyrtar (skriptet në `docs/report/work/`).
 - Përgatiti commit-et Git.
@@ -28,11 +28,11 @@ Asistenti AI (Claude, modeli Claude Haiku 5.5, Claude Code) bëri këto:
 
 - Docker Desktop 4.103.0 dhe MariaDB 11 u përdorën për ekzekutimin e aplikacionit dhe të testeve automatike (`TESTING.md` §3).
 - Testet automatike: 10/10 defensive PASS; 12 mangësi u konfirmuan para rregullimit dhe u verifikuan si NOT-REPRODUCED pas tij.
-- Verifikimi i plotë i ndërfaqes në shfletues, verifikimi në macOS, dhe retest-i manual nga studentët **nuk janë kryer ende**.
+- Verifikimi i plotë i ndërfaqes në shfletues dhe verifikimi në macOS **nuk janë kryer ende**.
 
 ## Kontributi i studentëve
 
-Kontributi individual i secilit student në zhvillimin e kodit, testimin dhe dokumentimin **nuk është konfirmuar** dhe nuk shkruhet në këtë dokument. Studentët duhet ta përshkruajnë vetë kontributin e tyre, nëse e dëshirojnë.
+Testimi manual në Burp Suite u realizua nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu). Kontributi individual i anëtarëve të tjerë të grupit në zhvillimin e kodit, testimin dhe dokumentimin **nuk është konfirmuar** dhe nuk shkruhet në këtë dokument. Studentët duhet ta përshkruajnë vetë kontributin e tyre, nëse e dëshirojnë.
 
 ## Ndarja e përgjegjësive për raportin
 

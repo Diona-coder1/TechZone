@@ -1,6 +1,6 @@
 # Modulet e Burp Suite – udhëzues për testimin e TechZone
 
-Ky dokument përshkruan katër modulet e kërkuara nga detyra (Target / Site map, Proxy, Repeater, Comparer), marrëdhënien mes tyre dhe zinxhirët e testimit për TechZone. Hapat e testimit u kryen nga asistenti AI (Claude), me lejen e instruktores; shih `docs/burp-results.md`. Hapat manualë të studentëve nuk janë regjistruar ende. Rezultatet nuk shkruhen këtu.
+Ky dokument përshkruan katër modulet e kërkuara nga detyra (Target / Site map, Proxy, Repeater, Comparer), marrëdhënien mes tyre dhe zinxhirët e testimit për TechZone. Testimi manual i hapave u realizua nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu); ekzekutimet e kërkesave `curl` u kryen me asistencë AI dhe janë të shënuara si të tilla. Shih `docs/burp-results.md`. Rezultatet nuk shkruhen këtu.
 
 ## 1. Tabela e moduleve
 

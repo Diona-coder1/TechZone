@@ -61,7 +61,7 @@ P|Për secilin test u regjistruan tre gjendje kur ishte e mundur: para (versioni
 P|T11, T13 dhe T14 u verifikuan me kërkesa të dërguara përmes proxy-t, dhe rezultatet u kontrolluan në HTTP history. Këto nuk kanë screenshot në raport. Kërkesat dhe përgjigjet e disa testeve (T1, T2, T3, T7 dhe T14) janë në Shtojcën A.
 H2|3.4 Rezultatet e demonstrimeve në Burp Suite
 CAP|Rezultatet e demonstrimeve në Burp Suite, para dhe pas rregullimit
-P|Tabela 3 përmbledh rezultatet e vërejtura para dhe pas rregullimit. Të gjitha demonstrimet u kryen nga asistenti AI me lejen e instruktores.
+P|Tabela 3 përmbledh rezultatet e vërejtura para dhe pas rregullimit. Testimi manual u realizua nga Diona Gërxhaliu; ekzekutimet curl u kryen me asistencë AI dhe janë të ndara.
 T|Test|Para rregullimit (vërejtur)|Statusi|Pas rregullimit (retest)|Statusi
 R|T1 IDOR|Klienti “arta” hap porosinë #5 të “lind”: 200|Vulnerable|404 “Nuk u gjet”|Rregulluar
 R|T2 Admin action|Klienti thërret veprimin e adminit: 302|Vulnerable|403 “Qasja e ndaluar”|Rregulluar
@@ -133,7 +133,7 @@ R|Dielsa Maloku|3.5 Dëshmitë e Burp Suite; 3.6 Vlerësimi i rrezikut dhe CVSS;
 H1|4 Konkluzione
 P|Projekti arriti qëllimin kryesor: u ndërtua një aplikacion funksional me 26 produkte dhe dy role, u identifikuan dhe u dokumentuan 13 dobësi, u kryen demonstrimet në Burp Suite dhe u bë retest pas rregullimit. T1–T10 u konfirmuan para rregullimit dhe nuk riprodhohen pas tij. T11 nuk u konfirmua, ndërsa T12 u konfirmua dhe u verifikua pas rregullimit.
 P|Dobësitë më kritike ishin IDOR (T1) dhe veprimet e administratorit pa kontroll rolesh (T2). Manipulimi i çmimit (T7) tregoi se logjika e biznesit nuk mund të besohet nga klienti, dhe session fixation (T4) tregoi se identifikimi duhet të rigjenerojë sesionin.
-P|Teknikat kryesore ishin Proxy për kapjen e kërkesave, Repeater për ndryshimin dhe ridërgimin, dhe Comparer për të verifikuar ndryshimin e sjelljes. Kufizimet janë se demonstrimet u kryen nga AI dhe jo nga studentët, se CVSS dhe kodet WSTG duhet verifikuar përpara dorëzimit, dhe se shfletuesi i integruar i Burp nuk u testua me klikime.
+P|Teknikat kryesore ishin Proxy për kapjen e kërkesave, Repeater për ndryshimin dhe ridërgimin, dhe Comparer për të verifikuar ndryshimin e sjelljes. Kufizimet janë se testimi manual u krye nga Diona Gërxhaliu dhe ekzekutimet curl u kryen me asistencë AI, se CVSS dhe kodet WSTG duhet verifikuar përpara dorëzimit, dhe se shfletuesi i integruar i Burp nuk u testua me klikime.
 P|Puna e mbetur përfshin vetëm publikimin e repo-s në GitHub, vetëm pas miratimit tuaj. Një zgjerim i mundshëm është testimi me Burp Scanner në versionin Professional.
 H1|5 Referencat
 REF|1|OWASP Foundation, “OWASP Top 10:2021,” OWASP, 2021. [Online]. Available: https://owasp.org/Top10/ (accessed Dec. 19, 2026).

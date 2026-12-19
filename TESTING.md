@@ -14,7 +14,7 @@
 | PHP / DB | PHP 8.3 (Apache), MariaDB 11 (Docker Desktop 4.103.0) |
 | Burp Suite | Community v2026.3.3 (Temporary Project), listener `127.0.0.1:8081` |
 | Shfletuesi | Nuk u përdor për testet e regjistruara; trafiku u dërgua me `curl` përmes Burp proxy |
-| Kush e kreu testimin | Asistenti AI (Claude), me lejen e instruktores; kontributi manual i studentëve nuk është regjistruar |
+| Kush e kreu testimin | Testimi manual në Burp Suite Community: Diona Gërxhaliu, në një mjedis lokal dhe të kontrolluar (sipas deklaratës së Dionës Gërxhaliu). Skriptet automatike dhe ekzekutimet `curl` u kryen me asistencë AI dhe janë të ndara |
 | Llogaritë e testimit | `lind.krasniqi@example.test` (customer), `arta.hoxha@example.test` (customer), `admin@techzone.test` (admin) – fjalëkalimet në `.env` lokal |
 | Data dhe ora e testimit | Shih `docs/burp-results.md` dhe `git log` |
 
@@ -36,7 +36,7 @@ Kolonat sipas shabllonit të detyrës. Kolona **Automatizuar** tregon nëse ekzi
 | T10 | Validimi i hyrjes | A03 | INPV-01 | Shenja HTML në kërkim nuk ekzekutohet (H-10) | `GET /shop?q=<b>test123</b>` | `&lt;b&gt;test123&lt;/b&gt;` | PENDING | PENDING | PENDING | `e($q)` | PENDING | PENDING | G-S09 |
 | T11 | Validimi i hyrjes | A03 | WSTG-INPV (SQLi) | SQL injection nuk ndryshon pyetjen (H-11) | `GET /shop?q=' OR '1'='1` | 200, pa gabim SQL | PENDING | PENDING | PENDING | Prepared statements | PENDING | PENDING | T-D05 (defence) |
 | T12 | Konfigurimi | A05 | WSTG-ERRH | Gabimet nuk shfaqin gjurmë (H-12) | Shkaktoni një gabim dhe krahasoni përgjigjen me `APP_DEBUG=0` | Mesazh i përgjithshëm | PENDING | PENDING | PENDING | `APP_DEBUG=0` | PENDING | PENDING | S-10 (manual) |
-| T13 | Konfigurimi | A05 | CONF-07 | Header-at e sigurisë janë të pranishëm (H-13) | `GET /` – kontrolloni `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options` | Të tre të pranishëm | PENDING | PENDING | PENDING | Header-at në `index.php` | PENDING | PENDING | G-S11 |
+| T13 | Konfigurimi | A05 | 4.2.14 / 4.11.9 (WSTG v4.2) | Header-at e sigurisë janë të pranishëm (H-13) | `GET /` – kontrolloni `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options` | Të tre të pranishëm | PENDING | PENDING | PENDING | Header-at në `index.php` | PENDING | PENDING | G-S11 |
 | T14 | API | A05 | CLNT-07 | API nuk reflekton origjinën e huaj me kredenciale (H-14) | `GET /api/profile` me `Origin: https://attacker.example.test` | Pa reflektim | PENDING | PENDING | PENDING | Lista e lejuar | PENDING | PENDING | G-S13 |
 
 **Shënim për kolonën WSTG:** kodet e WSTG (p.sh. CONF-07, CLNT-07, ERRH) duhen verifikuar me lexim të faqes zyrtare të OWASP WSTG para dorëzimit të raportit (shih `REQUIREMENTS.md`, O-05).
@@ -84,9 +84,9 @@ Interpretimi: `CONFIRMED-GAP` do të thotë se mangësia ekziston (e pritshme pa
 
 | ID | Rregullimi i aplikuar | Retest (Repeater, para/pas) | Rezultati | Dëshmia |
 |---|---|---|---|---|
-| T1–T14 | Rregullimet u bënë në commit `56b5ce6` | Retest-i i kryer nga AI me `curl` dhe Burp Repeater (shih `docs/burp-results.md`) | 13 teste "Rregulluar"; T11 "Mbrojtur pa ndryshim"; T4 retest i pjesshëm, i konfirmuar nga `G-S04` | `docs/burp-results.md`, `docs/screenshots/burp/` |
+| T1–T14 | Rregullimet u bënë në commit `56b5ce6` | Retest-i i kryer me `curl` (me asistencë AI) dhe Burp Repeater (shih `docs/burp-results.md`) | 13 teste "Rregulluar"; T11 "Mbrojtur pa ndryshim"; T4 retest i pjesshëm, i konfirmuar nga `G-S04` | `docs/burp-results.md`, `docs/screenshots/burp/` |
 
-Retest-i manual nga studentët nuk është kryer.
+Retest-i manual i Dionës Gërxhaliu nuk është dokumentuar veçmas nga ekzekutimet `curl` të asistuara nga AI.
 
 ## 6. Rezultatet përfundimtare
 

@@ -20,7 +20,7 @@ Legjenda e statusit: **Rregulluar** = mangësia u rregullua dhe u verifikua me r
 | S-08 | Logjika e biznesit (sasia) | A04 | BUSL-01 | `app/controllers.php` → `cart_update()`; `database/schema.sql` | Sasia negative dhe zero pranohen; porosia mund të ketë total negativ. | Sasia 1–99 (të validuar); `CHECK (quantity > 0)` dhe `CHECK (total >= 0)`. | G-S08 (shporta) | Rregulluar |
 | S-09 | Validimi i hyrjes (HTML i reflektuar; XSS i mundshëm) | A03 Injection | INPV-01 | `app/views/shop.php` | Termi i kërkimit shfaqet pa escaping; ekzekutimi i JavaScript-it nuk është verifikuar. | `e($q)`; HTML nuk shfaqet si markup aktiv. | G-S09 | Rregulluar |
 | S-10 | Konfigurimi (gabime të detajuara) | A05 | WSTG-ERRH (kontrollo referencën zyrtare) | `.env.example` (`APP_DEBUG=1`), `public/index.php` | Me `APP_DEBUG=1` shfaqen gjurmët e gabimeve (file, line, trace). | `APP_DEBUG=0`; mesazh i përgjithshëm. | Manual (Burp) | Rregulluar |
-| S-11 | Konfigurimi (header-at e sigurisë) | A05 | CONF-07 (kontrollo referencën) | `public/index.php` | Mungojnë CSP, X-Frame-Options, X-Content-Type-Options. | Këto header-a dërgohen për çdo përgjigje. | G-S11 | Rregulluar |
+| S-11 | Konfigurimi (header-at e sigurisë) | A05 | 4.2.14 / 4.11.9 (WSTG v4.2) | `public/index.php` | Mungojnë CSP, X-Frame-Options, X-Content-Type-Options. | Këto header-a dërgohen për çdo përgjigje. | G-S11 | Rregulluar |
 | S-12 | Logjika e biznesit (kuponët) | A04 | BUSL-05 | `app/controllers.php` → `cart_coupon()` | I njëjti kupon mund të shtohet disa herë. | Kupon i njëjtë vetëm një herë; një kupon për porosi. | G-S12 | Rregulluar |
 | S-13 | API – CORS | A05 | CLNT-07 (kontrollo referencën) | `app/controllers.php` → `api_profile()` | Çdo `Origin` reflektohet me `Allow-Credentials: true`. | Lista e lejuar e origjinave të besuara. | G-S13 | Rregulluar |
 
@@ -80,5 +80,5 @@ Hipotezat H-01 deri H-14 mbulojnë 6 kategoritë e kërkuara: autorizimi, sesion
 - Aplikacioni vepron vetëm në mjedis lokal (`127.0.0.1`), me të dhëna fiktive.
 - Nuk ka HTTPS lokal; `HSTS` nuk ka kuptim pa TLS dhe nuk kërkohet për S-11.
 - Nuk ka rate limiting në login; kjo nuk është mangësi e listuar, por duhet përmendur në raport si kufizim.
-- Testet në Burp u kryen nga asistenti AI me lejen e instruktores; testet manuale të studentëve nuk janë regjistruar.
+- Testimi manual në Burp Suite u realizua nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu). Ekzekutimet `curl` u kryen me asistencë AI dhe janë të ndara nga testimi manual.
 - Vlerat CVSS (pikët dhe vektorët) nuk janë llogaritur në këtë dokument; shih `docs/finding-template.md`.
