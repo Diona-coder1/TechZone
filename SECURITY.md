@@ -34,7 +34,7 @@ Këto janë testuar nga `tests/security_tests.php` me rezultat **PASS**.
 |---|---|---|---|
 | C-01 | Redirect për përdoruesit e paidentifikuar në faqet private | Mbron historinë e porosive dhe profilin nga vizitorët anonimë | T-D01 |
 | C-02 | Kontrolli i rolit në faqen e administratorit | Customer nuk sheh dashboard-in admin | T-D02 |
-| C-03 | Token CSRF për çdo formular POST | Kërkesat me origjinë të huaj refuzohen (419) | T-D03 |
+| C-03 | Token CSRF për çdo formular POST | Kërkesat me origjinë të huaj refuzohen (403) | T-D03 |
 | C-04 | Metoda HTTP e kontrolluar për rrugët | Rrugët POST nuk ekzekutohen me GET (405) | T-D04 |
 | C-05 | Prepared statements (PDO, emulation off) | Input-i nuk bëhet SQL; SQL injection nuk ndryshon kërkesën | T-D05 |
 | C-06 | Validim i fjalëkalimit (min. 8 karaktere) dhe emailit | Parandalon llogari të dobëta dhe emaile të pavlefshme | T-D06 |

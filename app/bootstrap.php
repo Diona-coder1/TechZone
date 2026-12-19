@@ -90,7 +90,7 @@ function require_csrf(): void
 {
     $sent = $_POST['_csrf'] ?? '';
     if (!is_string($sent) || !hash_equals(csrf_token(), $sent)) {
-        http_response_code(419);
+        http_response_code(403);
         render('message', ['title' => 'Formulari ka skaduar', 'text' => 'Ringarkoni faqen dhe provoni përsëri.']);
         exit;
     }

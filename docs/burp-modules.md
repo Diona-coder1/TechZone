@@ -40,7 +40,7 @@ Elementet që do të shpjegoni në raport:
 - **Metoda:** `GET` lexon, `POST` dërgon të dhëna (formularët), `PUT`/`PATCH` përditësojnë (API profile përdor `POST` me JSON).
 - **URL dhe parametrat:** `/orders/1052` (parametër në shteg), `/shop?q=...&sort=...` (parametra query), body i formularit (`application/x-www-form-urlencoded`), body JSON (`/api/profile`).
 - **Cookie dhe token:** `TZSESSID` identifikon sesionin; `_csrf` është token CSRF që vjen në formulare.
-- **Kodet e statusit:** 200 (OK), 302 (redirect, p.sh. te `/login`), 401 (pa autentikim JSON), 403 (ndalim), 404 (nuk u gjet), 405 (metodë e gabuar), 419 (token CSRF i skaduar).
+- **Kodet e statusit:** 200 (OK), 302 (redirect, p.sh. te `/login`), 401 (pa autentikim JSON), 403 (ndalim, përfshirë token CSRF të munguar ose të skaduar), 404 (nuk u gjet), 405 (metodë e gabuar).
 - **Body-ja:** HTML për faqet, JSON për `/api/*`.
 
 ## 3. Zinxhirët e moduleve (kërkesa: të paktën 3–4 module)

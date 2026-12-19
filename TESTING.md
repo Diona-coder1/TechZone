@@ -48,10 +48,26 @@ docker compose exec -e TZ_BASE_URL=http://localhost web php tests/security_tests
 
 Rezultatet e para ekzekutimit nuk janë regjistruar ende (Docker nuk është instaluar në makinën e zhvillimit). Rezultati do të shtohet këtu pas verifikimit:
 
-| Testi | Rezultati | Data |
+Rezultatet e ekzekutimit të parë (Docker Desktop 4.103.0, MariaDB 11, PHP 8.3, 2026-12-19):
+
+| Testi | Rezultati | Detaj |
 |---|---|---|
-| T-D01 … T-D10 (defence) | PENDING | — |
-| G-S01 … G-S13 (gap) | PENDING | — |
+| T-D01 … T-D10 (defence) | **PASS (10/10)** | Pas rregullimit të kodit 419 → 403 (shih shënimin më poshtë) |
+| G-S01 IDOR | CONFIRMED-GAP | Klienti B hap porosinë e klientit A (status 200) |
+| G-S02 admin action | CONFIRMED-GAP | Klienti thërret `/admin/action` (302 në vend të 403) |
+| G-S03 mass assignment | CONFIRMED-GAP | Roli i klientit u bë `admin` përmes API-t |
+| G-S04 fiksimi i sesionit | CONFIRMED-GAP | ID-ja e sesionit nuk ndryshon pas login-it |
+| G-S05 cookie i falsifikuar | CONFIRMED-GAP | `tz_remember` me `uid:1` hyn në llogari (status 200) |
+| G-S06 HttpOnly | CONFIRMED-GAP | Cookie-i i sesionit nuk ka `HttpOnly` |
+| G-S07 çmimi | CONFIRMED-GAP | Porosia u krijua me çmimin e dërguar nga shfletuesi (0,01 €) |
+| G-S08 sasi negative | CONFIRMED-GAP | Sasia `-2` u pranua në shportë |
+| G-S09 XSS i reflektuar | CONFIRMED-GAP | `<b>test123</b>` shfaqet i paescapuar |
+| G-S11 header-at | CONFIRMED-GAP | Mungojnë CSP, X-Frame-Options, X-Content-Type-Options |
+| G-S12 kuponi dy herë | CONFIRMED-GAP | WELCOME10 u aplikua 2 herë |
+| G-S13 CORS | CONFIRMED-GAP | `Origin` i huaj reflektohet me kredenciale |
+| S-10 gabimet e detajuara | MANUAL | Të testohet në Burp (T12) |
+
+**Shënim për rregullimin 419 → 403:** gjatë ekzekutimit të parë, T-D03 dha 500. Shkaku: Apache nuk e njeh kodin 419 dhe e kthen si 500. Kodi ndryshoi në 403 (`app/bootstrap.php`), testi u përditësua, dhe dokumentet u korrigjuan.
 
 Interpretimi: `CONFIRMED-GAP` do të thotë se mangësia ekziston (e pritshme para rregullimit). `NOT-REPRODUCED` do të thotë se mangësia nuk ekziston më.
 

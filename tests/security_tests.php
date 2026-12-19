@@ -164,9 +164,9 @@ $tests[] = ['T-D02', 'defence', 'Customer receives 403 on the admin page', funct
     return [$r['status'] === 403, "status {$r['status']}"];
 }];
 
-$tests[] = ['T-D03', 'defence', 'POST without CSRF token is rejected (419)', function () use ($base) {
+$tests[] = ['T-D03', 'defence', 'POST without CSRF token is rejected (403)', function () use ($base) {
     $r = req('POST', "$base/cart/add", new_jar(), ['product_id' => 1, 'quantity' => 1]);
-    return [$r['status'] === 419, "status {$r['status']}"];
+    return [$r['status'] === 403, "status {$r['status']}"];
 }];
 
 $tests[] = ['T-D04', 'defence', 'GET on a POST-only route returns 405', function () use ($base) {
