@@ -78,6 +78,15 @@ H2|Përmirësimet vizuale të dyqanit
 P|Pas testimit, dyqani u përmirësua vizualisht. Çdo produkt tani ka foto të vërtetë në vend të figurës gjeneric. Fotot ruhen te public/assets/img/products/ dhe shërbehen nga e njëjta rrugë (/product-image/<slug>); nëse nuk ekziston foto për një produkt, shfaqet ilustrimi SVG i gjeneruar nga kodi. Dy skedarë u riemëruan që të përputhen me slug-et e produkteve në bazën e të dhënave (vertex-creator-pro-16 dhe vertex-ultrabook-14-air).
 P|Faqja kryesore ka tani galeri me tre produkte nga lista e produkteve të reja, dhe faqja e shportës shfaq miniaturë për çdo produkt. Këto ndryshime nuk prekin logjikën e sigurisë: testet automatike mbeten 10/10 PASS dhe 12/12 dobësitë mbeten të rregulluara.
 P|[Burimi dhe licenca e fotove duhet shënuar para dorëzimit: foto të krijuara me AI ose foto me licencë të qartë.]
+H2|Figurat e webfaqes
+P|Figurat e mëposhtme tregojnë faqet kryesore të TechZone, siç u kapën nga shfletuesi Edge në gjendjen aktuale të aplikacionit. Ato dokumentojnë mjedisin para testimit me Burp Suite.
+IMG|W01-homepage.png|Figura 1: Faqja kryesore e TechZone|Kryefaqja shfaq hero-n me galerinë e produkteve, kategoritë dhe menunë e navigimit.
+IMG|W02-login.png|Figura 2: Faqja e hyrjes|Forma e hyrjes me email dhe fjalëkalim. Nga kjo faqe hyjnë klientët dhe administratori.
+IMG|W03-register.png|Figura 3: Faqja e regjistrimit|Krijimi i llogarisë së re. Fjalëkalimi duhet të ketë të paktën 8 karaktere.
+IMG|W04-shop.png|Figura 4: Dyqani|Lista e produkteve me kërkim, filtra dhe renditje. Çdo produkt shfaq foto, markën dhe çmimin në euro.
+IMG|W05-product.png|Figura 5: Faqja e produktit|Detajet e produktit, stoku në dispozicion dhe produktet e ngjashme.
+IMG|W06-cart-empty.png|Figura 6: Shporta bosh|Shporta fillon bosh. Pas shtimit të produkteve shfaqen miniaturat, sasia dhe totali.
+P|Screenshot-et e Burp Suite (para testimit, gjatë testimit dhe pas rregullimit për secilin test) nuk janë përfshirë ende në këtë version të raportit. Ato do të shtohen pas kapjes së ekranit në Burp.
 H2|Ndarja e punës në grup
 P|[Ndarja e punës për secilin student duhet plotësuar nga grupi para dorëzimit.]
 H1|Konkluzione (apo përfundim)
@@ -92,3 +101,6 @@ P|[4] PortSwigger Ltd., “Web Security Academy,” PortSwigger, 2026. [Online].
 P|[5] MITRE, “CWE-639: Authorization Bypass Through User-Controlled Key,” CWE, 2024. [Online]. Available: https://cwe.mitre.org/data/definitions/639.html (accessed Dec. 19, 2026).
 P|[6] FIRST, “Common Vulnerability Scoring System v3.1: Specification Document,” FIRST, 2019. [Online]. Available: https://www.first.org/cvss/v3.1/specification-document (accessed Dec. 19, 2026).
 P|[7] The PHP Group, “session_regenerate_id,” PHP Manual. [Online]. Available: https://www.php.net/manual/en/function.session-regenerate-id.php (accessed Dec. 19, 2026).
+H1|Shtojca A: Kërkesat dhe përgjigjet HTTP
+P|Kërkesat dhe përgjigjet e mëposhtme janë marrë nga aplikacioni gjatë testimit. Tokenët, cookie-t dhe fjalëkalimet janë zëvendësuar me <masked>. Përgjigjet tregojnë gjendjen aktuale, pas rregullimit.
+RAW|../../evidence/raw-http-masked.txt

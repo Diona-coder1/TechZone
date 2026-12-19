@@ -1,0 +1,58 @@
+# Kërkesat dhe përgjigjet HTTP (të maskuara)
+# Gjeneruar nga curl përmes Burp proxy 127.0.0.1:8081; tokenët dhe cookie-t janë zëvendësuar me <masked>.
+
+## T1 IDOR – Arta kërkon porosinë e Linds (para rregullimit: 200; pas: 404)
+GET /orders/5 HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+HTTP/1.1 404 Not Found
+Date: Sat, 19 Dec 2026 12:20:09 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+X-Frame-Options: DENY
+
+## T2 Veprim admin nga klienti – POST /admin/action
+POST /admin/action HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+Content-Type: application/x-www-form-urlencoded
+
+_csrf=<masked>&action=product_toggle&id=1
+
+--- Përgjigjja:
+HTTP/1.1 403 Forbidden
+Date: Sat, 19 Dec 2026 12:20:09 GMT
+Server: Apache/2.4.72 (Debian)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+
+## T3 Mass assignment – POST /api/profile
+POST /api/profile HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+Content-Type: application/json
+
+{"role":"admin"}
+
+--- Përgjigjja:
+HTTP/1.1 200 OK
+{"id":2,"full_name":"Lind Krasniqi","email":"lind.krasniqi@example.test","role":"customer","phone":null,"address":null}
+## T7 Çmimi i manipuluar – POST /checkout me price[3]=0.01 (porosia u krye vetëm në bazën lokale demo)
+POST /checkout HTTP/1.1
+Host: localhost:8080
+Cookie: TZSESSID=<masked>
+
+_csrf=<masked>&shipping_name=Test&shipping_address=Test&price[3]=0.01
+
+## T14 CORS – GET /api/profile me Origin të pabesuar
+GET /api/profile HTTP/1.1
+Host: localhost:8080
+Origin: https://attacker.example.test
+Cookie: TZSESSID=<masked>
+
+--- Përgjigjja (header-at CORS):
