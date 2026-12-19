@@ -74,6 +74,10 @@ R|T14 CORS (S-13)|AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N|Kërkon faqe të keqe dhe 
 H2|Rregullimet dhe retest
 P|Dobësitë u rregulluan në kod: kontrolli i pronarit të porosisë, roli i administratorit te admin_action, lista e lejuar e fushave të API-t, session_regenerate_id në login, heqja e cookie-t remember, çmimet nga databaza, validimi i sasisë, kuponi i njëtë vetëm një herë, escape-i i HTML, header-at e sigurisë, origin i lejuar dhe cookie-t me HttpOnly dhe SameSite. Retest-i në Burp (T1–T11, T13, T14) dhe testet automatike konfirmuan rregullimin. S-10 u adresua vetëm në konfigurim (APP_DEBUG=0 si parazgjedhje) dhe nuk u verifikua me Burp, sepse T12 nuk u krye.
 P|Testet automatike pas rregullimit: 10 nga 10 teste mbrojtëse kaluan (PASS), dhe të 12 testet e dobësive treguan NOT-REPRODUCED. S-10 nuk u testua automatikisht, sepse kërkon APP_DEBUG=1.
+H2|Përmirësimet vizuale të dyqanit
+P|Pas testimit, dyqani u përmirësua vizualisht. Çdo produkt tani ka foto të vërtetë në vend të figurës gjeneric. Fotot ruhen te public/assets/img/products/ dhe shërbehen nga e njëjta rrugë (/product-image/<slug>); nëse nuk ekziston foto për një produkt, shfaqet ilustrimi SVG i gjeneruar nga kodi. Dy skedarë u riemëruan që të përputhen me slug-et e produkteve në bazën e të dhënave (vertex-creator-pro-16 dhe vertex-ultrabook-14-air).
+P|Faqja kryesore ka tani galeri me tre produkte nga lista e produkteve të reja, dhe faqja e shportës shfaq miniaturë për çdo produkt. Këto ndryshime nuk prekin logjikën e sigurisë: testet automatike mbeten 10/10 PASS dhe 12/12 dobësitë mbeten të rregulluara.
+P|[Burimi dhe licenca e fotove duhet shënuar para dorëzimit: foto të krijuara me AI ose foto me licencë të qartë.]
 H2|Ndarja e punës në grup
 P|[Ndarja e punës për secilin student duhet plotësuar nga grupi para dorëzimit.]
 H1|Konkluzione (apo përfundim)

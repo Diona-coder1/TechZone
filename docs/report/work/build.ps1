@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿﻿$ErrorActionPreference = 'Stop'
 $work = Split-Path -Parent $MyInvocation.MyCommand.Path
 $tpl = Join-Path $work 'tpl'
 $utf8 = [Text.Encoding]::UTF8
