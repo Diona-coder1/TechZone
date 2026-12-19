@@ -2,13 +2,16 @@
 
 Projekti: **Detyra 2 – Web Application Security Testing with Burp Suite**
 Grupi:
-- Student 1: Diona Gerxhaliu – diona.gerxhaliu@student.uni-pr.edu
-- Student 2: Diart Selmani – diart.selmani@student.uni-pr.edu
-- Student 3: Diellor Sinani – diellor.sinani@student.uni-pr.edu
-- Student 4: Dielsa Maloku – dielsa.maloku@student.uni-pr.edu
+- Diart Selmani
+- Diellor Sinani
+- Dielsa Maloku
+- Diona Gërxhaliu
 
-(Numrat e telefonit nuk përfshihen në dokumentet e projektit.)
+(Adresat e emailit dhe numrat e telefonit nuk përfshihen në dokumentet e projektit.)
+
 Aplikacioni: **TechZone** – dyqan online elektronike, i ndërtuar me agjentë AI.
+
+Data e rishikimit: 2026-12-19. Statuset më poshtë janë përditësuar sipas dëshmive që ekzistojnë në repository (kodi, `docs/evidence/`, `docs/screenshots/`, `docs/burp-results.md`, rezultatet e testeve automatike).
 
 ## Burimet e analizuara
 
@@ -20,7 +23,15 @@ Aplikacioni: **TechZone** – dyqan online elektronike, i ndërtuar me agjentë 
 
 Legjenda e llojit: **[A]** = automatizuar (kryhet nga AI/kod në repository), **[M]** = manuale (kryhet nga studentët dhe duhet dëshmuar me screenshot/evidencë), **[A+M]** = pjesërisht automatizuar.
 
-Legjenda e statusit: **TODO** = e pa filluar, **PARTIAL** = pjesërisht, **DONE** = e plotësuar dhe e verifikuar, **PENDING-MANUAL** = pret veprimin e studentëve.
+Legjenda e statusit:
+- **DONE** = plotësuar dhe mbështetur nga dëshmi në repository.
+- **PARTIAL** = pjesërisht e plotësuar; shënimi tregon çfarë mungon.
+- **TODO** = nuk është plotësuar ende.
+- **PENDING-MANUAL** = pret veprimin e studentëve; nuk ka dëshmi.
+- **PENDING-VERIFIKIM** = kodi ekziston, por nuk është verifikuar në mënyrë të dokumentuar.
+- **NOTE** = rregull ose kufizim, jo kërkesë për t'u plotësuar.
+
+Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI (Claude), me lejen e instruktores (shih `docs/burp-results.md`). Kontributi manual i studentëve në Burp nuk është dokumentuar dhe statuset që varen prej tij mbeten PARTIAL ose PENDING-MANUAL.
 
 ---
 
@@ -29,77 +40,77 @@ Legjenda e statusit: **TODO** = e pa filluar, **PARTIAL** = pjesërisht, **DONE*
 | ID | Kërkesa | Lloji | Statusi | Shënim |
 |---|---|---|---|---|
 | R-01 | Zgjidhet Opsioni A – aplikacion i ndërtuar me agjentë AI | [M] | DONE | Zgjedhja e grupit sipas kërkesës së përdoruesit. |
-| R-02 | Aplikacioni ka login, dy role, databazë dhe një flluks biznesi | [A] | TODO | Flluksi kryesor: blerja (shporta → checkout → porosia). |
-| R-03 | Para testimit: listë me të paktën 10 cënueshmëri të lëna qëllimisht ose të dyshuara | [A] | TODO | Lista te `SECURITY.md`. Duhet të commit-ohet **para** fillimit të testimit Burp (dëshmi kohore në Git). |
-| R-04 | Kodi dhe prompt-et ruhen në repository | [A] | PARTIAL | Struktura u krijua; Git nuk është instaluar në makinë (shih §6). |
-| R-05 | Vendosja e scope-it në Burp (Target > Scope) dhe harta e aplikacionit në Site map | [M] | PENDING-MANUAL | Kërkon Burp Suite Community/Pro. |
-| R-06 | Zgjidhet një flluk biznesi dhe përshkruhet sjellja normale | [A+M] | TODO | Përshkrimi (A) te `TESTING.md`; verifikimi praktik (M). |
-| R-07 | Kapja e kërkesave në Proxy; shpjegimi i metodës, URL-së, headers, cookies/token-ave, parametrave | [M] | PENDING-MANUAL | Shpjegimi teorik është në `docs/` (A). |
-| R-08 | Ekzekutohen testet nga seksioni "Specific requirements", secila me hipotezë të shkruar **paraprakisht** | [A+M] | TODO | Hipotezat (A) te `TESTING.md`; ekzekutimi (M). |
-| R-09 | Integrohen të paktën 3–4 module Burp në zinxhirë (dalja e njërit = hyrja e tjetrit) | [M] | PENDING-MANUAL | Zinxhirët e sugjeruar te `docs/burp-modules.md` (A). |
-| R-10 | Tabela e moduleve me kolonat: Module, Purpose, Input from, Output to | [A] | TODO | Do të vendoset në raport dhe në `docs/burp-modules.md`. |
-| R-11 | Klasifikimi sipas OWASP Top 10 dhe severity-ja (CVSS, ose low/medium/high me arsyetim) | [A+M] | TODO | Template te `docs/finding-template.md`. |
-| R-12 | Propozim rregullimi; për Opsionin A: implementim dhe kërkesa e njëjtë në Repeater para/pas | [A+M] | TODO | Implementimi (A); screenshot para/pas (M). |
-| R-13 | Testi i autorizimit me dy llogari me role të ndryshme | [M] | PENDING-MANUAL | Llogaritë demo janë të përgatitura (A). |
-| R-14 | Për A: të simulohen ≥10 cënueshmëri nga ≥3 kategori; çdo një e demonstrueshme në Burp dhe me rresht në tabelë | [A+M] | TODO | Kodi + dokumentimi (A); demonstrimi në Burp (M). |
-| R-15 | Çdo test negativ shpjegohet me një fjali (cili mekanizëm e ndaloi) | [A+M] | TODO | Fusha në tabelën e testeve. |
-| R-16 | Gjetja kryesore: vektori i plotë CVSS (v3.1 ose v4.0), jo vetëm pikët; skenar sulmi me 2 fjali | [M] | PENDING-MANUAL | Template gati. |
-| R-17 | Screenshot për çdo test (moduli, kërkesa dhe përgjigja, parametri i theksuar) | [M] | PENDING-MANUAL | Vendet: `docs/screenshots/`. |
-| R-18 | Raw HTTP i kërkesave/përgjigjeve në shtojcë, me token-et dhe të dhënat personale të maskuara | [A+M] | PENDING-MANUAL | Format i përgatitur te `docs/evidence/`. |
-| R-19 | Krahasimi i përgjigjeve të dy llogarive në Comparer | [M] | PENDING-MANUAL | |
-| R-20 | Ruajtja e dëshmive të historisë HTTP me datë dhe orë (Proxy > HTTP history > Save items) | [M] | PENDING-MANUAL | Dëshmi se u qëndrua brenda rregullave. |
-| R-21 | Raporti teknik në strukturën: përmbledhje, hapa me screenshot, rrezik, rekomandim, retest, kufizime, burime | [A+M] | TODO | Shih kërkesat e shabllonit (§4). |
-| R-22 | Referencat sipas IEEE, nga burime të verifikueshme (PortSwigger, OWASP, FIRST) | [A+M] | TODO | Vetëm burime të verifikuara; jo të shpikura. |
+| R-02 | Aplikacioni ka login, dy role, databazë dhe një flluks biznesi | [A] | DONE | Login, role `customer`/`admin`, MariaDB dhe flluksi i blerjes (shporta → checkout → porosia). Testohen me `tests/security_tests.php` dhe me T7–T9. |
+| R-03 | Para testimit: listë me të paktën 10 cënueshmëri të lëna qëllimisht ose të dyshuara | [A] | PARTIAL | Lista te `SECURITY.md` u commit-ua për herë të parë në `adfbf1e`, para commit-it të rregullimit `56b5ce6`. Git nuk provon vetëm rendin e testimit: dëshmitë "para" u commit-uan më vonë me mesazhin "pre-fix". |
+| R-04 | Kodi dhe prompt-et ruhen në repository | [A] | DONE | Git është i instaluar; kodi, dokumentet dhe `docs/prompts/` janë në repository. |
+| R-05 | Vendosja e scope-it në Burp (Target > Scope) dhe harta e aplikacionit në Site map | [M] | PARTIAL | Screenshot-et `docs/screenshots/burp/B01-target-scope.jpg` dhe `B02-target-sitemap.jpg` ekzistojnë (demonstrim i AI). Konfigurimi nga studentët nuk është dokumentuar. |
+| R-06 | Zgjidhet një flluk biznesi dhe përshkruhet sjellja normale | [A+M] | PARTIAL | Flluksi i blerjes përshkruhet te `TESTING.md` (T7–T9) dhe `docs/burp-modules.md` (zinxhiri C). Verifikimi praktik nga studentët mungon. |
+| R-07 | Kapja e kërkesave në Proxy; shpjegimi i metodës, URL-së, headers, cookies/token-ave, parametrave | [M] | PARTIAL | Shpjegimi i strukturës së HTTP është te `docs/burp-modules.md` §2. Kërkesat u kapën me `curl` përmes proxy-t (`docs/evidence/`), jo me shfletues. |
+| R-08 | Ekzekutohen testet nga seksioni "Specific requirements", secila me hipotezë të shkruar **paraprakisht** | [A+M] | PARTIAL | Hipotezat H-01…H-14 janë te `SECURITY.md` §3 dhe `TESTING.md`. Ekzekutimi u krye nga AI (T1–T14, `docs/burp-results.md`). Hipoteza e shkruar para ekzekutimit nuk verifikohet nga git. |
+| R-09 | Integrohen të paktën 3–4 module Burp në zinxhirë (dalja e njërit = hyrja e tjetrit) | [M] | PENDING-MANUAL | Zinxhirët e sugjeruar janë te `docs/burp-modules.md` §3. Nuk ka dëshmi që një zinxhir i tillë u ekzekutua. |
+| R-10 | Tabela e moduleve me kolonat: Module, Purpose, Input from, Output to | [A] | DONE | Tabela është te `docs/burp-modules.md` §1. |
+| R-11 | Klasifikimi sipas OWASP Top 10 dhe severity-ja (CVSS, ose low/medium/high me arsyetim) | [A+M] | PARTIAL | Klasifikimi OWASP dhe niveli i rrezikut (i lartë/i mesëm) janë te `TESTING.md`. Pikët dhe vektorët CVSS nuk janë llogaritur. |
+| R-12 | Propozim rregullimi; për Opsionin A: implementim dhe kërkesa e njëjtë në Repeater para/pas | [A+M] | PARTIAL | Rregullimet janë bërë (`56b5ce6`) dhe retest-i është regjistruar në `docs/burp-results.md`. Screenshot-et "para/pas" ekzistojnë për disa teste, jo për të gjitha. |
+| R-13 | Testi i autorizimit me dy llogari me role të ndryshme | [M] | PARTIAL | T1 u krye me dy llogari customer (`lind`, `arta`) me `curl` dhe Repeater (AI). Testi manual nga studentët nuk është kryer. |
+| R-14 | Për A: të simulohen ≥10 cënueshmëri nga ≥3 kategori; çdo një e demonstrueshme në Burp dhe me rresht në tabelë | [A+M] | PARTIAL | Kodi dhe dokumentimi: 13 mangësi (S-01…S-13) nga 6 kategori. Demonstrimi në Burp: T1–T14 nga AI. Testet manuale nga studentët mungojnë. |
+| R-15 | Çdo test negativ shpjegohet me një fjali (cili mekanizëm e ndaloi) | [A+M] | PARTIAL | Testi negativ T11 shpjegohet (prepared statements). Për testet e tjera negative shpjegimi nuk është shkruar gjithmonë. |
+| R-16 | Gjetja kryesore: vektori i plotë CVSS (v3.1 ose v4.0), jo vetëm pikët; skenar sulmi me 2 fjali | [M] | PENDING-MANUAL | Template ekziston te `docs/finding-template.md`, por nuk ka vektor CVSS të plotësuar. |
+| R-17 | Screenshot për çdo test (moduli, kërkesa dhe përgjigja, parametri i theksuar) | [M] | PARTIAL | Ka screenshot për 13 nga 14 testet (`docs/screenshots/burp/`). Mungon T12. |
+| R-18 | Raw HTTP i kërkesave/përgjigjeve në shtojcë, me token-et dhe të dhënat personale të maskuara | [A+M] | PARTIAL | Dëshmitë e maskuara janë te `docs/evidence/` (T4–T14, T7, T12). Sesionet e plota në T12 u maskuan në rishikimin e 2026-12-19. |
+| R-19 | Krahasimi i përgjigjeve të dy llogarive në Comparer | [M] | PARTIAL | Ekziston screenshot `T1-comparer-200-vs-404.jpg` (demonstrim i AI). Krahasimi për testet e tjera nuk është kryer. |
+| R-20 | Ruajtja e dëshmive të historisë HTTP me datë dhe orë (Proxy > HTTP history > Save items) | [M] | PENDING-MANUAL | Eksporti i plotë i historisë së Burp nuk është kryer (shih `docs/burp-results.md`). |
+| R-21 | Raporti teknik në strukturën: përmbledhje, hapa me screenshot, rrezik, rekomandim, retest, kufizime, burime | [A+M] | PARTIAL | Raporti final (`.docx` dhe `.pdf`) u krijua mbi shabllonin. Numërimi i faqeve dhe pamja përfundimtare nuk janë verifikuar të plota në Word. |
+| R-22 | Referencat sipas IEEE, nga burime të verifikueshme (PortSwigger, OWASP, FIRST) | [A+M] | PARTIAL | Referencat janë listuar. Leximi dhe verifikimi manual i burimeve nuk është dokumentuar. |
 | R-23 | Testet e Burp Scanner/Intruder/Sequencer: për objektin A lejohen; për C/D ndalohen | [M] | NOTE | Rregulli i kufizimit vlen vetëm për C/D. |
 
 ---
 
 ## 2. Kërkesat e aplikacionit TechZone (nga prompt-i i grupit)
 
-| ID | Kërkesa | Lloji | Statusi |
-|---|---|---|---|
-| A-01 | PHP 8+, MySQL/MariaDB, HTML5, CSS3, JavaScript, Docker Compose | [A] | TODO |
-| A-02 | Instalim i thjeshtë me Docker Compose; kompatibël me macOS Apple Silicon (imazhe multi-arch), i lehtë për Windows/Linux | [A] | TODO (verifikim M) |
-| A-03 | Dizajn: paletë dark navy / white / electric blue, tipografi moderne, navbar i pastër, product cards, hover efekte, responsive | [A] | TODO |
-| A-04 | Hero section në faqen kryesore | [A] | TODO |
-| A-05 | Të paktën 20 produkte realiste, fiktive, me imazhe dhe çmime në euro | [A] | TODO |
-| A-06 | Role CUSTOMER: regjistrim, login/logout, shfletim, kërkim dhe filtrim, detaje produkti, shportë, ndryshim i sasisë, kupona, checkout i simuluar, historia e porosive, detajet e porosisë, profili dhe redaktimi i profilit | [A] | TODO |
-| A-07 | Role ADMIN: login i sigurt, dashboard me statistika, menaxhim produktesh, kategorish, porosish, përdoruesish dhe kuponësh | [A] | TODO |
-| A-08 | Databazë relacionale me lidhje, constraint-e dhe të dhëna shembull | [A] | TODO |
-| A-09 | Të paktën 2 llogari customer dhe 1 admin fiktive për demonstrim | [A] | TODO |
-| A-10 | Pa pagesa reale, pa të dhëna reale të klientëve, pa shërbime prodhimi të jashtme | [A] | TODO |
-| A-11 | Gjithçka vetëm në mjedis lokal | [A] | TODO |
-| A-12 | Të gjitha butonat, formularët dhe lidhjet e navigimit funksionojnë | [A+M] | TODO (verifikim me test/browser) |
+| ID | Kërkesa | Lloji | Statusi | Shënim |
+|---|---|---|---|---|
+| A-01 | PHP 8+, MySQL/MariaDB, HTML5, CSS3, JavaScript, Docker Compose | [A] | DONE | PHP 8.3, MariaDB 11, Docker Compose (`docker-compose.yml`). Ekzekutuar në Docker Desktop 4.103.0. |
+| A-02 | Instalim i thjeshtë me Docker Compose; kompatibël me macOS Apple Silicon (imazhe multi-arch), i lehtë për Windows/Linux | [A] | PARTIAL | Ekzekutuar në Windows me Docker Desktop. Mbështetja për macOS Apple Silicon nuk është verifikuar. |
+| A-03 | Dizajn: paletë dark navy / white / electric blue, tipografi moderne, navbar i pastër, product cards, hover efekte, responsive | [A] | PENDING-VERIFIKIM | CSS ekziston; nuk ka verifikim vizual të dokumentuar. |
+| A-04 | Hero section në faqen kryesore | [A] | PENDING-VERIFIKIM | Kodi ekziston sipas `PROGRESS.md`; nuk ka verifikim vizual të dokumentuar. |
+| A-05 | Të paktën 20 produkte realiste, fiktive, me imazhe dhe çmime në euro | [A] | DONE | 26 produkte në `database/seed.sql`, në 7 kategori, me çmime në euro. Imazhet janë SVG të gjeneruara. |
+| A-06 | Role CUSTOMER: regjistrim, login/logout, shfletim, kërkim dhe filtrim, detaje produkti, shportë, ndryshim i sasisë, kupona, checkout i simuluar, historia e porosive, detajet e porosisë, profili dhe redaktimi i profilit | [A] | PARTIAL | Funksionet ekzistojnë. Login, shporta, kuponi, checkout dhe porosia u testuan me Burp. Testi i plotë i të gjitha funksioneve nuk është kryer. |
+| A-07 | Role ADMIN: login i sigurt, dashboard me statistika, menaxhim produktesh, kategorish, porosish, përdoruesish dhe kuponësh | [A] | PARTIAL | Funksionet ekzistojnë; u testua vetëm `POST /admin/action` (T2). |
+| A-08 | Databazë relacionale me lidhje, constraint-e dhe të dhëna shembull | [A] | DONE | `database/schema.sql` (FK, UNIQUE, CHECK); `database/seed.sql` me të dhëna shembull. |
+| A-09 | Të paktën 2 llogari customer dhe 1 admin fiktive për demonstrim | [A] | DONE | `bin/seed-users.php`; `lind.krasniqi@example.test`, `arta.hoxha@example.test`, `admin@techzone.test`. |
+| A-10 | Pa pagesa reale, pa të dhëna reale të klientëve, pa shërbime prodhimi të jashtme | [A] | DONE | Verifikuar me leximin e kodit dhe `.env.example`. |
+| A-11 | Gjithçka vetëm në mjedis lokal | [A] | DONE | Aplikacioni lidhet me `127.0.0.1:8080`; Burp përdor `127.0.0.1:8081`. |
+| A-12 | Të gjitha butonat, formularët dhe lidhjet e navigimit funksionojnë | [A+M] | PENDING-VERIFIKIM | Nuk ka test të plotë të ndërfaqes në shfletues. |
 
 ## 3. Kërkesat e sigurisë (nga prompt-i dhe detyra)
 
-| ID | Kërkesa | Lloji | Statusi |
-|---|---|---|---|
-| S-01 | ≥10 cënueshmëri/mangësi zhvillimi të simuluara, nga ≥3 kategori (Authorization, Session, Business logic, Input validation, Configuration, API) | [A] | TODO |
-| S-02 | Checklist defensiv me ≥10 hipoteza sigurie, të mbuluara në 6 kategori | [A] | TODO |
-| S-03 | Praktika të sigurta kodimi dhe teste automatike defensive (regression) | [A] | TODO |
-| S-04 | Dokumentimi i sjelljes së pritur të sigurt për çdo kontroll dhe qëllimi i tij | [A] | TODO |
-| S-05 | Ndarje e qartë midis kontrolleve defensive dhe demonstrimeve të cënueshmërive të kërkuara nga instruktori | [A] | TODO |
-| S-06 | Asnjë kredencial, token sesion ose të dhënë personale reale në dëshmitë e commit-uara | [A+M] | TODO |
+| ID | Kërkesa | Lloji | Statusi | Shënim |
+|---|---|---|---|---|
+| S-01 | ≥10 cënueshmëri/mangësi zhvillimi të simuluara, nga ≥3 kategori (Authorization, Session, Business logic, Input validation, Configuration, API) | [A] | DONE | 13 mangësi (S-01…S-13), të dokumentuara te `SECURITY.md`. Të gjitha u rregulluan pas testimit (shih `docs/burp-results.md`). |
+| S-02 | Checklist defensiv me ≥10 hipoteza sigurie, të mbuluara në 6 kategori | [A] | DONE | H-01…H-14 te `SECURITY.md` §3, të mbuluara në 6 kategori. |
+| S-03 | Praktika të sigurta kodimi dhe teste automatike defensive (regression) | [A] | DONE | `tests/security_tests.php`: 10/10 teste defensive PASS (shih `TESTING.md` §3). |
+| S-04 | Dokumentimi i sjelljes së pritur të sigurt për çdo kontroll dhe qëllimi i tij | [A] | DONE | Kolona "Sjellja e sigurt e pritur" te `SECURITY.md` §1 dhe §2. |
+| S-05 | Ndarje e qartë midis kontrolleve defensive dhe demonstrimeve të cënueshmërive të kërkuara nga instruktori | [A] | DONE | `SECURITY.md` §4. |
+| S-06 | Asnjë kredencial, token sesion ose të dhënë personale reale në dëshmitë e commit-uara | [A+M] | PARTIAL | Skanimi i dokumenteve Markdown dhe i dëshmive nuk gjeti kredenciale reale. Dy vlera sesioni në dëshmitë T12 u maskuan. Emailet e studentëve ende gjenden në skriptet e raportit; shih O-08. |
 
 ## 4. Dokumentet dhe artefaktet e nevojshme
 
-| ID | Artefakti | Lloji | Statusi |
-|---|---|---|---|
-| D-01 | `README.md` (shqip) – instalimi, nisja, URL, llogaritë demo | [A] | TODO |
-| D-02 | `REQUIREMENTS.md` (ky dokument) | [A] | DONE (draft) |
-| D-03 | `TESTING.md` – tabela e testeve (me statusin "pending") | [A] | TODO |
-| D-04 | `SECURITY.md` – lista e cënueshmërive/mangësive + sjellja e sigurt e pritur | [A] | TODO |
-| D-05 | `PROGRESS.md` – detyrat e kryera, të hapura dhe kërkesat manuale | [A] | PARTIAL |
-| D-06 | `.env.example`, `.gitignore`, `docker-compose.yml` | [A] | TODO |
-| D-07 | `docs/prompts/` – `01-initial-prompt.md` (DONE), README i prompt-eve, prompt-e të mëvonshme të numëruara | [A] | PARTIAL |
-| D-08 | `docs/burp-modules.md` – Target/Site map, Proxy, Repeater, Comparer; tabela e moduleve; strukturë e HTTP; checklist screenshot-esh | [A] | TODO |
-| D-09 | `docs/finding-template.md` – CVSS, vektori i plotë, ndikimi, rregullimi, verifikimi | [A] | TODO |
-| D-10 | Dosjet `docs/screenshots/`, `docs/evidence/`, `docs/retesting/`, `docs/diagrams/`, `docs/report/` | [A] | PARTIAL |
-| D-11 | Raporti teknik `.docx` i bazuar në shabllonin zyrtar, në shqip, me logon dhe strukturën e ruajtur | [A+M] | TODO |
-| D-12 | Abstrakti 200–250 fjalë | [A+M] | TODO |
-| D-13 | Git: repository lokal, commit-e të kuptueshme | [A] | TODO (Git nuk është i instaluar) |
-| D-14 | Asgjë nuk publikohet në GitHub pa miratim | [M] | NOTE |
+| ID | Artefakti | Lloji | Statusi | Shënim |
+|---|---|---|---|---|
+| D-01 | `README.md` (shqip) – instalimi, nisja, URL, llogaritë demo | [A] | DONE | Rishikuar në 2026-12-19. |
+| D-02 | `REQUIREMENTS.md` (ky dokument) | [A] | DONE | Përditësuar në 2026-12-19. |
+| D-03 | `TESTING.md` – tabela e testeve (plani dhe rezultatet) | [A] | DONE | Plani i testimit dallohet nga rezultatet, që janë te `docs/burp-results.md`. |
+| D-04 | `SECURITY.md` – lista e cënueshmërive/mangësive + sjellja e sigurt e pritur | [A] | DONE | Statuset janë përditësuar. |
+| D-05 | `PROGRESS.md` – detyrat e kryera, të hapura dhe kërkesat manuale | [A] | DONE | Përditësuar në 2026-12-19. |
+| D-06 | `.env.example`, `.gitignore`, `docker-compose.yml` | [A] | DONE | Ekzistojnë; `.env`, `docs/evidence/raw/` dhe `docs/screenshots/raw/` janë të përjashtuara. |
+| D-07 | `docs/prompts/` – `01-initial-prompt.md` (origjinal), README i prompt-eve, prompt-e të tjera | [A] | PARTIAL | Origjinali dhe prompt-i i rishikimit (`02-…`) janë ruajtur. Kërkesat e tjera gjatë punës nuk janë ruajtur fjalë për fjalë. |
+| D-08 | `docs/burp-modules.md` – Target/Site map, Proxy, Repeater, Comparer; tabela e moduleve; strukturë e HTTP; checklist screenshot-esh | [A] | DONE | Checklist-i përditësohet sipas screenshot-eve ekzistuese. |
+| D-09 | `docs/finding-template.md` – CVSS, vektori i plotë, ndikimi, rregullimi, verifikimi | [A] | DONE | Template ekziston; vlerat e gjetjeve nuk janë plotësuar. |
+| D-10 | Dosjet `docs/screenshots/`, `docs/evidence/`, `docs/retesting/`, `docs/diagrams/`, `docs/report/` | [A] | PARTIAL | `docs/retesting/` dhe `docs/diagrams/` janë bosh dhe nuk gjurmohen nga Git. Retest-i është te `docs/burp-results.md`. |
+| D-11 | Raporti teknik `.docx` i bazuar në shabllonin zyrtar, në shqip, me logon dhe strukturën e ruajtur | [A+M] | PARTIAL | Raporti final u krijua mbi shabllonin. Logoja dhe formatimi nuk janë verifikuar vizualisht në dokument. Versioni final nuk është në repository. |
+| D-12 | Abstrakti 200–250 fjalë | [A+M] | TODO | Abstrakti i `docs/report/work/content3.txt` ka rreth 169 fjalë. Duhet të zgjerohet në 200–250. |
+| D-13 | Git: repository lokal, commit-e të kuptueshme | [A] | DONE | Git është i instaluar; commit-et janë të kuptueshme dhe repository është sinkronizuar me GitHub. |
+| D-14 | Asgjë nuk publikohet në GitHub pa miratim | [M] | NOTE | Publikimi bëhet vetëm me miratim të qartë të përdoruesit. |
 
 ---
 
@@ -109,32 +120,34 @@ Legjenda e statusit: **TODO** = e pa filluar, **PARTIAL** = pjesërisht, **DONE*
 - Aplikacioni PHP, skemat SQL, seed-et e produkteve dhe llogaritë demo.
 - Docker Compose dhe skedarët e konfigurimit.
 - Dizajni, faqet, admin dashboard-i.
-- Kontrollet defensive dhe testet automatike (PHPUnit ose skript PHP).
+- Kontrollet defensive dhe testet automatike (skript PHP).
 - Dokumentet Markdown (README, SECURITY, TESTING, burp-modules, finding-template).
-- Draftet e raportit në `.docx` (me placeholder-a).
+- Demonstrimet në Burp Suite për T1–T14, me lejen e instruktores (shih `docs/burp-results.md`).
+- Draftet e raportit në `.docx` dhe rregullimet e tij.
 
 **Manuale (studentët duhet të kryejnë dhe dëshmojnë):**
-- Instalimi i Burp Suite dhe konfigurimi i proxy-t të shfletuesit.
-- Ekzekutimi i çdo testi në Burp, me hipotezën e shkruar **para** testimit.
+- Instalimi i Burp Suite dhe konfigurimi i proxy-t të shfletuesit nga studentët.
+- Ekzekutimi i testeve në Burp nga studentët, me hipotezën e shkruar **para** testimit.
 - Kapja e screenshot-eve dhe ruajtja e historisë HTTP me datë/orë.
 - Krahasimi i dy llogarive në Comparer.
-- Plotësimi i rezultateve aktuale (Actual result, Conclusion, CVSS, Retest).
-- Plotësimi i emrave të studentëve 2–4, logove dhe kontrolli i template-it.
+- Plotësimi i rezultateve (CVSS, konkluzionet, retest) nga studentët.
 - Verifikimi i referencave (lexim i vërtetë i burimeve).
 
 ## 6. Kërkesat e mbetura dhe të hapura
 
 | Nr. | Çështja | Ndikimi | Veprim i propozuar |
 |---|---|---|---|
-| O-01 | Në këtë kompjuter nuk gjenden **Docker, PHP, MySQL/MariaDB, Git, Composer dhe Java** | Aplikacioni nuk mund të ndërtohet/testohet me Docker këtu; nuk mund të bëhet commit Git | Instalim i Docker Desktop + Git; verifikim me `docker compose up` dhe `phpunit` në makinën e studentëve |
-| O-02 | Burp Suite nuk është i instaluar/testuar | Të gjitha testet Burp janë PENDING | Studentët kryejnë testet manuale sipas `docs/burp-modules.md` |
-| O-03 | ~~Emrat e studentëve 2–4 mungojnë~~ | ~~Placeholder në raport dhe README~~ | U plotësuan nga grupi (shih krye të dokumentit). |
-| O-04 | Logoja dhe struktura e shabllonit duhet të ruhen | Ndryshimi i shabllonit prish formatimin | Raporti krijohet duke e kopjuar shabllonin dhe duke zëvendësuar vetëm tekstin |
-| O-05 | Referencat IEEE duhet verifikuar | Rrezik i referencave të gabuara | Vetëm burime nga PortSwigger, OWASP, FIRST, dhe të verifikuara manualisht |
-| O-06 | Afati dhe forma e dorëzimit | Nuk dihet | Të konfirmohet me instruktoren |
+| O-01 | Docker, Git dhe PHP nuk ishin të disponueshme në fillim. | Aplikacioni nuk mund të testohej në atë kohë. | **Zgjidhur pjesërisht:** Docker Desktop 4.103.0 dhe Git janë në përdorim; testet automatike u ekzekutuan në Docker. Verifikimi në macOS nuk është bërë. |
+| O-02 | Testimi manual në Burp nga studentët | Testet në Burp janë kryer nga AI; kontributi manual i studentëve nuk është dokumentuar. | Studentët kryejnë testet manuale sipas `docs/burp-modules.md`. |
+| O-03 | Emrat e studentëve 2–4 | — | **Zgjidhur:** emrat janë plotësuar. |
+| O-04 | Logoja dhe struktura e shabllonit duhet të ruhen | Ndryshimi i shabllonit prish formatimin | Raporti krijohet duke e kopjuar shabllonin dhe duke zëvendësuar vetëm tekstin. Verifikimi vizual është i hapur. |
+| O-05 | Referencat IEEE duhet verifikuar | Rrezik i referencave të gabuara | Vetëm burime nga PortSwigger, OWASP, FIRST, dhe të verifikuara manualisht. |
+| O-06 | Afati dhe forma e dorëzimit | Nuk dihet | Të konfirmohet me instruktoren Arbena Musa. |
+| O-07 | Abstrakti i raportit ka rreth 169 fjalë (kërkohen 200–250). | Mospërputhje me shabllonin | Zgjerimi në `docs/report/work/content3.txt` dhe rindërtimi i raportit, me miratim. |
+| O-08 | Emrat dhe emailet e studentëve në skriptet e raportit (`docs/report/work/build*.ps1`). | Informacion personal në repository publik | Vendimi për zëvendësimin ose heqjen nga skriptet është në pritje të miratimit të grupit. |
 
 ## 7. Vendimet e marra për konfliktet në kërkesa
 
-1. **Mangësi të qëllimshme kundrejt "secure coding".** Prompt-i kërkon si secure coding, ashtu edhe 10 cënueshmëri të qëllimshme. Vendimi: aplikacioni ndërtohet me praktika të sigurta si bazë, por përmban 10+ mangësi të qëllimshme të **dokumentuara** në `SECURITY.md` (me ID-të S-…). Testet defensive shprehin sjelljen e sigurt të pritur. Pas testimit në Burp, mangësitë rregullohen dhe testet rikthehen (retest), gjë që përputhet me kërkesën "fix and retest".
-2. **Lista para testimit.** Lista e mangësive commit-ohet në Git para se studentët të fillojnë testimin Burp, që të dëshmohet se nuk është shkruar pas rezultateve.
+1. **Mangësi të qëllimshme kundrejt "secure coding".** Prompt-i kërkon si secure coding, ashtu edhe 10 cënueshmëri të qëllimshme. Vendimi: aplikacioni ndërtohet me praktika të sigurta si bazë, por përmban 13 mangësi të qëllimshme të **dokumentuara** në `SECURITY.md`. Pas testimit në Burp, mangësitë u rregulluan dhe testet u rikthyen (retest).
+2. **Lista para testimit.** Lista e mangësive u commit-ua (`adfbf1e`) para commit-it të rregullimit (`56b5ce6`). Git vetëm e provon këtë rend; nuk provon vetë që çdo test u krye pas listës.
 3. **Skedari "PDF".** Kërkesa thotë `Project_Requirements.pdf`; skedari i dhënë është `.docx`. Përdoret ai.

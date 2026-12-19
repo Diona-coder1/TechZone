@@ -1,7 +1,7 @@
-﻿HTTP/1.1 500 Internal Server Error
+HTTP/1.1 500 Internal Server Error
 Date: Sat, 19 Dec 2026 13:03:42 GMT
 Server: Apache/2.4.72 (Debian)
-Set-Cookie: TZSESSID=65dbdcc2474ffc4f5ee9a1e89a579cf2; path=/; HttpOnly; SameSite=Lax
+Set-Cookie: TZSESSID=<masked>; path=/; HttpOnly; SameSite=Lax
 Expires: Thu, 19 Nov 1981 08:52:00 GMT
 Cache-Control: no-store, no-cache, must-revalidate
 Pragma: no-cache

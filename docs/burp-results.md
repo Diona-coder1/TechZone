@@ -4,7 +4,7 @@
 
 **Mjedisi:** Burp Suite Community v2026.3.3 (Temporary Project), listener `127.0.0.1:8081`, aplikacioni `http://localhost:8080` (Docker), llogaritë demo: `lind.krasniqi@example.test`, `arta.hoxha@example.test`, `admin@techzone.test`.
 
-**Versioni i testuar:** para rregullimit (commit `436f7e1`) dhe pas rregullimit (commit i ri, pas `9fb5a6a`).
+**Versioni i testuar:** para dhe pas rregullimit. Rregullimi u commit-ua te `56b5ce6`; dëshmitë e Burp për T1 janë te `9fb5a6a`. Historia e plotë e commit-eve është në `git log`.
 
 | ID | Testi | Para rregullimit (rezultati i vërejtur) | Statusi | Pas rregullimit (retest) | Statusi |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@
 | T7 | Çmimi i manipuluar në checkout (`price[3]=0.01`) | Porosia shfaq `0,01 €` | **Vulnerable** | Porosia shfaq çmimin real (949,00 €), `0,01 €` nuk shfaqet | **Rregulluar** |
 | T8 | Sasi negative në shportë (`-2`) | Vlera `-2` u ruajt, nëntotali `-1.099,00 €` | **Vulnerable** | `-2` refuzohet, sasia mbetet pozitive | **Rregulluar** |
 | T9 | Kuponi `WELCOME10` i aplikuar dy herë | U aplikua 2 herë (zbritje 60%) | **Vulnerable** | U aplikua 1 herë (zbritje 10%) | **Rregulluar** |
-| T10 | Reflected XSS: `q=<b>test123</b>` në `/shop` | Shfaqet e papërpunuar: `<b>test123</b>` | **Vulnerable** | Shfaqet e koduar, nuk ka HTML aktiv | **Rregulluar** |
+| T10 | Reflektim HTML: `q=<b>test123</b>` në `/shop` (XSS i mundshëm; ekzekutimi i JavaScript-it nuk u verifikua) | Shfaqet e papërpunuar: `<b>test123</b>` | **Vulnerable** (HTML i reflektuar) | Shfaqet e koduar, nuk ka HTML aktiv | **Rregulluar** |
 | T11 | SQL injection: `q=' OR '1'='1` | `200`, pa gabim SQL, por kërkesa është me parametra (prepared statements) | **Nuk u konfirmua** (mbrojtur) | `200`, e njëjta sjellje | Mbrojtur (pa ndryshim) |
 | T12 | Gabimet me detaje (`APP_DEBUG=1`), kërkesa `GET /shop` me bazën e të dhënave të ndalur | Gjurmë e plotë e PDOException-it (`500`) | **Vulnerable** | Mesazh i përgjithshëm, pa gjurmë (`500`) | **Rregulluar** |
 | T13 | Header-at e sigurisë (CSP, X-Frame-Options, nosniff) | Asnjë header | **Vulnerable** | 3 header-at janë prezentë | **Rregulluar** |
@@ -26,10 +26,10 @@
 ## Shënime të rëndësishme
 
 - **T4:** retest-i në Burp u bë me kërkesën e dytë me CSRF të pavlefshëm, prandaj nuk ishte test i plotë. Rezultati i plotë (login i vlefshëm, ID-ja e sesionit krahasohet) është në testin automatik `G-S04`, i cili kaloi si **NOT-REPRODUCED**.
-- **T10 dhe T11:** kërkesat u dërguan me `curl` dhe jo me shfletues; XSS nuk u testua në shfletues të vërtetë.
+- **T10 dhe T11:** kërkesat u dërguan me `curl` dhe jo me shfletues; XSS nuk u testua në shfletues të vërtetë. Për T10 rezultati i vërejtur është HTML i reflektuar; ekzekutimi i JavaScript-it nuk u verifikua, prandaj klasifikohet si XSS i mundshëm.
 - **T12 (S-10):** u krye. `/orders/abc` nuk prodhon gabim (rruga kërkon numër dhe kthen 404), prandaj gabimi u shkaktua duke ndaluar kontejnerin e `db` përkohësisht. Me `APP_DEBUG=1` u shfaq gjurma e plotë; me `APP_DEBUG=0` mesazhi u kthye i përgjithshëm. Dëshmitë: `docs/evidence/T12-raw-http-debug-trace.txt` dhe `T12-after-raw-http-generic-error.txt`. Screenshot-i i Burp për T12 nuk u kap.
 - **Llogaritë demo:** T3 ndryshoi rolin e `lind` në `admin` dhe u rikthye në `customer` me SQL. Llogaritë `tz-mass-*` u krijuan nga testet automatike dhe kanë `role=customer`.
-- **Dëshmitë:** screenshot-i i vetëm i T1 është te `docs/screenshots/raw/` (i gitignoruar, sepse përmban sesionin). Trafiku i plotë i Burp nuk është eksportuar.
+- **Dëshmitë:** screenshot-et e Burp për T1–T11 dhe T13–T14 janë te `docs/screenshots/burp/` (T12 nuk ka screenshot). Dëshmitë e papërpunuara te `docs/screenshots/raw/` janë të gitignoruara. Trafiku i plotë i Burp nuk është eksportuar.
 
 ## Testet automatike (pas rregullimit)
 

@@ -1,6 +1,6 @@
 # Modulet e Burp Suite – udhëzues për testimin e TechZone
 
-Ky dokument përshkruan katër modulet e kërkuara nga detyra (Target / Site map, Proxy, Repeater, Comparer), marrëdhënien mes tyre dhe zinxhirët e testimit për TechZone. Të gjitha hapat e testimit kryhen manualisht nga studentët. Asnjë rezultat nuk shkruhet këtu paraprakisht.
+Ky dokument përshkruan katër modulet e kërkuara nga detyra (Target / Site map, Proxy, Repeater, Comparer), marrëdhënien mes tyre dhe zinxhirët e testimit për TechZone. Hapat e testimit u kryen nga asistenti AI (Claude), me lejen e instruktores; shih `docs/burp-results.md`. Hapat manualë të studentëve nuk janë regjistruar ende. Rezultatet nuk shkruhen këtu.
 
 ## 1. Tabela e moduleve
 
@@ -77,16 +77,16 @@ Për çdo test (T1–T14) ruani screenshot-et sipas emrit `T<nr>-<modul>-<hap>.p
 
 | Nr. | Screenshot | Çfarë duhet të duket | Statusi |
 |---|---|---|---|
-| S1 | Target > Scope | Scope-i `localhost:8080` i aktivizuar | ☐ |
-| S2 | Target > Site map | Harta me `/orders`, `/cart`, `/checkout`, `/api/profile` | ☐ |
-| S3 | Proxy > Intercept | Kërkesa e kapur e `GET /orders/{id}` | ☐ |
-| S4 | Proxy > HTTP history | Lista me kohë (Time) e kërkesave të ruajtura | ☐ |
-| S5 | Decoder | Dekodimi i cookie-t `tz_remember` | ☐ |
-| S6 | Repeater (para) | Kërkesa dhe përgjigja origjinale, parametri i theksuar | ☐ |
-| S7 | Repeater (pas) | Kërkesa e modifikuar dhe përgjigja, parametri i theksuar | ☐ |
-| S8 | Comparer | Krahasimi i dy përgjigjeve (llogaria A dhe B) | ☐ |
-| S9 | Përgjigjia e shfletuesit | Pamja e faqes së prekur (p.sh. porosia e tjetrit) | ☐ |
-| S10 | Retest (pas rregullimit) | Repeater – kërkesa e njëjtë, rezultati i ri | ☐ |
+| S1 | Target > Scope | Scope-i `localhost:8080` i aktivizuar | ✔ `B01-target-scope.jpg` |
+| S2 | Target > Site map | Harta me `/orders`, `/cart`, `/checkout`, `/api/profile` | ✔ `B02-target-sitemap.jpg` |
+| S3 | Proxy > Intercept | Kërkesa e kapur e `GET /orders/{id}` | ☐ (nuk ka screenshot) |
+| S4 | Proxy > HTTP history | Lista me kohë (Time) e kërkesave të ruajtura | ✔ `B03-proxy-http-history.jpg` (pa kolonën Time të verifikuar) |
+| S5 | Decoder | Dekodimi i cookie-t `tz_remember` | ☐ (nuk ka screenshot) |
+| S6 | Repeater (para) | Kërkesa dhe përgjigja origjinale, parametri i theksuar | ✔ `T1-before-repeater-200.jpg` |
+| S7 | Repeater (pas) | Kërkesa e modifikuar dhe përgjigja, parametri i theksuar | ✔ `T1-after-repeater-404.jpg` |
+| S8 | Comparer | Krahasimi i dy përgjigjeve (llogaria A dhe B) | ✔ `T1-comparer-200-vs-404.jpg` |
+| S9 | Përgjigjia e shfletuesit | Pamja e faqes së prekur (p.sh. porosia e tjetrit) | ✔ `T1-owner-lind-200.jpg` |
+| S10 | Retest (pas rregullimit) | Repeater – kërkesa e njëjtë, rezultati i ri | ✔ vetëm për T1 (`T1-after-repeater-404.jpg`) |
 
 Për secilin screenshot: kërkesa dhe përgjigja janë të dukshme, parametri i ndryshuar është i theksuar, dhe token-et e sesionit janë të maskuara.
 

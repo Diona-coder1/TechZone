@@ -1,6 +1,8 @@
 # TESTING.md – Tabela e testeve dhe dëshmitë
 
-> Statusi i çdo rezultati **Actual result** dhe **Retest** është **PENDING** derisa studentët ta kryejnë testin në Burp Suite. Asnjë rezultat nuk është shkruar paraprakisht.
+> **Rezultatet e plota të T1–T14 (para dhe pas rregullimit): [docs/burp-results.md](docs/burp-results.md)**
+
+> Ky dokument përmban **planin e testimit**: hipotezat dhe rezultatet e pritura, të shkruara para testimit dhe të pandryshuara. Rezultatet e vërejtura dhe retest-i regjistrohen te `docs/burp-results.md`. Vetëm për T1 janë shtuar në tabelë rezultati i vërejtur dhe retest-i.
 
 ## 1. Mjedisi i testimit
 
@@ -8,20 +10,21 @@
 |---|---|
 | Objekti i testimit | TechZone (aplikacion i ndërtuar me AI, Opsioni A) |
 | URL lokale | `http://localhost:8080` |
-| Versioni i aplikacionit | Versioni i commit-it të fundit para testimit (regjistroni `git rev-parse --short HEAD`) |
-| PHP / DB | PHP 8.3 (Apache), MariaDB 11 (Docker) |
-| Burp Suite | Versioni: `_________` (plotësoni) |
-| Shfletuesi | `_________` (plotësoni) |
+| Versioni i aplikacionit | Commit-i i rregullimit: `56b5ce6`; versionet para dhe pas rregullimit janë në `git log` |
+| PHP / DB | PHP 8.3 (Apache), MariaDB 11 (Docker Desktop 4.103.0) |
+| Burp Suite | Community v2026.3.3 (Temporary Project), listener `127.0.0.1:8081` |
+| Shfletuesi | Nuk u përdor për testet e regjistruara; trafiku u dërgua me `curl` përmes Burp proxy |
+| Kush e kreu testimin | Asistenti AI (Claude), me lejen e instruktores; kontributi manual i studentëve nuk është regjistruar |
 | Llogaritë e testimit | `lind.krasniqi@example.test` (customer), `arta.hoxha@example.test` (customer), `admin@techzone.test` (admin) – fjalëkalimet në `.env` lokal |
-| Data dhe ora e testimit | `_________` |
+| Data dhe ora e testimit | Shih `docs/burp-results.md` dhe `git log` |
 
 ## 2. Tabela e testeve
 
-Kolonat sipas shabllonit të detyrës. Kolona **Automatizuar** tregon nëse ekziston test në `tests/security_tests.php`; ai nuk zëvendëson testin manual në Burp.
+Kolonat sipas shabllonit të detyrës. Kolona **Automatizuar** tregon nëse ekziston test në `tests/security_tests.php`; ai nuk zëvendëson testin manual në Burp. Kolonat **Actual result**, **Konkluzioni**, **Rreziku**, **Rekomandimi**, **Retest** dhe **Screenshot** për T2–T14 mbeten si në planin fillestar (PENDING); rezultatet e tyre janë te `docs/burp-results.md`.
 
 | ID | Kategoria | OWASP Top 10 | WSTG | Hipoteza (shkruhet para testimit) | Ndryshimi në kërkesë | Rezultati i pritur | Actual result | Konkluzioni | Rreziku | Rekomandimi | Retest | Screenshot | Automatizuar |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | Autorizimi | A01 | ATHZ-04 | Porosia e klientit B nuk hapet nga klienti A (H-01) | `GET /orders/{id}` me ID të porosisë së klientit tjetër | 404 | Klienti A (`arta`) mori 200 me faqen "Porosia #5 – TechZone" (porosia e klientit `lind`). Burp history: kërkesa 12, Repeater. | **Vulnerable (i konfirmuar)** | Rrezik i lartë: të dhënat e porosive të klientëve lexohen nga klientë të tjerë | Kontrolli `user_id = ? ` në `page_order()` | PENDING (pas rregullimit) | `docs/screenshots/raw/T1-repeater-response-customer-b.jpg` (e papërpunuar, me sesionin e maskuar para dorëzimit) | G-S01 |
+| T1 | Autorizimi | A01 | ATHZ-04 | Porosia e klientit B nuk hapet nga klienti A (H-01) | `GET /orders/{id}` me ID të porosisë së klientit tjetër | 404 | Klienti A (`arta`) mori 200 me faqen "Porosia #5 – TechZone" (porosia e klientit `lind`). Burp history: kërkesa 12, Repeater. | **Vulnerable (i konfirmuar)** | Rrezik i lartë: të dhënat e porosive të klientëve lexohen nga klientë të tjerë | Kontrolli `user_id = ? ` në `page_order()` | Rregulluar: `404` pas rregullimit (shih `docs/burp-results.md`) | `docs/screenshots/burp/T1-before-repeater-200.jpg`, `docs/screenshots/burp/T1-after-repeater-404.jpg` | G-S01 |
 | T2 | Autorizimi | A01 | ATHZ-02 | Klienti nuk mund të thërrasë veprimet e administratorit (H-02) | `POST /admin/action` me `action=product_toggle` nga klienti | 403 | PENDING | PENDING | PENDING | `require_admin()` | PENDING | PENDING | G-S02 |
 | T3 | API / autorizimi | A01 / API3:2023 | ATHZ-03 | Klienti nuk mund të ndryshojë rolin përmes API-t (H-03) | `POST /api/profile` me `{"role":"admin"}` | Roli mbetet `customer` | PENDING | PENDING | PENDING | Whitelist pa `role` | PENDING | PENDING | G-S03 |
 | T4 | Sesioni | A07 | SESS-03 | ID-ja e sesionit ndryshon pas login-it (H-04) | Krahasoni cookie `TZSESSID` përpara dhe pas `POST /login` | Vlera e re | PENDING | PENDING | PENDING | `session_regenerate_id(true)` | PENDING | PENDING | G-S04 |
@@ -46,9 +49,7 @@ Ekzekutohen brenda kontejnerit `web` (me stack-un e ngritur). Brenda kontejnerit
 docker compose exec -e TZ_BASE_URL=http://localhost web php tests/security_tests.php
 ```
 
-Rezultatet e ekzekutimit të parë regjistrohen më poshtë:
-
-Rezultatet e ekzekutimit të parë (Docker Desktop 4.103.0, MariaDB 11, PHP 8.3, 2026-12-19):
+Rezultatet e ekzekutimit të parë, para rregullimit të mangësive (Docker Desktop 4.103.0, MariaDB 11, PHP 8.3, 2026-12-19):
 
 | Testi | Rezultati | Detaj |
 |---|---|---|
@@ -61,11 +62,13 @@ Rezultatet e ekzekutimit të parë (Docker Desktop 4.103.0, MariaDB 11, PHP 8.3,
 | G-S06 HttpOnly | CONFIRMED-GAP | Cookie-i i sesionit nuk ka `HttpOnly` |
 | G-S07 çmimi | CONFIRMED-GAP | Porosia u krijua me çmimin e dërguar nga shfletuesi (0,01 €) |
 | G-S08 sasi negative | CONFIRMED-GAP | Sasia `-2` u pranua në shportë |
-| G-S09 XSS i reflektuar | CONFIRMED-GAP | `<b>test123</b>` shfaqet i paescapuar |
+| G-S09 HTML i reflektuar (XSS i mundshëm) | CONFIRMED-GAP | `<b>test123</b>` shfaqet i paescapuar; ekzekutimi i JavaScript-it nuk u verifikua |
 | G-S11 header-at | CONFIRMED-GAP | Mungojnë CSP, X-Frame-Options, X-Content-Type-Options |
 | G-S12 kuponi dy herë | CONFIRMED-GAP | WELCOME10 u aplikua 2 herë |
 | G-S13 CORS | CONFIRMED-GAP | `Origin` i huaj reflektohet me kredenciale |
 | S-10 gabimet e detajuara | MANUAL | Të testohet në Burp (T12) |
+
+Pas rregullimit (commit `56b5ce6`): 10/10 teste defensive PASS dhe 12/12 mangësi NOT-REPRODUCED (shih `docs/burp-results.md`).
 
 **Shënim për rregullimin 419 → 403:** gjatë ekzekutimit të parë, T-D03 dha 500. Shkaku: Apache nuk e njeh kodin 419 dhe e kthen si 500. Kodi ndryshoi në 403 (`app/bootstrap.php`), testi u përditësua, dhe dokumentet u korrigjuan.
 
@@ -73,16 +76,18 @@ Interpretimi: `CONFIRMED-GAP` do të thotë se mangësia ekziston (e pritshme pa
 
 ## 4. Dëshmitë
 
-- Screenshot-et ruhen te `docs/screenshots/` me emrin `T<nr>-<modul>-<hap>.png` (p.sh. `T1-repeater-before.png`). Asnjë token ose fjalëkalim i pamaskuar nuk duhet të jetë në screenshot.
-- Raw HTTP i kërkesave/përgjigjeve ruhet te `docs/evidence/` me tokenet e maskuara (`TZSESSID=***`).
-- Historia HTTP eksportohet me datë dhe orë (Proxy > HTTP history > Save items) te `docs/evidence/raw/` (e përjashtuar nga Git).
+- Screenshot-et ruhen te `docs/screenshots/burp/` me emrat e formatit `T<nr>-<hapi>-<përshkrimi>.jpg` (p.sh. `T1-before-repeater-200.jpg`). Asnjë token ose fjalëkalim i pamaskuar nuk duhet të jetë në screenshot.
+- Raw HTTP i kërkesave/përgjigjeve ruhet te `docs/evidence/` me tokenet e maskuara (`TZSESSID=<masked>`).
+- Eksporti i plotë i historisë HTTP të Burp (Proxy > HTTP history > Save items) nuk është kryer. Dëshmitë e papërpunuara te `docs/screenshots/raw/` dhe `docs/evidence/raw/` janë të përjashtuara nga Git.
 
 ## 5. Retest
 
 | ID | Rregullimi i aplikuar | Retest (Repeater, para/pas) | Rezultati | Dëshmia |
 |---|---|---|---|---|
-| — | PENDING (pas testimit manual) | PENDING | PENDING | PENDING |
+| T1–T14 | Rregullimet u bënë në commit `56b5ce6` | Retest-i i kryer nga AI me `curl` dhe Burp Repeater (shih `docs/burp-results.md`) | 13 teste "Rregulluar"; T11 "Mbrojtur pa ndryshim"; T4 retest i pjesshëm, i konfirmuar nga `G-S04` | `docs/burp-results.md`, `docs/screenshots/burp/` |
 
-## 7. Rezultatet përfundimtare
+Retest-i manual nga studentët nuk është kryer.
 
-Rezultatet e plota të T1–T14 (para dhe pas rregullimit) janë te [docs/burp-results.md](docs/burp-results.md). Tabelat më lart mbeten si u shkruan në fillim; rezultatet e vërteta janë në atë dokument.
+## 6. Rezultatet përfundimtare
+
+Rezultatet e plota të T1–T14 (para dhe pas rregullimit) janë te [docs/burp-results.md](docs/burp-results.md). Tabelat më lart përfaqësojnë planin fillestar; rezultatet e vërejtura janë në atë dokument.

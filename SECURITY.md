@@ -1,34 +1,34 @@
 # SECURITY.md – Mangësitë e qëllimshme dhe kontrollet defensive
 
-> **Rëndësia për detyrën:** kjo listë është krijuar **para** testimit me Burp Suite. Commit-i i parë që e përmban këtë skedar duhet të jetë i datës së përpara testimit. Asnjë mangësi nuk duhet shtuar pasi filloi testimi pa e shënuar si "e gjetur gjatë testimit".
+> **Rëndësia për detyrën:** kjo listë u commit-ua për herë të parë në `adfbf1e`, para commit-it të rregullimit `56b5ce6`. Git dëshmon këtë rend, por jo vetë kohën e çdo testi: dëshmitë "para" të Burp u commit-uan më vonë me mesazhin "pre-fix". Asnjë mangësi nuk duhet shtuar pasi filloi testimi pa e shënuar si "e gjetur gjatë testimit".
 
 Aplikacioni TechZone është i ndërtuar me praktika të sigurta si bazë (prepared statements, password hashing, CSRF token, kontroll i pronësisë te disa rrugë, escaping i daljes). Mbi këtë bazë janë lënë **13 mangësi të qëllimshme**, të shënuara në kod me komentin `SECURITY-GAP S-xx`. Qëllimi është që studentët t'i testojnë me Burp, t'i dokumentojnë, t'i rregullojnë dhe t'i testojnë përsëri.
 
 ## 1. Mangësitë e qëllimshme (S-01 … S-13)
 
-Legjenda e statusit: **Në kod** = ekziston në versionin aktual; **Rregulluar** = pas retest-it.
+Legjenda e statusit: **Rregulluar** = mangësia u rregullua dhe u verifikua me retest (shih `docs/burp-results.md`); kodi aktual nuk e përmban më.
 
 | ID | Kategoria | OWASP Top 10 (2021) | WSTG | Vendndodhja | Mangësia | Sjellja e sigurt e pritur | Testi automatik | Statusi |
 |---|---|---|---|---|---|---|---|---|
-| S-01 | Autorizimi (IDOR) | A01 Broken Access Control | ATHZ-04 | `app/controllers.php` → `page_order()` | Porosia lexohet vetëm sipas `id`; nuk krahasohet pronari me përdoruesin e kyçur. | `WHERE id = ? AND user_id = ?`; përndryshe 404. | G-S01 | Në kod |
-| S-02 | Autorizimi (funksion administrativ) | A01 | ATHZ-02 | `app/controllers.php` → `admin_action()` | Endpoint-i i veprimeve të administratorit kërkon vetëm login, jo rolin admin. | `require_admin()`; përndryshe 403. | G-S02 | Në kod |
-| S-03 | API – mass assignment | A01 / OWASP API3:2023 (BOPLA) | BUSL-01 / ATHZ-03 | `app/controllers.php` → `api_profile()` | Whitelist-i përfshin `role`, kështu një klient mund të bëhet admin. | Përditësohen vetëm `full_name`, `phone`, `address`. | G-S03 | Në kod |
-| S-04 | Sesioni (fiksimi i sesionit) | A07 Identification and Authentication Failures | SESS-03 | `app/controllers.php` → `login_submit()` | ID-ja e sesionit nuk rigjenerohet pas login-it. | `session_regenerate_id(true)` para ruajtjes së `user_id`. | G-S04 | Në kod |
-| S-05 | Sesioni (cookie "më mbaj mend") | A07 | SESS-01 / SESS-06 | `app/bootstrap.php` → `current_user()`; `logout_submit()` | Cookie `tz_remember` = base64("uid:<id>"), i pa-nënshkruar, nuk kontrollohet në DB dhe nuk fshihet në logout. | Token i rastësishëm, i ruajtur me hash në DB, i fshirë në logout. | G-S05 | Në kod |
-| S-06 | Sesioni (atributet e cookie) | A05 Security Misconfiguration | SESS-02 | `app/bootstrap.php` | Cookie i sesionit nuk ka `HttpOnly` dhe `SameSite`. | `HttpOnly=1`, `SameSite=Lax`, `Secure` kur përdoret HTTPS. | G-S06 | Në kod |
-| S-07 | Logjika e biznesit (çmimi) | A04 Insecure Design | BUSL-01 | `app/views/checkout.php`, `app/controllers.php` → `checkout_place()` | Çmimet e dërguara nga shfletuesi zëvendësojnë çmimet e bazës së të dhënave. | Çmimi merret vetëm nga DB. | G-S07 | Në kod |
-| S-08 | Logjika e biznesit (sasia) | A04 | BUSL-01 | `app/controllers.php` → `cart_update()`; `database/schema.sql` | Sasia negative dhe zero pranohen; porosia mund të ketë total negativ. | Sasia 1–99 (të validuar); `CHECK (quantity > 0)` dhe `CHECK (total >= 0)`. | G-S08 (shporta) | Në kod |
-| S-09 | Validimi i hyrjes (XSS i reflektuar) | A03 Injection | INPV-01 | `app/views/shop.php` | Termi i kërkimit shfaqet pa escaping. | `e($q)`; asnjë HTML nuk ekzekutohet. | G-S09 | Në kod |
-| S-10 | Konfigurimi (gabime të detajuara) | A05 | WSTG-ERRH (kontrollo referencën zyrtare) | `.env.example` (`APP_DEBUG=1`), `public/index.php` | Me `APP_DEBUG=1` shfaqen gjurmët e gabimeve (file, line, trace). | `APP_DEBUG=0`; mesazh i përgjithshëm. | Manual (Burp) | Në kod |
-| S-11 | Konfigurimi (header-at e sigurisë) | A05 | CONF-07 (kontrollo referencën) | `public/index.php` | Mungojnë CSP, X-Frame-Options, X-Content-Type-Options. | Këto header-a dërgohen për çdo përgjigje. | G-S11 | Në kod |
-| S-12 | Logjika e biznesit (kuponët) | A04 | BUSL-05 | `app/controllers.php` → `cart_coupon()` | I njëjti kupon mund të shtohet disa herë. | Kupon i njëjtë vetëm një herë; një kupon për porosi. | G-S12 | Në kod |
-| S-13 | API – CORS | A05 | CLNT-07 (kontrollo referencën) | `app/controllers.php` → `api_profile()` | Çdo `Origin` reflektohet me `Allow-Credentials: true`. | Lista e lejuar e origjinave të besuara. | G-S13 | Në kod |
+| S-01 | Autorizimi (IDOR) | A01 Broken Access Control | ATHZ-04 | `app/controllers.php` → `page_order()` | Porosia lexohet vetëm sipas `id`; nuk krahasohet pronari me përdoruesin e kyçur. | `WHERE id = ? AND user_id = ?`; përndryshe 404. | G-S01 | Rregulluar |
+| S-02 | Autorizimi (funksion administrativ) | A01 | ATHZ-02 | `app/controllers.php` → `admin_action()` | Endpoint-i i veprimeve të administratorit kërkon vetëm login, jo rolin admin. | `require_admin()`; përndryshe 403. | G-S02 | Rregulluar |
+| S-03 | API – mass assignment | A01 / OWASP API3:2023 (BOPLA) | BUSL-01 / ATHZ-03 | `app/controllers.php` → `api_profile()` | Whitelist-i përfshin `role`, kështu një klient mund të bëhet admin. | Përditësohen vetëm `full_name`, `phone`, `address`. | G-S03 | Rregulluar |
+| S-04 | Sesioni (fiksimi i sesionit) | A07 Identification and Authentication Failures | SESS-03 | `app/controllers.php` → `login_submit()` | ID-ja e sesionit nuk rigjenerohet pas login-it. | `session_regenerate_id(true)` para ruajtjes së `user_id`. | G-S04 | Rregulluar |
+| S-05 | Sesioni (cookie "më mbaj mend") | A07 | SESS-01 / SESS-06 | `app/bootstrap.php` → `current_user()`; `logout_submit()` | Cookie `tz_remember` = base64("uid:<id>"), i pa-nënshkruar, nuk kontrollohet në DB dhe nuk fshihet në logout. | Token i rastësishëm, i ruajtur me hash në DB, i fshirë në logout. | G-S05 | Rregulluar |
+| S-06 | Sesioni (atributet e cookie) | A05 Security Misconfiguration | SESS-02 | `app/bootstrap.php` | Cookie i sesionit nuk ka `HttpOnly` dhe `SameSite`. | `HttpOnly=1`, `SameSite=Lax`, `Secure` kur përdoret HTTPS. | G-S06 | Rregulluar |
+| S-07 | Logjika e biznesit (çmimi) | A04 Insecure Design | BUSL-01 | `app/views/checkout.php`, `app/controllers.php` → `checkout_place()` | Çmimet e dërguara nga shfletuesi zëvendësojnë çmimet e bazës së të dhënave. | Çmimi merret vetëm nga DB. | G-S07 | Rregulluar |
+| S-08 | Logjika e biznesit (sasia) | A04 | BUSL-01 | `app/controllers.php` → `cart_update()`; `database/schema.sql` | Sasia negative dhe zero pranohen; porosia mund të ketë total negativ. | Sasia 1–99 (të validuar); `CHECK (quantity > 0)` dhe `CHECK (total >= 0)`. | G-S08 (shporta) | Rregulluar |
+| S-09 | Validimi i hyrjes (HTML i reflektuar; XSS i mundshëm) | A03 Injection | INPV-01 | `app/views/shop.php` | Termi i kërkimit shfaqet pa escaping; ekzekutimi i JavaScript-it nuk është verifikuar. | `e($q)`; HTML nuk shfaqet si markup aktiv. | G-S09 | Rregulluar |
+| S-10 | Konfigurimi (gabime të detajuara) | A05 | WSTG-ERRH (kontrollo referencën zyrtare) | `.env.example` (`APP_DEBUG=1`), `public/index.php` | Me `APP_DEBUG=1` shfaqen gjurmët e gabimeve (file, line, trace). | `APP_DEBUG=0`; mesazh i përgjithshëm. | Manual (Burp) | Rregulluar |
+| S-11 | Konfigurimi (header-at e sigurisë) | A05 | CONF-07 (kontrollo referencën) | `public/index.php` | Mungojnë CSP, X-Frame-Options, X-Content-Type-Options. | Këto header-a dërgohen për çdo përgjigje. | G-S11 | Rregulluar |
+| S-12 | Logjika e biznesit (kuponët) | A04 | BUSL-05 | `app/controllers.php` → `cart_coupon()` | I njëjti kupon mund të shtohet disa herë. | Kupon i njëjtë vetëm një herë; një kupon për porosi. | G-S12 | Rregulluar |
+| S-13 | API – CORS | A05 | CLNT-07 (kontrollo referencën) | `app/controllers.php` → `api_profile()` | Çdo `Origin` reflektohet me `Allow-Credentials: true`. | Lista e lejuar e origjinave të besuara. | G-S13 | Rregulluar |
 
-**Kategoritë e mbuluara:** Autorizimi (S-01, S-02), Sesioni (S-04, S-05, S-06), Logjika e biznesit (S-07, S-08, S-12), Validimi i hyrjes (S-09), Konfigurimi (S-10, S-11, S-13 si API/CORS), API (S-03, S-13). Kërkesa minimale ishte 10 mangësi nga ≥3 kategori: **plotësohet**.
+**Kategoritë e mbuluara:** Autorizimi (S-01, S-02), Sesioni (S-04, S-05, S-06), Logjika e biznesit (S-07, S-08, S-12), Validimi i hyrjes (S-09), Konfigurimi (S-10, S-11), API (S-03, S-13). Kërkesa minimale ishte 10 mangësi nga ≥3 kategori: **plotësohet**.
 
 ## 2. Kontrollet defensive (që funksionojnë sot)
 
-Këto janë testuar nga `tests/security_tests.php` me rezultat **PASS**.
+C-01 … C-10 testohen nga `tests/security_tests.php` me rezultat **PASS** (10/10). C-11 … C-13 verifikohen manualisht ose me leximin e skemës, jo me test automatik.
 
 | ID | Kontrolli | Pse ekziston | Testi |
 |---|---|---|---|
@@ -72,11 +72,13 @@ Hipotezat H-01 deri H-14 mbulojnë 6 kategoritë e kërkuara: autorizimi, sesion
 ## 4. Ndarja: defensive kundrejt simuluara
 
 - **Kontrollet defensive** (C-01 … C-13) janë pjesë e kodit të sigurt dhe kanë teste automatike.
-- **Mangësitë S-01 … S-13** janë qëllimisht të pa-sigurta, për demonstrim në Burp. Ato **nuk** duhen rregulluar para dorëzimit të testeve manuale.
-- Pas testimit, mangësitë rregullohen sipas kolonës "Sjellja e sigurt" dhe testohen përsëri (retest). Rezultatet e retest-it shkruhen në `TESTING.md`.
+- **Mangësitë S-01 … S-13** u krijuan qëllimisht për demonstrim në Burp. Pas testimit u rregulluan (commit `56b5ce6`) dhe kodi aktual nuk i përmban më.
+- Rregullimi bëhet sipas kolonës "Sjellja e sigurt" dhe testohet përsëri (retest). Rezultatet e retest-it janë te `docs/burp-results.md`.
 
 ## 5. Kufizimet e kësaj liste
 
 - Aplikacioni vepron vetëm në mjedis lokal (`127.0.0.1`), me të dhëna fiktive.
 - Nuk ka HTTPS lokal; `HSTS` nuk ka kuptim pa TLS dhe nuk kërkohet për S-11.
 - Nuk ka rate limiting në login; kjo nuk është mangësi e listuar, por duhet përmendur në raport si kufizim.
+- Testet në Burp u kryen nga asistenti AI me lejen e instruktores; testet manuale të studentëve nuk janë regjistruar.
+- Vlerat CVSS (pikët dhe vektorët) nuk janë llogaritur në këtë dokument; shih `docs/finding-template.md`.

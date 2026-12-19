@@ -32,7 +32,7 @@ Aplikacioni simulon funksionimin e një dyqani elektronik me produkte teknologji
 | Produktet | 26 |
 | Kategoritë e produkteve | 7 |
 | Rolet e përdoruesve | Customer, Administrator |
-| Dobësitë e dokumentuara | 13 |
+| Dobësitë e dokumentuara | 13 (të rregulluara pas retest-it; shih [SECURITY.md](SECURITY.md)) |
 | Rastet e testimit | 14 |
 | Mjedisi | Localhost |
 
@@ -197,7 +197,7 @@ Testimi i sigurisë është organizuar sipas udhëzimeve të OWASP Web Security 
 
 Për secilin rast testimi dokumentohen hipoteza, rezultati i pritur, rezultati i vërejtur, vlerësimi i rrezikut dhe përfundimi i ritestimit, sipas dëshmive në dispozicion.
 
-Detajet teknike gjenden në [SECURITY.md](SECURITY.md) dhe [TESTING.md](TESTING.md).
+Rezultatet e plota të testeve (para dhe pas rregullimit) gjenden te [docs/burp-results.md](docs/burp-results.md). Detajet teknike gjenden në [SECURITY.md](SECURITY.md) dhe [TESTING.md](TESTING.md).
 
 ## 9. Testet automatike
 
@@ -234,12 +234,20 @@ TechZone/
 │   └── security_tests.php
 ├── docs/
 │   ├── prompts/
+│   ├── report/
 │   ├── screenshots/
 │   ├── evidence/
-│   └── retesting/
+│   ├── retesting/
+│   ├── burp-modules.md
+│   ├── burp-results.md
+│   └── finding-template.md
+├── docker/
+│   └── php/
 ├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
+├── .dockerignore
+├── .gitattributes
 ├── README.md
 ├── REQUIREMENTS.md
 ├── SECURITY.md
@@ -258,7 +266,10 @@ TechZone/
 | [AI Prompts](docs/prompts/) | Dokumentimi i përdorimit të inteligjencës artificiale |
 | [Screenshots](docs/screenshots/) | Dokumentimi vizual i demonstrimeve |
 | [Evidence](docs/evidence/) | Dëshmitë teknike të testimit |
-| [Retesting](docs/retesting/) | Rezultatet e ritestimit |
+| [Burp results](docs/burp-results.md) | Rezultatet e T1–T14, para dhe pas rregullimit |
+| [Burp modules](docs/burp-modules.md) | Modulet e Burp Suite dhe zinxhirët e testimit |
+| [Finding template](docs/finding-template.md) | Shablloni për dokumentimin e një gjetjeje |
+| [Retesting](docs/retesting/) | Dosja për ritestimin (e zbrazët; retest-i është te `burp-results.md`) |
 
 ## 12. Siguria dhe kufizimet
 
