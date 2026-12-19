@@ -63,7 +63,7 @@ Legjenda: ✅ = e kryer dhe e dëshmuar (në repository ose në raportin final) 
 - ✅ Demonstrimet në 3.4 përshkruhen si të kryera nga AI me lejen e instruktores; pjesëmarrja e studentëve nuk është verifikuar.
 - ✅ Shtojca A: T1 ka ekstraktin "para" nga screenshot-i Burp dhe "pas" nga HTTP raw; header-at Keep-Alive/Connection janë hequr.
 - ⬜ Verifikimi i referencave IEEE me burimet origjinale.
-- ⬜ Versioni i repository-t të raportit (`docs/report/TechZone-Raporti-AL.docx`) është i vjetër dhe nuk pasqyron `TechZone final.docx`.
+- ✅ Versioni final i raportit është te `docs/report/TechZone final.docx` dhe `.pdf`. Versionet e vjetra u hoqën nga repo (mbeten në historik).
 - ⬜ Pamja e screenshot-it T1 "para" (`T1-before-repeater-200.jpg`) përmban cookie-n e sesionit të pamaskuar; nuk u ndryshua, sepse screenshot-et nuk prekën.
 
 ## Faza 7 – Përfundimi ⏳
