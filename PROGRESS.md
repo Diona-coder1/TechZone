@@ -42,7 +42,7 @@ Legjenda: ✅ = e kryer dhe e dëshmuar (në repository ose në raportin final) 
 
 ## Faza 4 – Testimi në Burp Suite ⏳
 - ✅ Demonstrimet T1–T14 u kryen nga asistenti AI (Claude) me lejen e instruktores, me trafik `curl` përmes Burp proxy (`127.0.0.1:8081`). Rezultatet: `docs/burp-results.md`.
-- ✅ Screenshot-et e Burp për 13 nga 14 testet dhe për scope/site map/history (`docs/screenshots/burp/`). Mungon T12: nuk ekziston screenshot i Burp; dëshmia është HTTP raw (`docs/evidence/T12-*.txt`).
+- ✅ Screenshot-et e Burp për 13 nga 14 testet dhe për scope/site map/history (`docs/screenshots/burp/`). Për T12 u kapën dy screenshot-e (`T12-before-debug.png`, `T12-after-debug.png`) dhe janë në raport, Shtojca A, figurat 43–44.
 - ✅ Moduli i tabelës së Burp (Target, Site map, Proxy, HTTP history, Repeater, Comparer) është në raport, 3.4.
 - ⬜ Testimi manual nga studentët në Burp, me hipotezën e shkruar para testimit.
 - ⬜ Zinxhirët e moduleve (R-09) dhe krahasimi i dy llogarive në Comparer për të gjitha testet (R-19).
@@ -75,7 +75,8 @@ Legjenda: ✅ = e kryer dhe e dëshmuar (në repository ose në raportin final) 
 ---
 
 ## Detyrat e hapura (manuale)
-- Testimi manual në Burp Suite nga studentët dhe kapja e screenshot-it për T12.
+- Testimi manual në Burp Suite nga studentët.
+
 - Verifikimi i shfletuesit për A-12 dhe verifikimi në macOS (A-02).
 - Verifikimi i referencave IEEE (lexim i burimeve).
 - Konfirmimi i afatit dhe formës së dorëzimit me instruktoren Arbena Musa.
