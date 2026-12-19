@@ -46,7 +46,7 @@ Ekzekutohen brenda kontejnerit `web` (me stack-un e ngritur). Brenda kontejnerit
 docker compose exec -e TZ_BASE_URL=http://localhost web php tests/security_tests.php
 ```
 
-Rezultatet e para ekzekutimit nuk janë regjistruar ende (Docker nuk është instaluar në makinën e zhvillimit). Rezultati do të shtohet këtu pas verifikimit:
+Rezultatet e ekzekutimit të parë regjistrohen më poshtë:
 
 Rezultatet e ekzekutimit të parë (Docker Desktop 4.103.0, MariaDB 11, PHP 8.3, 2026-12-19):
 
