@@ -18,3 +18,4 @@ tmp/
 # Burp Suite project files and raw exports (may contain session tokens)
 *.burp
 docs/evidence/raw/
+docs/screenshots/raw/
