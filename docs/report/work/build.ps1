@@ -19,11 +19,15 @@ $suffix = $doc.Substring($sect)
 # Cover placeholders (template text is kept otherwise).
 $prefix = $prefix.Replace('Titulli i projektit: Këtu duhet te shënohet titulli i punimit', 'Titulli i projektit: Testimi i sigurisë së aplikacionit TechZone me Burp Suite')
 $prefix = $prefix.Replace('Emri &amp; mbiemri studentëve / email adresa', 'Studentët / email adresa')
-$prefix = $prefix.Replace('1. Filan Fisteku', '1. Diona Gërxhaliu')
-$prefix = $prefix.Replace('filan.fisteku@student.uni-pr.edu', 'diona.gerxhaliu@student.uni-pr.edu')
-$prefix = $prefix.Replace('<w:t xml:space="preserve">2.</w:t>', '<w:t xml:space="preserve">2. Diart Selmani (diart.selmani@student.uni-pr.edu)</w:t>')
-$prefix = $prefix.Replace('<w:t xml:space="preserve">3.</w:t>', '<w:t xml:space="preserve">3. Diellor Sinani (diellor.sinani@student.uni-pr.edu)</w:t>')
-$prefix = $prefix.Replace('<w:t xml:space="preserve">4.</w:t>', '<w:t xml:space="preserve">4. Dielsa Maloku (dielsa.maloku@student.uni-pr.edu)</w:t>')
+# Student names and university emails come from a local, git-ignored file (see students.example.json).
+$studentsFile = Join-Path $work 'students.local.json'
+if (-not (Test-Path $studentsFile)) { throw "Missing $studentsFile; copy students.example.json and fill in the official addresses." }
+$students = [IO.File]::ReadAllText($studentsFile, $utf8) | ConvertFrom-Json
+$prefix = $prefix.Replace('1. Filan Fisteku', "1. $($students[0].name)")
+$prefix = $prefix.Replace('filan.fisteku@student.uni-pr.edu', $students[0].email)
+for ($i = 1; $i -lt 4; $i++) {
+    $prefix = $prefix.Replace("<w:t xml:space=`"preserve`">$($i + 1).</w:t>", "<w:t xml:space=`"preserve`">$($i + 1). $($students[$i].name) ($($students[$i].email))</w:t>")
+}
 
 function Esc([string]$s) { return $s.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;') }
 

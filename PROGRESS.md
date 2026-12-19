@@ -55,7 +55,9 @@ Legjenda: ✅ = e kryer dhe e dëshmuar në repository · ⏳ = pjesërisht · �
 
 ## Faza 6 – Raporti teknik (.docx) ⏳
 - ✅ Raporti final u krijua mbi shabllonin zyrtar: `TechZone final version.docx` dhe `TechZone final version.pdf` (në Desktop, jo në repository).
-- ⬜ Abstrakti (rreth 169 fjalë, kërkohen 200–250).
+- ✅ Versioni i korrigjuar u ruajt si `TechZone final corrected.docx` dhe `TechZone final corrected.pdf` në Desktop (52 faqe; Shtojca A 17 faqe; 12 faqe për student). Origjinali dhe backup-i nuk u prekën. Nuk u shtyp asgjë në GitHub.
+- ✅ Abstrakti: 235 fjalë (kërkohen 200–250), në faqen 4.
+- ✅ Vlerësimi CVSS: të gjitha pikët e Tabelës 6 u rillogaritën nga vektorët sipas CVSS v3.1 dhe përputhen.
 - ⬜ Verifikimi i numrave të faqeve, TOC dhe listave në Word.
 - ⬜ Referencat IEEE: verifikimi manual i burimeve.
 - ⬜ Versioni i repository-t të raportit (`docs/report/TechZone-Raporti-AL.docx` dhe versionet e tjera) është i vjetër; vendimi për përditësimin është në pritje.

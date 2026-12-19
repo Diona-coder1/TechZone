@@ -25,12 +25,10 @@ $suffix = $doc.Substring($sect)
 $cover = [regex]::Replace($cover, '<w:hyperlink\b[^>]*>(.*?)</w:hyperlink>', '$1', 'Singleline')
 
 # Cover: students sorted alphabetically by surname, numbered 1-4 again.
-$students = @(
-    @{ surname = 'Gërxhaliu'; name = 'Diona Gërxhaliu'; email = 'diona.gerxhaliu@student.uni-pr.edu' },
-    @{ surname = 'Maloku'; name = 'Dielsa Maloku'; email = 'dielsa.maloku@student.uni-pr.edu' },
-    @{ surname = 'Selmani'; name = 'Diart Selmani'; email = 'diart.selmani@student.uni-pr.edu' },
-    @{ surname = 'Sinani'; name = 'Diellor Sinani'; email = 'diellor.sinani@student.uni-pr.edu' }
-)
+# Student names and university emails come from a local, git-ignored file (see students.example.json).
+$studentsFile = [IO.Path]::Combine($work, 'students.local.json')
+if (-not (Test-Path $studentsFile)) { throw "Missing $studentsFile; copy students.example.json and fill in the official addresses." }
+$students = @([IO.File]::ReadAllText($studentsFile, $utf8) | ConvertFrom-Json | ForEach-Object { @{ surname = $_.surname; name = $_.name; email = $_.email } })
 $sorted = $students | Sort-Object { $_.surname }
 $slots = New-Object System.Collections.Generic.List[object]
 foreach ($row in [regex]::Matches($cover, '<w:tr[ >].*?</w:tr>', 'Singleline')) {

@@ -91,7 +91,7 @@ Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI
 | S-03 | Praktika të sigurta kodimi dhe teste automatike defensive (regression) | [A] | DONE | `tests/security_tests.php`: 10/10 teste defensive PASS (shih `TESTING.md` §3). |
 | S-04 | Dokumentimi i sjelljes së pritur të sigurt për çdo kontroll dhe qëllimi i tij | [A] | DONE | Kolona "Sjellja e sigurt e pritur" te `SECURITY.md` §1 dhe §2. |
 | S-05 | Ndarje e qartë midis kontrolleve defensive dhe demonstrimeve të cënueshmërive të kërkuara nga instruktori | [A] | DONE | `SECURITY.md` §4. |
-| S-06 | Asnjë kredencial, token sesion ose të dhënë personale reale në dëshmitë e commit-uara | [A+M] | PARTIAL | Skanimi i dokumenteve Markdown dhe i dëshmive nuk gjeti kredenciale reale. Dy vlera sesioni në dëshmitë T12 u maskuan. Emailet e studentëve ende gjenden në skriptet e raportit; shih O-08. |
+| S-06 | Asnjë kredencial, token sesion ose të dhënë personale reale në dëshmitë e commit-uara | [A+M] | PARTIAL | Skanimi i dokumenteve Markdown dhe i dëshmive nuk gjeti kredenciale reale. Dy vlera sesioni në dëshmitë T12 u maskuan. Emailet e studentëve u hoqën nga skriptet e raportit dhe tani lexohen nga `students.local.json` (i ignoruar nga git); shih O-08. |
 
 ## 4. Dokumentet dhe artefaktet e nevojshme
 
@@ -108,7 +108,7 @@ Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI
 | D-09 | `docs/finding-template.md` – CVSS, vektori i plotë, ndikimi, rregullimi, verifikimi | [A] | DONE | Template ekziston; vlerat e gjetjeve nuk janë plotësuar. |
 | D-10 | Dosjet `docs/screenshots/`, `docs/evidence/`, `docs/retesting/`, `docs/diagrams/`, `docs/report/` | [A] | PARTIAL | `docs/retesting/` dhe `docs/diagrams/` janë bosh dhe nuk gjurmohen nga Git. Retest-i është te `docs/burp-results.md`. |
 | D-11 | Raporti teknik `.docx` i bazuar në shabllonin zyrtar, në shqip, me logon dhe strukturën e ruajtur | [A+M] | PARTIAL | Raporti final u krijua mbi shabllonin. Logoja dhe formatimi nuk janë verifikuar vizualisht në dokument. Versioni final nuk është në repository. |
-| D-12 | Abstrakti 200–250 fjalë | [A+M] | TODO | Abstrakti i `docs/report/work/content3.txt` ka rreth 169 fjalë. Duhet të zgjerohet në 200–250. |
+| D-12 | Abstrakti 200–250 fjalë | [A+M] | DONE | Abstrakti i raportit korrigjuar ka 235 fjalë (Word count), në faqen 4. Burimi `content3.txt` është i vjetër dhe nuk pasqyron këtë version. |
 | D-13 | Git: repository lokal, commit-e të kuptueshme | [A] | DONE | Git është i instaluar; commit-et janë të kuptueshme dhe repository është sinkronizuar me GitHub. |
 | D-14 | Asgjë nuk publikohet në GitHub pa miratim | [M] | NOTE | Publikimi bëhet vetëm me miratim të qartë të përdoruesit. |
 
@@ -143,8 +143,8 @@ Shënim për testimin Burp: demonstrimet në Burp Suite u kryen nga asistenti AI
 | O-04 | Logoja dhe struktura e shabllonit duhet të ruhen | Ndryshimi i shabllonit prish formatimin | Raporti krijohet duke e kopjuar shabllonin dhe duke zëvendësuar vetëm tekstin. Verifikimi vizual është i hapur. |
 | O-05 | Referencat IEEE duhet verifikuar | Rrezik i referencave të gabuara | Vetëm burime nga PortSwigger, OWASP, FIRST, dhe të verifikuara manualisht. |
 | O-06 | Afati dhe forma e dorëzimit | Nuk dihet | Të konfirmohet me instruktoren Arbena Musa. |
-| O-07 | Abstrakti i raportit ka rreth 169 fjalë (kërkohen 200–250). | Mospërputhje me shabllonin | Zgjerimi në `docs/report/work/content3.txt` dhe rindërtimi i raportit, me miratim. |
-| O-08 | Emrat dhe emailet e studentëve në skriptet e raportit (`docs/report/work/build*.ps1`). | Informacion personal në repository publik | Vendimi për zëvendësimin ose heqjen nga skriptet është në pritje të miratimit të grupit. |
+| O-07 | Abstrakti i raportit kishte 169 fjalë (kërkohen 200–250). | Mospërputhje me shabllonin | DONE: abstrakti tani ka 235 fjalë në versionin korrigjuar. |
+| O-08 | Emrat dhe emailet e studentëve ishin në skriptet e raportit (`docs/report/work/build*.ps1`). | Informacion personal në repository publik | DONE (në working tree, pa commit): skriptet lexojnë `students.local.json` (i ignoruar nga git); shablloni publik është `students.example.json`. Emailet mbeten në historikun e commit-eve të mëparshëm; heqja nga historiku kërkon rishkrim të Git dhe nuk është bërë. |
 
 ## 7. Vendimet e marra për konfliktet në kërkesa
 

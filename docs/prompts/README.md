@@ -36,15 +36,19 @@ Kontributi individual i secilit student në zhvillimin e kodit, testimin dhe dok
 
 ## Ndarja e përgjegjësive për raportin
 
-Ndarja e faqeve të raportit (secili student: 13 faqe, 25% e faqeve të numërueshme; faqja 34 "Referencat" nuk numërohet):
+Ndarja e faqeve të raportit (secili student: 12 faqe, 25% e 48 faqeve të numërueshme; faqja 35 "Referencat" nuk numërohet; raporti ka 52 faqe gjithsej):
 
 | Studenti | Faqet e raportit |
 |---|---|
-| Diart Selmani | 4–11 dhe 35–39 |
-| Diona Gërxhaliu | 12–19 dhe 40–44 |
-| Diellor Sinani | 20–26 dhe 45–50 |
-| Dielsa Maloku | 27–33 dhe 51–56 |
+| Diart Selmani | 4–11 dhe 36–39 |
+| Diona Gërxhaliu | 12–19 dhe 40–43 |
+| Diellor Sinani | 20–27 dhe 44–47 |
+| Dielsa Maloku | 28–34 dhe 48–52 |
+
+Ndarja është e planifikuar mbi paginimin e versionit korrigjuar; përgjegjësitë sipas përmbajtjes janë përshkruar në seksionin 3.9 të raportit.
 
 ## Verifikimi i raportit
 
-Raporti final (`TechZone final version.docx` dhe `.pdf`) nuk është në repository; është në dosjen e studentëve. Ndryshimet e tij janë në skriptet e `docs/report/work/`.
+Raporti final (`TechZone final corrected.docx` dhe `.pdf`) nuk është në repository; është në dosjen e studentëve. Ndryshimet e tij janë në skriptet e `docs/report/work/`.
+
+Skedari `TechZone-Prompts.md` (përmbledhja e kërkesave të punës me AI) është një rikonstruksion i redaktuar mbi përmbledhjen e studentëve, jo një transkript i fjalë për fjalë dhe nuk është provë që veprimet e kërkuara u kryen.
