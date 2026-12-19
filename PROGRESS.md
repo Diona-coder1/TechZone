@@ -42,7 +42,7 @@ Legjenda: ✅ = e kryer dhe e dëshmuar (në repository ose në raportin final) 
 
 ## Faza 4 – Testimi në Burp Suite ⏳
 - ✅ Demonstrimet T1–T14 u kryen nga asistenti AI (Claude) me lejen e instruktores, me trafik `curl` përmes Burp proxy (`127.0.0.1:8081`). Rezultatet: `docs/burp-results.md`.
-- ✅ Screenshot-et e Burp për 13 nga 14 testet dhe për scope/site map/history (`docs/screenshots/burp/`). Për T12 u kapën dy screenshot-e (`T12-before-debug.png`, `T12-after-debug.png`) dhe janë në raport, Shtojca A, figurat 43–44.
+- ✅ Screenshot-et e Burp për të 14 testet dhe për scope/site map/history (`docs/screenshots/burp/`). Për T12 u kapën dy screenshot-e (`T12-before-debug.png`, `T12-after-debug.png`) dhe janë në raport, Shtojca A, figurat 43–44.
 - ✅ Moduli i tabelës së Burp (Target, Site map, Proxy, HTTP history, Repeater, Comparer) është në raport, 3.4.
 - ⬜ Testimi manual nga studentët në Burp, me hipotezën e shkruar para testimit.
 - ⬜ Zinxhirët e moduleve (R-09) dhe krahasimi i dy llogarive në Comparer për të gjitha testet (R-19).
@@ -56,14 +56,14 @@ Legjenda: ✅ = e kryer dhe e dëshmuar (në repository ose në raportin final) 
 - ⬜ `docs/retesting/` është bosh; rezultatet e retest-it janë te `docs/burp-results.md`.
 
 ## Faza 6 – Raporti teknik (.docx) ✅ (me kufizime)
-- ✅ Raporti final në Desktop: `TechZone final.docx` dhe `TechZone final.pdf` (52 faqe; Shtojca A 17 faqe; 12 faqe për student). Jo në repository.
+- ✅ Raporti final në [Word](docs/report/TechZone%20final.docx) dhe [PDF](docs/report/TechZone%20final.pdf) ka 52 faqe. Shtojca A zë 17 faqe. Secilit student i takojnë 12 faqe.
 - ✅ Abstrakti: 235 fjalë (kërkohen 200–250), në faqen 4.
 - ✅ Ndarja e punës (Tabela 7, 3.9): Diart 4–11 & 36–39; Diona 12–19 & 40–43; Diellor 20–27 & 44–47; Dielsa 28–34 & 48–52.
 - ✅ Ndryshimi i T10: "reflektim HTML pa kodim, XSS i mundshëm, i pakonfirmuar" në të gjithë raportin.
 - ✅ Demonstrimet në 3.4 përshkruhen si të kryera nga AI me lejen e instruktores; pjesëmarrja e studentëve nuk është verifikuar.
 - ✅ Shtojca A: T1 ka ekstraktin "para" nga screenshot-i Burp dhe "pas" nga HTTP raw; header-at Keep-Alive/Connection janë hequr.
 - ⬜ Verifikimi i referencave IEEE me burimet origjinale.
-- ✅ Versioni final i raportit është te `docs/report/TechZone final.docx` dhe `.pdf`. Versionet e vjetra u hoqën nga repo (mbeten në historik).
+- ✅ Versionet e vjetra të raportit u hoqën nga dega kryesore dhe mbeten në historikun e Git-it.
 - ⬜ Pamja e screenshot-it T1 "para" (`T1-before-repeater-200.jpg`) përmban cookie-n e sesionit të pamaskuar; nuk u ndryshua, sepse screenshot-et nuk prekën.
 
 ## Faza 7 – Përfundimi ⏳

@@ -49,6 +49,6 @@ Ndarja është e planifikuar mbi paginimin e versionit korrigjuar; përgjegjësi
 
 ## Verifikimi i raportit
 
-Raporti final (`TechZone final.docx` dhe `TechZone final.pdf`) nuk është në repository; është në Desktop të studentëve. Ndryshimet e tij janë në skriptet e `docs/report/work/`.
+Raporti final gjendet në [Word](../report/TechZone%20final.docx) dhe [PDF](../report/TechZone%20final.pdf). Skriptet e përdorura për redaktimin e raportit gjenden në [dosjen e punës](../report/work/).
 
 Skedari `TechZone-Prompts.md` (përmbledhja e kërkesave të punës me AI) është një rikonstruksion i redaktuar mbi përmbledhjen e studentëve, jo një transkript i fjalë për fjalë dhe nuk është provë që veprimet e kërkuara u kryen.

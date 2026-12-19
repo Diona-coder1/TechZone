@@ -259,6 +259,8 @@ TechZone/
 
 | Dokumenti | Përmbajtja |
 |---|---|
+| [Shkarko raportin (PDF)](https://github.com/Diona-coder1/TechZone/raw/refs/heads/main/docs/report/TechZone%20final.pdf) | Versioni për lexim dhe printim |
+| [Shkarko raportin (Word)](https://github.com/Diona-coder1/TechZone/raw/refs/heads/main/docs/report/TechZone%20final.docx) | Versioni i redaktueshëm i raportit |
 | [REQUIREMENTS.md](REQUIREMENTS.md) | Kërkesat dhe kriteret e projektit |
 | [SECURITY.md](SECURITY.md) | Dobësitë e dokumentuara dhe masat mbrojtëse |
 | [TESTING.md](TESTING.md) | Rastet e testimit dhe rezultatet |
