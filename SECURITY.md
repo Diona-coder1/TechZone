@@ -80,5 +80,5 @@ Hipotezat H-01 deri H-14 mbulojnë 6 kategoritë e kërkuara: autorizimi, sesion
 - Aplikacioni vepron vetëm në mjedis lokal (`127.0.0.1`), me të dhëna fiktive.
 - Nuk ka HTTPS lokal; `HSTS` nuk ka kuptim pa TLS dhe nuk kërkohet për S-11.
 - Nuk ka rate limiting në login; kjo nuk është mangësi e listuar, por duhet përmendur në raport si kufizim.
-- Testimi manual në Burp Suite u realizua nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu). Ekzekutimet `curl` u kryen me asistencë AI dhe janë të ndara nga testimi manual.
+- Testimi manual në Burp Suite u realizua nga grupi. Ekzekutimet `curl` u kryen me asistencë AI dhe janë të ndara nga testimi manual.
 - Vlerat CVSS (pikët dhe vektorët) nuk janë llogaritur në këtë dokument; shih `docs/finding-template.md`.

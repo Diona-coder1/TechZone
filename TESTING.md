@@ -14,7 +14,7 @@
 | PHP / DB | PHP 8.3 (Apache), MariaDB 11 (Docker Desktop 4.103.0) |
 | Burp Suite | Community v2026.3.3 (Temporary Project), listener `127.0.0.1:8081` |
 | Shfletuesi | Nuk u përdor për testet e regjistruara; trafiku u dërgua me `curl` përmes Burp proxy |
-| Kush e kreu testimin | Testimi manual në Burp Suite Community: Diona Gërxhaliu, në një mjedis lokal dhe të kontrolluar (sipas deklaratës së Dionës Gërxhaliu). Skriptet automatike dhe ekzekutimet `curl` u kryen me asistencë AI dhe janë të ndara |
+| Kush e kreu testimin | Testimi manual në Burp Suite Community: grupi, në një mjedis lokal dhe të kontrolluar. Skriptet automatike dhe ekzekutimet `curl` u kryen me asistencë AI dhe janë të ndara |
 | Llogaritë e testimit | `lind.krasniqi@example.test` (customer), `arta.hoxha@example.test` (customer), `admin@techzone.test` (admin) – fjalëkalimet në `.env` lokal |
 | Data dhe ora e testimit | Shih `docs/burp-results.md` dhe `git log` |
 
@@ -86,7 +86,7 @@ Interpretimi: `CONFIRMED-GAP` do të thotë se mangësia ekziston (e pritshme pa
 |---|---|---|---|---|
 | T1–T14 | Rregullimet u bënë në commit `56b5ce6` | Retest-i i kryer me `curl` (me asistencë AI) dhe Burp Repeater (shih `docs/burp-results.md`) | 13 teste "Rregulluar"; T11 "Mbrojtur pa ndryshim"; T4 retest i pjesshëm, i konfirmuar nga `G-S04` | `docs/burp-results.md`, `docs/screenshots/burp/` |
 
-Retest-i manual i Dionës Gërxhaliu nuk është dokumentuar veçmas nga ekzekutimet `curl` të asistuara nga AI.
+Retest-i manual i grupit nuk është dokumentuar veçmas nga ekzekutimet `curl` të asistuara nga AI.
 
 ## 6. Rezultatet përfundimtare
 

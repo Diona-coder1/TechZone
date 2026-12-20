@@ -1,6 +1,6 @@
 # Rezultatet e demonstrimeve në Burp Suite (T1–T14)
 
-> **Atribuimi:** testimi manual në Burp Suite Community u realizua nga **Diona Gërxhaliu** në një mjedis lokal dhe të kontrolluar (sipas deklaratës së Dionës Gërxhaliu). Ekzekutimet e kërkesave me `curl` përmes Burp proxy (`127.0.0.1:8081`) u kryen me **asistencë AI** dhe janë të ndara nga testimi manual; kërkesat u kontrolluan në Burp HTTP history dhe Repeater. Vetëm rezultatet e vërejtura realisht janë shkruar. Asnjë screenshot nuk është krijuar artificialisht.
+> **Atribuimi:** testimi manual në Burp Suite Community u realizua nga **grupi** në një mjedis lokal dhe të kontrolluar. Ekzekutimet e kërkesave me `curl` përmes Burp proxy (`127.0.0.1:8081`) u kryen me **asistencë AI** dhe janë të ndara nga testimi manual; kërkesat u kontrolluan në Burp HTTP history dhe Repeater. Vetëm rezultatet e vërejtura realisht janë shkruar. Asnjë screenshot nuk është krijuar artificialisht.
 
 **Mjedisi:** Burp Suite Community v2026.3.3 (Temporary Project), listener `127.0.0.1:8081`, aplikacioni `http://localhost:8080` (Docker), llogaritë demo: `lind.krasniqi@example.test`, `arta.hoxha@example.test`, `admin@techzone.test`.
 

@@ -21,7 +21,7 @@ Siguria në Internet | 2026
 
 TechZone është një aplikacion ueb për tregti elektronike, i zhvilluar në kuadër të lëndës **Siguria në Internet**, me qëllim të demonstrimit praktik të testimit të sigurisë së aplikacioneve ueb përmes Burp Suite Community Edition.
 
-Projekti është realizuar sipas Opsionit A (Application Built with AI Agents), duke përdorur Claude Code për zhvillimin e aplikacionit, skriptet e testeve automatike dhe dokumentimin. Testimi manual i sigurisë me Burp Suite Community u realizua nga Diona Gërxhaliu; ekzekutimet e kërkesave `curl` u kryen me asistencë AI dhe janë të ndara nga testimi manual.
+Projekti është realizuar sipas Opsionit A (Application Built with AI Agents), duke përdorur Claude Code për zhvillimin e aplikacionit, skriptet e testeve automatike dhe dokumentimin. Testimi manual i sigurisë me Burp Suite Community u realizua nga grupi; ekzekutimet e kërkesave `curl` u kryen me asistencë AI dhe janë të ndara nga testimi manual.
 
 Aplikacioni simulon funksionimin e një dyqani elektronik me produkte teknologjike, menaxhim të përdoruesve, shportë, porosi, kuponë dhe panel administrativ.
 

@@ -41,10 +41,10 @@ Legjenda: ✅ = e kryer dhe e dëshmuar (në repository ose në raportin final) 
 - ⏳ Kodet WSTG: CONF-07 u hoq nga T13 dhe S-11 (në WSTG v4.2 është HSTS, §4.2.7); header-at tani referohen te §4.2.14 dhe §4.11.9. ID-të e tjera (CLNT-07, ERRH, etj.) ende për t'u verifikuar në faqen zyrtare.
 
 ## Faza 4 – Testimi në Burp Suite ⏳
-- ✅ Testimi manual në Burp Suite Community u realizua nga Diona Gërxhaliu në një mjedis lokal dhe të kontrolluar (sipas deklaratës së Dionës Gërxhaliu). Ekzekutimet e kërkesave `curl` përmes Burp proxy (`127.0.0.1:8081`) u kryen me asistencë AI dhe janë të ndara nga testimi manual. Rezultatet: `docs/burp-results.md`.
+- ✅ Testimi manual në Burp Suite Community u realizua nga grupi në një mjedis lokal dhe të kontrolluar. Ekzekutimet e kërkesave `curl` përmes Burp proxy (`127.0.0.1:8081`) u kryen me asistencë AI dhe janë të ndara nga testimi manual. Rezultatet: `docs/burp-results.md`.
 - ✅ Screenshot-et e Burp për të 14 testet dhe për scope/site map/history (`docs/screenshots/burp/`). Për T12 u kapën dy screenshot-e (`T12-before-debug.png`, `T12-after-debug.png`) dhe janë në raport, Shtojca A, figurat 43–44.
 - ✅ Moduli i tabelës së Burp (Target, Site map, Proxy, HTTP history, Repeater, Comparer) është në raport, 3.4.
-- ✅ Testimi manual në Burp Suite nga Diona Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu). Hipoteza e shkruar para testimit nuk verifikohet nga Git; shih `TESTING.md`.
+- ✅ Testimi manual në Burp Suite nga grupi. Hipoteza e shkruar para testimit nuk verifikohet nga Git; shih `TESTING.md`.
 - ⬜ Zinxhirët e moduleve (R-09) dhe krahasimi i dy llogarive në Comparer për të gjitha testet (R-19).
 - ⬜ Ruajtja e historisë HTTP me datë dhe orë (R-20); eksporti i plotë nuk është kryer.
 
@@ -60,7 +60,7 @@ Legjenda: ✅ = e kryer dhe e dëshmuar (në repository ose në raportin final) 
 - ✅ Abstrakti: 235 fjalë (kërkohen 200–250), në faqen 4.
 - ✅ Ndarja e punës (Tabela 7, 3.9): Diart 4–11 & 36–39; Diona 12–19 & 40–43; Diellor 20–27 & 44–47; Dielsa 28–34 & 48–52.
 - ✅ Ndryshimi i T10: "reflektim HTML pa kodim, XSS i mundshëm, i pakonfirmuar" në të gjithë raportin.
-- ✅ Testimi manual në 3.4 atribuohet Dionës Gërxhaliu (sipas deklaratës së Dionës Gërxhaliu); ekzekutimet curl me asistencë AI janë të ndara dhe të shënuara si të tilla.
+- ✅ Testimi manual në 3.4 atribuohet grupit; ekzekutimet curl me asistencë AI janë të ndara dhe të shënuara si të tilla.
 - ✅ Shtojca A: T1 ka ekstraktin "para" nga screenshot-i Burp dhe "pas" nga HTTP raw; header-at Keep-Alive/Connection janë hequr.
 - ⬜ Verifikimi i referencave IEEE me burimet origjinale.
 - ✅ Versionet e vjetra të raportit u hoqën nga dega kryesore dhe mbeten në historikun e Git-it.
